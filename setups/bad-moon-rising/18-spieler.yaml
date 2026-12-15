@@ -41,9 +41,9 @@ variants:
       – höchstens einen pro Nacht.'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
-    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
-      Gesinnung an.'
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+      der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
@@ -57,7 +57,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Shabaloth
   - https://wiki.bloodontheclocktower.com/Godfather
-  metrics: {balance_z: 0.41, complexity_pct: 37}
+  metrics: {balance_z: 0.35, complexity_pct: 37}
 - id: bmr-18-giftiger-pate
   title: Der giftige Pate
   difficulty: fortgeschritten
@@ -100,9 +100,9 @@ variants:
       – höchstens einen pro Nacht.'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
-    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
-      Gesinnung an.'
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+      der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
@@ -117,7 +117,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Godfather
-  metrics: {balance_z: 0.03, complexity_pct: 37}
+  metrics: {balance_z: -0.03, complexity_pct: 37}
 - id: bmr-18-wahnsinnige-ladung
   title: Wahnsinnige Ladung
   difficulty: experte
@@ -146,9 +146,10 @@ variants:
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
@@ -162,7 +163,7 @@ variants:
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
@@ -177,4 +178,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Mastermind
-  metrics: {balance_z: -0.22, complexity_pct: 84}
+  metrics: {balance_z: -0.28, complexity_pct: 84}

@@ -41,7 +41,7 @@ variants:
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - 'Moonchild: Erfährt es seinen Tod, wählt es öffentlich einen lebenden Spieler; ist dieser gut, stirbt er in
       der Nacht (Geschützte nicht).'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
@@ -57,7 +57,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: 0.41, complexity_pct: 37}
+  metrics: {balance_z: 0.6, complexity_pct: 37}
 - id: bmr-17-zwei-maeuler
   title: Zwei Mäuler
   difficulty: fortgeschritten
@@ -85,9 +85,10 @@ variants:
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
@@ -101,7 +102,7 @@ variants:
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
@@ -116,7 +117,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Shabaloth
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: 0.03, complexity_pct: 63}
+  metrics: {balance_z: -0.03, complexity_pct: 63}
 - id: bmr-17-untote-maske
   title: Untote Maske
   difficulty: experte
@@ -133,20 +134,19 @@ variants:
     evil_max: 0
     notes: Alle fünf empfohlenen Traveller passen; Bishop und Voudon sorgen für besonders ungewöhnliche Tage.
   bluffs:
-    recommended: [fool, sailor, tealady]
-    alternatives: [courtier]
-    notes: 'Fool erklärt einen überlebten Angriff; Sailor erklärt, warum er nachts nicht stirbt; Tea Lady erklärt
-      überlebte Angriffe auf die Nachbarn. Alternative: Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
-      ist.'
+    recommended: [sailor, tealady, courtier]
+    notes: Sailor erklärt, warum er nachts nicht stirbt; Tea Lady erklärt überlebte Angriffe auf die Nachbarn; Courtier
+      ist eine einmalige Fähigkeit, die schwer zu überprüfen ist.
   rationale: |-
     Ein Lunatic hält sich für den Po, der echte Zombuul tötet nur nach Tagen ohne Tod und überlebt seinen ersten
     Tod scheinbar. Der Goon stört jede Wahl. Gut muss den Dämon zweimal finden.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
     - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
     - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
@@ -160,7 +160,7 @@ variants:
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
@@ -175,4 +175,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Zombuul
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: -0.22, complexity_pct: 84}
+  metrics: {balance_z: -0.03, complexity_pct: 84}
