@@ -13,10 +13,11 @@ variants:
     demon: zombuul
   travellers: {count: 0}
   bluffs:
-    recommended: [courtier, professor, fool]
-    alternatives: [tealady]
-    notes: Courtier und Professor sind einmalige Fähigkeiten, die der Zombuul glaubwürdig „noch nicht genutzt“ haben
-      kann. Fool erklärt einen überlebten Tod.
+    recommended: [courtier, professor, tealady]
+    alternatives: [pacifist]
+    notes: 'Courtier und Professor sind einmalige Fähigkeiten, die der Zombuul glaubwürdig „noch nicht genutzt“
+      haben kann. Tea Lady erklärt überlebte Angriffe auf Nachbarn. Kein Fool-Bluff: Der Scheintod des Zombuul würde
+      ihn entlarven.'
   rationale: |-
     Das im BMR-Almanach für erstmalige Storyteller empfohlene Setup: Gambler, Gossip, Chambermaid, Grandmother,
     Tinker, Moonchild, Godfather, Zombuul. Einfach zu leiten, aber für Gut anspruchsvoll – Tinker und Moonchild
@@ -44,32 +45,33 @@ variants:
     - Das Moonchild darf sich zum Wählen Zeit nehmen und beraten; nicht drängen.
   acknowledged_lints:
   - id: P-BALANCE
-    reason: Offiziell vom BMR-Almanach für erstmalige Storyteller empfohlen. Die Heuristik wertet Tinker und Moonchild
-      vermutlich zu streng (siehe knowledge/balance-heuristik.md); das Setup ist bewusst einfach zu leiten, nicht
-      maximal ausgewogen.
+    reason: Offiziell vom BMR-Almanach für erstmalige Storyteller empfohlen – die Empfehlung gilt der Leitbarkeit,
+      nicht der Ausgewogenheit. Auch mit milderen Gewichten (Balance-Kritik) bleibt es leicht böse-lastig. Bewusst
+      als offizieller Anker aufgenommen.
   sources:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://www.scribd.com/document/744252552/BOTC-BMR-Almanac-V1
   - https://wiki.bloodontheclocktower.com/Godfather
-  metrics: {balance_z: -1.99, complexity_pct: 14}
+  metrics: {balance_z: -1.7, complexity_pct: 14}
 - id: bmr-08-giftige-geruechte
   title: Giftige Gerüchte
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [grandmother, gossip, courtier, professor, minstrel]
+    townsfolk: [grandmother, gossip, courtier, professor, innkeeper]
     outsiders: [goon]
     minions: [assassin]
     demon: pukka
   travellers: {count: 0}
   bluffs:
-    recommended: [sailor, innkeeper, chambermaid]
+    recommended: [sailor, tealady, chambermaid]
     alternatives: [fool]
-    notes: Sailor und Innkeeper erklären Nächte ohne Tod; Chambermaid ist anspruchsvoller. Fool als Alternative.
+    notes: Sailor und Tea Lady erklären überlebte Angriffe; Chambermaid ist anspruchsvoller. Fool als Alternative.
   rationale: |-
     Der Pukka vergiftet und tötet verzögert, der Assassin trifft einmal unaufhaltsam. Der Goon macht das Wählen
-    gefährlich: Wer ihn nachts als Erster wählt, ist betrunken, und der Goon wechselt die Seite. Gut hat mit
-    Courtier und Minstrel starke Antworten, die Gossip kann Infos erzwingen.
+    gefährlich: Wer ihn nachts als Erster wählt, ist betrunken, und der Goon übernimmt dessen Gesinnung. Gut hat
+    den Courtier gegen den Pukka, den Innkeeper als Schutz, und die Gossip kann mit einer wahren Aussage einen Tod
+    auslösen. (Überarbeitet: Minstrel durch Innkeeper ersetzt.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -80,11 +82,11 @@ variants:
     watch_out:
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
-    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
-      Gesinnung an.'
-    - 'Minstrel: Stirbt ein Minion durch Hinrichtung, sind alle anderen Spieler (außer Travellern) bis zur Abenddämmerung
-      des nächsten Tages betrunken.'
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+      der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
+    - 'Innkeeper: zwei gewählte Spieler können in dieser Nacht nicht sterben, einer davon ist bis zur Abenddämmerung
+      betrunken.'
     - 'Gossip: Ist seine öffentliche Aussage wahr, stirbt in der Nacht ein Spieler (Storyteller wählt).'
     tips:
     - Pukka-Interaktionen (Goon, Innkeeper) vorher im Almanach nachlesen.
@@ -95,7 +97,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Goon
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: -0.04, complexity_pct: 61}
+  metrics: {balance_z: 0.09, complexity_pct: 61}
 - id: bmr-08-wahnsinn
   title: Wahnsinn im Wirtshaus
   difficulty: experte
@@ -119,9 +121,10 @@ variants:
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
@@ -145,4 +148,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Lunatic
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Mastermind
-  metrics: {balance_z: -0.21, complexity_pct: 61}
+  metrics: {balance_z: -0.27, complexity_pct: 61}

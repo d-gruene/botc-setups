@@ -9,7 +9,7 @@ variants:
   characters:
     townsfolk: [grandmother, sailor, chambermaid, gambler, gossip, courtier, tealady]
     outsiders: []
-    minions: [devilsadvocate, mastermind]
+    minions: [devilsadvocate, assassin]
     demon: po
   travellers: {count: 0}
   bluffs:
@@ -20,7 +20,8 @@ variants:
   rationale: |-
     Viele Rollen für eine Lernrunde: Grandmother, Chambermaid, Gambler und Gossip liefern Infos, Sailor und Tea
     Lady schützen, der Courtier kann einen bösen Spieler ausschalten. Der Po lädt auf und schlägt dann dreifach zu;
-    Devil's Advocate und Mastermind machen Hinrichtungen für Gut knifflig.
+    Devil's Advocate rettet Böse vor der Hinrichtung, der Assassin trifft einmal unaufhaltsam. (Überarbeitet:
+    Mastermind durch Assassin ersetzt – weniger Hinrichtungsfallen für Einsteiger.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -36,8 +37,7 @@ variants:
     - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
-      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
     - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
     tips:
@@ -48,8 +48,8 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
-  - https://wiki.bloodontheclocktower.com/Mastermind
-  metrics: {balance_z: 0.34, complexity_pct: 39}
+  - https://wiki.bloodontheclocktower.com/Assassin
+  metrics: {balance_z: 0.27, complexity_pct: 14}
 - id: bmr-10-narrenschiff
   title: Das Narrenschiff
   difficulty: fortgeschritten
@@ -76,7 +76,7 @@ variants:
     watch_out:
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Exorcist wählt ab Nacht 2 jede Nacht einen anderen Spieler als zuvor; ist es der Dämon, wacht dieser nicht
@@ -92,26 +92,27 @@ variants:
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Exorcist
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: 0.02, complexity_pct: 39}
+  metrics: {balance_z: -0.06, complexity_pct: 39}
 - id: bmr-10-paten-und-patienten
   title: Paten und Patienten
   difficulty: experte
   status: entwurf
   characters:
-    townsfolk: [grandmother, sailor, innkeeper, courtier, professor, tealady]
+    townsfolk: [grandmother, sailor, chambermaid, courtier, professor, tealady]
     outsiders: [tinker]
     minions: [godfather, mastermind]
     demon: pukka
   travellers: {count: 0}
   bluffs:
-    recommended: [chambermaid, gambler, fool]
+    recommended: [innkeeper, gambler, fool]
     alternatives: [exorcist]
-    notes: Chambermaid und Gambler sind schwer zu widerlegen, Fool erklärt einen überlebten Tod. Exorcist als mutige
+    notes: Innkeeper und Fool erklären überlebte Angriffe, Gambler ist schwer zu widerlegen. Exorcist als mutige
       Alternative.
   rationale: |-
     Bei 10 Spielern gibt es normalerweise keine Outsider; der Godfather bringt einen Tinker ins Spiel. Pukka-Gift,
     Godfather-Kills nach Outsider-Toden und der Mastermind treffen auf eine stark schützende Stadt: Sailor,
-    Innkeeper, Tea Lady und Professor. Ein Abnutzungskampf mit viel Storyteller-Arbeit.
+    Tea Lady und Professor; Grandmother und Chambermaid liefern Infos. (Überarbeitet: Innkeeper durch Chambermaid
+    ersetzt.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -122,6 +123,8 @@ variants:
     - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
     - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
     - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 6 Townsfolk, 1 Outsider, 2 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
@@ -130,11 +133,10 @@ variants:
       niemand.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
-    - 'Innkeeper: zwei gewählte Spieler können in dieser Nacht nicht sterben, einer davon ist bis zur Abenddämmerung
-      betrunken.'
+    - 'Chambermaid: zählt, wie viele der zwei Gewählten heute Nacht durch ihre eigene Fähigkeit aufgewacht sind.'
     - Der Tinker kann jederzeit sterben – ein Werkzeug des Storytellers, um das Spiel offen zu halten.
     tips:
-    - Pukka-Interaktionen (Innkeeper, Sailor, Tea Lady) vorher im Almanach nachlesen.
+    - Pukka-Interaktionen (Sailor, Tea Lady) vorher im Almanach nachlesen.
     - Den Tinker nicht tagsüber sterben lassen, nur um dem Godfather einen Kill zu schenken.
   acknowledged_lints: []
   sources:
@@ -142,4 +144,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Godfather
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Mastermind
-  metrics: {balance_z: -0.31, complexity_pct: 69}
+  metrics: {balance_z: -0.72, complexity_pct: 69}
