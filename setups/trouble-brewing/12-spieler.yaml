@@ -1,0 +1,138 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 12
+variants:
+- id: tb-12-einsteiger
+  title: Spurensuche
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [librarian, investigator, fortuneteller, undertaker, ravenkeeper, virgin, soldier]
+    outsiders: [drunk, recluse]
+    minions: [poisoner, scarletwoman]
+    demon: imp
+  drunk_as: monk
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, chef, butler]
+    alternatives: [mayor]
+    notes: Washerwoman und Chef sind frei gestaltbar. Butler ist ein glaubwürdiger Outsider-Bluff, weil zwei Outsider
+      im Spiel sind. Monk ist die Scheinrolle des Drunk.
+  rationale: |-
+    Librarian und Investigator zeigen früh auf Outsider und Minions, der Fortune Teller sucht den Dämon, der
+    Undertaker bestätigt Hinrichtungen. Der Recluse kann als böse registrieren, ein Drunk hält sich für den
+    Monk. Die Virgin und der Soldier geben Gut sichere Anker.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - Der Drunk-Monk wacht ab Nacht 2 auf; sein Schutz wirkt nicht.
+    - Der Recluse kann für Investigator, Fortune Teller, Undertaker und Ravenkeeper als böse bzw. Minion/Dämon registrieren.
+    - Ein vergifteter Spieler bekommt beliebige Infos; Gift tötet nie und endet in der nächsten Abenddämmerung.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Den Librarian ruhig auf den Recluse zeigen lassen – das ist eine faire, lehrreiche Info.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Librarian
+  metrics: {balance_z: 0.33, complexity_pct: 42}
+- id: tb-12-heilige-trunkenheit
+  title: Heilige Trunkenheit
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, librarian, investigator, empath, undertaker, virgin, mayor]
+    outsiders: [saint, drunk]
+    minions: [poisoner, scarletwoman]
+    demon: imp
+  drunk_as: slayer
+  travellers: {count: 0}
+  bluffs:
+    recommended: [monk, ravenkeeper, soldier]
+    alternatives: [chef]
+    notes: Monk, Ravenkeeper und Soldier sind ohne Nachttod kaum zu widerlegen. Slayer ist die Scheinrolle des Drunk.
+  rationale: |-
+    Ein Drunk hält sich für den Slayer – sein Schuss geht ins Leere, verrät aber womöglich, wer nicht der Dämon
+    ist. Der Saint zwingt Gut, Librarian-Infos ernst zu nehmen. Mayor und Virgin geben Gut ein solides
+    Endspiel, der Poisoner kann jede der Infos verbiegen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    watch_out:
+    - Der Drunk-Slayer hat keine Wirkung; sein Schuss ist trotzdem verbraucht.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Der Librarian kann den Saint oder den Drunk zeigen – beides ist eine faire Info.
+    - Gift auf den Saint ist ein starkes Mittel; nur einsetzen, wenn es das Spiel spannend hält.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Mayor
+  metrics: {balance_z: 0.02, complexity_pct: 42}
+- id: tb-12-schattenspiel
+  title: Schattenspiel
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [librarian, investigator, undertaker, monk, ravenkeeper, virgin, slayer]
+    outsiders: [drunk, recluse]
+    minions: [poisoner, spy]
+    demon: imp
+  drunk_as: fortuneteller
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, chef, soldier]
+    alternatives: [mayor]
+    notes: Washerwoman und Chef kann der Spy stimmig machen; Soldier erklärt Nächte ohne Tod beim Bluffer. Fortune
+      Teller ist die Scheinrolle des Drunk.
+  rationale: |-
+    Poisoner und Spy zusammen: Böse weiß alles und kann jede Nacht eine Info verfälschen. Ein Drunk hält sich
+    für den Fortune Teller, der Recluse verbiegt Registrierungen. Gut hat mit Slayer, Virgin und Ravenkeeper
+    harte Werkzeuge – aber der Spy kennt jedes davon. Der Spy kennt den Ravenkeeper – ein kluger Imp meidet ihn nachts.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Fortune Teller zu sein; wie Fortune Teller wecken, Info darf falsch sein.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Fortune Teller geweckt; seine Antworten dürfen falsch sein.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
+    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
+      dabei als Townsfolk registrieren.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
+    tips:
+    - Gift und Registrierung nicht auf dieselbe Info stapeln – sonst ist Gut chancenlos.
+    - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Recluse
+  metrics: {balance_z: -0.28, complexity_pct: 80}
