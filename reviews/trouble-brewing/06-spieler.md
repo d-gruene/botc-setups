@@ -127,3 +127,16 @@ Inhaltlich unverändert (nur Metriken). **Urteil: BESTANDEN.**
 
 ### Vorschlag für regeldetails.md
 - **Rollentausch macht alte Aussagen falsch:** Kommt ein Recluse oder Spy hinzu, müssen Sätze wie „der Investigator zeigt zwangsläufig den Minion“ oder „alle Infos sind wahr“ erneut geprüft werden. Der Recluse kann für den Investigator als Minion registrieren. [Investigator](https://wiki.bloodontheclocktower.com/Investigator), [Recluse](https://wiki.bloodontheclocktower.com/Recluse)
+
+## Regelprüfung (Runde 3)
+
+Geprüft: nur die Änderungen aus Commit 3d1969b. `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen.
+
+### tb-06-gift-und-zwielicht – Gift und Zwielicht
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| ID `tb-06-heiliger-giftmischer` → `tb-06-gift-und-zwielicht` | umgesetzt, passt zum Titel und zum Beutel (kein Saint mehr). Die alte ID steht nur noch in älteren Prüfberichten (historisch, kein Fehler). | – |
+| watch_out „Der Investigator zeigt unvergiftet den Poisoner oder – wenn der Recluse als Minion registriert – den Recluse als Poisoner (jeweils plus einen anderen Spieler)“ | korrekt, aber zu eng formuliert (Anmerkung): Welche Minion-Rolle der Recluse für den Investigator registriert, entscheidet der Storyteller. Die Recluse-Seite zeigt den Recluse als Scarlet Woman. Es muss also nicht der Poisoner sein. Der alte Fehler („zwangsläufig den Poisoner“) ist behoben. | Wiki Investigator (Recluse-Beispiel), Wiki Recluse (Beispiel und How to Run) |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN.** Optional präziser: „… oder – wenn der Recluse als Minion registriert – den Recluse als eine Minion-Rolle nach Wahl des Storytellers (meist der Poisoner) …“.

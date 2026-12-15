@@ -5,7 +5,7 @@ variants:
 - id: tb-10-einsteiger
   title: Volle Information
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk]
     outsiders: []
@@ -54,7 +54,7 @@ variants:
 - id: tb-10-showdown
   title: Showdown in Ravenswood
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, fortuneteller, undertaker, monk, virgin, slayer]
     outsiders: []
@@ -88,18 +88,20 @@ variants:
     - Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     tips:
-    - Mayor-Umleitungen und Gift so verteilen, dass das Spiel bis zum Finale offen bleibt.
+    - Bei vergifteten Infos (Washerwoman, Chef, Fortune Teller, Undertaker) glaubwürdige falsche Infos geben, damit
+      das Spiel bis zum Finale offen bleibt.
     - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Slayer
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Monk
   metrics: {balance_z: 0.41, complexity_pct: 50}
 - id: tb-10-baron-und-spion
   title: Baron und Spion
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, librarian, empath, fortuneteller, undertaker]
     outsiders: [recluse, drunk]

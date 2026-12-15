@@ -5,7 +5,7 @@ variants:
 - id: tb-06-einsteiger
   title: Kleine Runde, klare Signale
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, empath, monk]
     outsiders: [butler]
@@ -46,7 +46,7 @@ variants:
 - id: tb-06-gift-und-zwielicht
   title: Gift und Zwielicht
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, empath, undertaker]
     outsiders: [recluse]
@@ -71,7 +71,7 @@ variants:
     watch_out:
     - 'Teensyville: keine Minion-/Dämon-Info; der Poisoner weiß nicht, wer der Imp ist.'
     - Der Investigator zeigt unvergiftet den Poisoner oder – wenn der Recluse als Minion registriert – den Recluse
-      als Poisoner (jeweils plus einen anderen Spieler).
+      mit einer Minion-Rolle nach Wahl des Storytellers (jeweils plus einen anderen Spieler).
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     - Der Recluse kann für Investigator, Empath und Undertaker als böse bzw. Minion/Dämon registrieren – auch nach
       seinem Tod.
@@ -89,7 +89,7 @@ variants:
 - id: tb-06-spion-und-buergermeister
   title: Spion gegen Bürgermeister
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [fortuneteller, virgin, mayor]
     outsiders: [recluse]

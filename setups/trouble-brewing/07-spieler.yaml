@@ -5,7 +5,7 @@ variants:
 - id: tb-07-einsteiger
   title: Viel Licht, ein Schatten
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, chef, fortuneteller, undertaker, monk]
     outsiders: []
@@ -51,7 +51,7 @@ variants:
 - id: tb-07-giftige-faehrten
   title: Giftige Fährten
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, undertaker, ravenkeeper, soldier]
     outsiders: []
@@ -93,7 +93,7 @@ variants:
 - id: tb-07-letzter-schuss
   title: Der letzte Schuss
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, fortuneteller, undertaker, slayer, mayor]
     outsiders: []

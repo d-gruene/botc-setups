@@ -131,3 +131,30 @@ Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Quellen: off
 | rationale „der Librarian kann einen Outsider-Bluff des Imp **prüfen**“ | Anmerkung: zu stark. Der Librarian lernt nur, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat. Einen Saint-Claim widerlegt er nur zufällig, und der Spy darf für ihn als Outsider registrieren. | Wiki Librarian, Spy |
 
 **Urteil: BESTANDEN MIT ANMERKUNGEN.** „kann einen Outsider-Bluff des Imp prüfen“ → „kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen“.
+
+## Regelprüfung (Runde 3)
+
+Geprüft: nur die Änderungen aus Commit 3d1969b. `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen.
+
+### tb-10-showdown – Showdown in Ravenswood (Mayor → Monk)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7/0/2/1 (washerwoman, chef, fortuneteller, undertaker, monk, virgin, slayer / – / poisoner, spy / imp): korrekt | player-counts.yaml |
+| Bluffs empath, mayor, soldier (+ ravenkeeper) | nicht im Spiel, alle gut: korrekt. Der Monk wurde aus den Bluffs entfernt. | – |
+| first_night | korrekt: Der Monk wacht in Nacht 1 nicht auf und fehlt dort zu Recht | Wiki Monk („Each night*“) |
+| watch_out „Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.“ | korrekt | Wiki Monk |
+| Mayor-Zeile aus watch_out entfernt | korrekt | – |
+| rationale (neu) | korrekt | Wiki Slayer, Virgin, Monk |
+| **tips: „Mayor-Umleitungen und Gift so verteilen, dass das Spiel bis zum Finale offen bleibt.“** | **FEHLER.** Der Mayor ist nicht mehr im Spiel, also gibt es keine Mayor-Umleitungen. Außerdem wählt der Poisoner-Spieler das Giftziel, nicht der Storyteller. Siehe regeldetails.md (Poisoner, Hinweise nur für Rollen im Spiel, Tipps steuern nur Storyteller-Entscheidungen). | Wiki Poisoner, regeldetails.md |
+| sources | Anmerkung: Monk-Seite fehlt (optional ergänzen) | – |
+
+**Urteil: DURCHGEFALLEN.** Die Zeile durch z. B. „Bei vergifteten Infos (Washerwoman, Chef, Fortune Teller, Undertaker) glaubwürdige falsche Infos geben, damit das Spiel bis zum Finale offen bleibt.“ ersetzen. Optional `https://wiki.bloodontheclocktower.com/Monk` als Quelle ergänzen.
+
+### tb-10-baron-und-spion – Librarian-Satz
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| rationale „der Librarian kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen“ | korrekt, die Anmerkung aus Runde 2 ist umgesetzt. Der Librarian lernt einmalig, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat. | Wiki Librarian |
+
+**Urteil: BESTANDEN.**

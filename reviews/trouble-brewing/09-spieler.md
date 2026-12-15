@@ -169,3 +169,16 @@ Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Quellen: off
 ### tb-09-gift-und-gin
 
 `first_night` wurde auf die Standardtexte umgestellt: Poisoner → Chef → Drunk (als Empath) → FT entspricht `nightorder`. Sonst ist der Stand derselbe wie in Runde 3. **Urteil: BESTANDEN.**
+
+## Regelprüfung (Runde 5)
+
+Geprüft: nur die Änderungen aus Commit 3d1969b. `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen. Ein HINT für `tb-09-gift-und-gin` betrifft eine andere Variante.
+
+### tb-09-spion – Empath-Satz und Quellen
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| rationale „Der Empath ist die einzige echte wiederkehrende Infoquelle (auch ihn können Spy und Recluse durch Registrierung verbiegen)“ | korrekt. Die übrigen Rollen sind einmalige Infos (Librarian, Investigator, Chef) oder die Virgin, und der „Fortune Teller“ ist der Drunk. Der Spy kann für den Empath als gut registrieren, der Recluse als böse. | Wiki Empath (Tips & Tricks), Wiki Recluse |
+| sources: Butler → Drunk | korrekt, der Butler ist nicht mehr im Beutel, der Drunk schon | Wiki Drunk |
+
+**Urteil: BESTANDEN.**

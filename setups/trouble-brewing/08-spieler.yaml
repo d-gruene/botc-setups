@@ -5,7 +5,7 @@ variants:
 - id: tb-08-einsteiger
   title: Die Jungfrau und der Butler
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, undertaker, monk, virgin]
     outsiders: [butler]
@@ -31,7 +31,8 @@ variants:
     - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
     - Butler - einen Meister (anderer Spieler) wählen lassen.
     watch_out:
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn der Nominierende ein Townsfolk ist.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort
+      hingerichtet.
     - Der Investigator zeigt die Scarlet Woman (sofern er nicht durch etwas anderes beeinträchtigt ist).
     - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben.
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
@@ -49,7 +50,7 @@ variants:
 - id: tb-08-heilig-und-vergiftet
   title: Heilig und vergiftet
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, empath, ravenkeeper, slayer]
     outsiders: [saint]
@@ -90,7 +91,7 @@ variants:
 - id: tb-08-spion-und-saeufer
   title: Spion und Säufer
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, empath, undertaker, monk, mayor]
     outsiders: [drunk]

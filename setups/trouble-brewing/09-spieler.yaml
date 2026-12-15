@@ -5,7 +5,7 @@ variants:
 - id: tb-09-einsteiger
   title: Lernrunde mit Sicherheitsnetz
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, empath, fortuneteller, monk]
     outsiders: [recluse, drunk]
@@ -57,7 +57,7 @@ variants:
 - id: tb-09-spion
   title: Der Spion im Grimoire
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, empath, virgin]
     outsiders: [recluse, drunk]
@@ -108,7 +108,7 @@ variants:
 - id: tb-09-gift-und-gin
   title: Gift und Gin
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chef, fortuneteller, undertaker, slayer, mayor]
     outsiders: [saint, drunk]
