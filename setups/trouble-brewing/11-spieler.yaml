@@ -200,33 +200,39 @@ variants:
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [librarian, investigator, chef, fortuneteller, undertaker, virgin, slayer]
+    townsfolk: [librarian, investigator, chef, fortuneteller, undertaker, virgin, soldier]
     outsiders: [recluse]
-    minions: [poisoner, spy]
+    minions: [scarletwoman, spy]
     demon: imp
   travellers: {count: 0}
   bluffs:
     recommended: [empath, monk, ravenkeeper]
-    alternatives: [soldier, washerwoman]
+    alternatives: [slayer, washerwoman]
     notes: Der Empath-Bluff erlaubt dem Imp, Nachbarn gezielt zu belasten oder zu entlasten; Monk und Ravenkeeper
       sind schwer zu widerlegen. Der Spy kennt alle echten Rollen und kann Bluffs so wählen, dass keine Doppelbeanspruchung
-      entsteht. Soldier als ruhige Alternative, Washerwoman für einen gesprächigen Minion.
+      entsteht. Slayer als freche Alternative (ein wirkungsloser „Schuss“ sieht aus wie ein Fehlschuss), Washerwoman
+      für einen gesprächigen Minion.
   rationale: |-
-    Ein Spiel über Registrierungen: Der Recluse kann als böse, Minion oder Dämon erscheinen, der Spy als gut,
-    Townsfolk oder Outsider – Investigator, Chef, Fortune Teller, Librarian und Undertaker müssen jede Info
-    gegen beide Möglichkeiten prüfen. Dazu vergiftet der Poisoner. Gut hat mit Virgin und Slayer zwei Werkzeuge,
-    die öffentlich Klarheit schaffen – aber beide können ins Leere laufen (Slayer auf den Recluse, Virgin vom
-    Spy ausgelöst). Kein Drunk, kein Mayor, keine Scarlet Woman: deutlich anders als „Die Bürgermeisterwahl“.
+    Ein Spiel über Registrierungen, ohne aktives Gift: Der Recluse kann als böse, Minion oder Dämon erscheinen,
+    der Spy als gut, Townsfolk oder Outsider. Investigator, Chef und Undertaker müssen jede Info gegen beide
+    Möglichkeiten prüfen, der Librarian gegen den Spy (er darf als Outsider registrieren), der Fortune Teller nur
+    gegen den Recluse und den Red Herring – den Fortune Teller beeinflusst der Spy nie. Alle Fähigkeiten von Gut
+    wirken; falsch ist nur, wer wie erscheint. Die Virgin kann einen Townsfolk öffentlich bestätigen, aber auch vom
+    Spy ausgelöst werden. Der Soldier überlebt Imp-Angriffe und hält das Spiel lang genug offen, damit sich
+    Undertaker-Infos sammeln; der Spy kennt ihn allerdings, sodass der Imp ihn eher nicht angreift. Die neue Falle
+    ist die Scarlet Woman: Wird der Imp hingerichtet, während mindestens fünf Spieler leben, geht das Spiel weiter
+    – Gut muss nach dem ersten Erfolg auch die Erbin finden. Kein Drunk, kein Mayor, kein Poisoner: deutlich anders
+    als „Die Bürgermeisterwahl“ und außerhalb des Poisoner-Spy-Slayer-Kerns der Nachbarzahlen.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
     - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
-    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
     - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (Recluse; der Spy darf als
       Outsider registrieren).
     - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Recluse darf als Minion
-      registrieren).
-    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+      registrieren, der Spy darf aus der Info herausfallen).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (Spy darf als gut, Recluse als
+      böse registrieren).
     - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
       davon der Dämon oder der Red Herring ist.
     - Spy - das Grimoire zeigen.
@@ -234,25 +240,30 @@ variants:
     - Der Spy registriert nie als Dämon – ein falsches Ja beim Fortune Teller kommt nur vom Recluse oder vom Red
       Herring.
     - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren – dann wird er hingerichtet und wirkt dabei
-      gut. Die erste Nominierung verbraucht die Virgin-Fähigkeit in jedem Fall.
-    - Schießt der Slayer auf den Recluse, darf der Recluse als Dämon registrieren und stirbt. Ein vergifteter Slayer
-      verbraucht seine Fähigkeit trotzdem.
+      gut. Die erste Nominierung verbraucht die Virgin-Fähigkeit in jedem Fall; nominiert der Recluse sie, passiert
+      nichts.
     - Der Undertaker wacht nur nach Hinrichtungen; ein hingerichteter Spy oder Recluse darf ihm eine andere Rolle
       zeigen.
-    - Tötet sich der Imp selbst, wird ein lebender Minion (Poisoner oder Spy) zum Imp.
+    - Der Soldier stirbt nicht durch den Imp (kein Gift im Spiel); Hinrichtungen töten ihn. Greift der Imp ihn an,
+      stirbt in dieser Nacht niemand.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben (Traveller
+      zählen nicht) – auch wenn danach nur noch vier leben. Tötet sich der Imp selbst, wird ein lebender Minion
+      zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet Woman.
     tips:
     - Registrierungen von Spy und Recluse sparsam und nachvollziehbar einsetzen; jede falsche Info soll im Rückblick
       eine Erklärung haben.
     - Den Spy das Grimoire in Ruhe ansehen lassen, aber Zeitlimit setzen, damit die Nacht flüssig bleibt.
-    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+    - Springt die Scarlet Woman zum Imp, nichts ankündigen – nach der Hinrichtung des Imp nur verkünden, dass das
+      Spiel weitergeht, ohne Grund.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Recluse
   - https://wiki.bloodontheclocktower.com/Virgin
-  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Soldier
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://wiki.bloodontheclocktower.com/Fortune_Teller
-  metrics: {balance_z: 0.54, complexity_pct: 76}
+  metrics: {balance_z: 0.69, complexity_pct: 40}
 - id: tb-11-heiliger-unter-verdacht
   title: Heiliger unter Verdacht
   difficulty: experte
@@ -267,9 +278,9 @@ variants:
     recommended: [investigator, chef, soldier]
     alternatives: [monk, ravenkeeper]
     notes: Investigator und Chef sind Nacht-1-Infos, mit denen die Bösen den Recluse oder einen Outsider belasten
-      können. Soldier erklärt, warum ein Spieler nachts überlebt. Ein Drunk-Bluff ist nicht möglich (nur gute Rollen);
-      wer einen Outsider vortäuschen will, muss ohne Empfehlung improvisieren – mit Saint, Recluse und Butler im
-      Spiel ist das riskant.
+      können. Soldier erklärt, warum ein Spieler nachts überlebt. Ein Drunk-Claim ist sinnlos und unglaubwürdig,
+      weil der echte Drunk seine Rolle nicht kennt; wer einen Outsider vortäuschen will, muss ohne Empfehlung improvisieren
+      – mit Saint, Recluse und Butler im Spiel ist das riskant.
   rationale: |-
     Der Baron bringt drei Outsider, darunter Saint und Recluse: Der Recluse wirkt böse, der Saint darf nicht
     hingerichtet werden – Gut muss bei jedem verdächtigen Outsider abwägen, ob es den Saint trifft. Librarian und

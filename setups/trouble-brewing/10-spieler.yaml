@@ -152,26 +152,28 @@ variants:
   difficulty: einsteiger
   status: entwurf
   characters:
-    townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, virgin, mayor]
+    townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, virgin, soldier]
     outsiders: []
     minions: [poisoner, scarletwoman]
     demon: imp
   travellers: {count: 0}
   bluffs:
     recommended: [librarian, undertaker, monk]
-    alternatives: [washerwoman, soldier]
+    alternatives: [washerwoman, mayor]
     notes: |-
       Der Librarian ist bei 0 Outsidern ein sicherer Bluff – er „lernt“ nur die 0, was niemand widerlegen kann.
       Undertaker und Monk sind ruhige Rollen ohne Nacht-1-Info, die man nicht sofort belegen muss. Washerwoman
-      als Alternative für einen Minion, der gezielt einen Mitspieler „bestätigen“ will; Soldier für einen
-      Spieler, der wenig reden möchte. Slayer bewusst nicht empfohlen.
+      als Alternative für einen Minion, der gezielt einen Mitspieler „bestätigen“ will; Mayor für einen
+      Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Slayer bewusst nicht empfohlen.
   rationale: |-
     Lernrunde mit dem Fokus auf die Minions: Investigator (zeigt eine Minion-Rolle), Chef (Paare böser
     Nachbarn) und Empath zeigen in Richtung der beiden Minions, der Fortune Teller sucht den Imp. Weil die
     Scarlet Woman einen Imp-Tod auffängt, lernt die Gruppe, dass auch Minion-Hinrichtungen zählen. Der
-    Poisoner ist die einzige Fehlerquelle (kein Drunk, keine Outsider). Virgin und Ravenkeeper liefern
-    öffentlich überprüfbare Bestätigungen, der Mayor gibt dem Endspiel ein Ziel. Anders als „Volle
-    Information“: kein Washerwoman/Librarian/Undertaker/Monk, dafür Bestätigungs- und Endspielrollen.
+    Poisoner ist die einzige Fehlerquelle (kein Drunk, keine Outsider). Die Virgin kann einen Townsfolk
+    öffentlich bestätigen; der Ravenkeeper liefert bei einem Nachttod eine private Info, die die Gruppe nur über
+    seinen Claim erfährt. Der Soldier ist eine einfache, ruhige Rolle: Der Imp kann ihn nachts nicht töten,
+    solange er nicht vergiftet ist. Anders als „Volle Information“: kein Washerwoman/Librarian/Undertaker/Monk,
+    dafür Bestätigungs- und Schutzrollen.
     Kein Slayer, kein Saint – das Spiel endet nicht durch einen frühen Glückstreffer.
   storyteller_notes:
     first_night:
@@ -188,26 +190,26 @@ variants:
     - 'Verteilung ohne Modifikator: 7 Townsfolk, 0 Outsider, 2 Minions, 1 Dämon.'
     - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit, egal wer nominiert – auch wenn sie vergiftet ist.
       Nur ein nominierender Townsfolk wird sofort hingerichtet; ein Minion oder der Imp löst nichts aus.
-    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt. Trifft
-      die Umleitung den Ravenkeeper, wacht dieser auf. Bei drei Lebenden ohne Hinrichtung an diesem Tag gewinnt
-      Gut.
+    - Der Soldier stirbt nicht durch den Imp; ist er beim Angriff vergiftet, stirbt er normal. Hinrichtungen töten
+      ihn immer. Greift der Imp den gesunden Soldier an, stirbt in dieser Nacht niemand.
     - Der Ravenkeeper wacht nur auf, wenn er nachts stirbt; vergiftet darf seine Info falsch sein.
     - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben. Tötet
       sich der Imp selbst, wird ein lebender Minion zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet Woman.
     tips:
-    - Vor dem ersten Tag Virgin- und Mayor-Regel kurz für alle erklären, damit Neulinge die Bestätigungen einordnen
-      können.
+    - Vor dem ersten Tag die Virgin-Regel kurz für alle erklären, damit Neulinge die Bestätigungen einordnen können.
     - Gift-Infos plausibel halten (z. B. Investigator zeigt eine echte Minion-Rolle, aber zwei falsche Spieler),
       damit die Gruppe lernt, Infos gegeneinander abzuwägen.
-    - Die Mayor-Umleitung sparsam einsetzen; sie soll das Endspiel spannend machen, nicht früh auffallen.
+    - Eine Nacht ohne Tod (Angriff auf den Soldier) nur mit „Niemand ist gestorben“ ansagen, ohne Hinweis auf den
+      Grund – die Gruppe soll selbst über Soldier- oder Bluff-Claims nachdenken.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Investigator
   - https://wiki.bloodontheclocktower.com/Virgin
-  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Soldier
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
-  metrics: {balance_z: 0.7, complexity_pct: 50}
+  metrics: {balance_z: 0.7, complexity_pct: 13}
 - id: tb-10-kopfgeld
   title: Kopfgeld auf den Imp
   difficulty: fortgeschritten
@@ -309,6 +311,8 @@ variants:
       den Imp; nur verkünden, dass nichts passiert.
     - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit, auch wenn sie vergiftet ist; vergiftet führt sie
       nicht zur Hinrichtung.
+    - Nominiert der Drunk (glaubt Slayer) oder der Butler die Virgin, wird niemand hingerichtet – beide sind Outsider.
+      Die Virgin-Fähigkeit ist trotzdem verbraucht.
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt; er wählt jede Nacht neu.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – ein vergifteter Mayor lenkt
       nicht um.
@@ -317,8 +321,8 @@ variants:
     - Der Drunk verfälscht hier keine Info (er hält sich für den Slayer); falsche Infos entstehen nur durch Gift.
       Diese so wählen, dass Gut die Giftnacht im Rückblick erkennen kann – sonst kippt das ohnehin böse-lastige
       Setup weiter.
-    - Mit Butler und Drunk sind die Outsider bekannt, aber niemand kann sie bestätigen (kein Librarian) – bei Outsider-Claims
-      keine Hinweise geben.
+    - Es gibt keinen Librarian; nur der Undertaker kann einen hingerichteten Outsider bestätigen. Bei Outsider-Claims
+      deshalb keine Hinweise geben.
     - Wenn der Drunk-Slayer schießt, ohne Pause und ohne Mimik „nichts passiert“ ansagen – genauso wie bei einem
       echten Fehlschuss.
   acknowledged_lints: []
@@ -327,5 +331,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Drunk
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Undertaker
   - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
   metrics: {balance_z: -1.06, complexity_pct: 86}

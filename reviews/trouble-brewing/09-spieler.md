@@ -182,3 +182,83 @@ Geprüft: nur die Änderungen aus Commit 3d1969b. `python3 -m botc validate ../s
 | sources: Butler → Drunk | korrekt, der Butler ist nicht mehr im Beutel, der Drunk schon | Wiki Drunk |
 
 **Urteil: BESTANDEN.**
+
+
+---
+
+# Ergänzung 2026-12-15: drei weitere Varianten (Runde 1)
+
+## Balance-Kritik (Ergänzung: neue Varianten)
+
+Kennzahlen: `cd tools && python -m botc score ../setups/trouble-brewing/09-spieler.yaml`
+
+### tb-09-stimmen-der-toten (einsteiger) – z = +1,31, P4
+- Die Idee „Info aus Toden“ (Undertaker, Ravenkeeper) ist gegenüber tb-09-einsteiger erkennbar anders (Jaccard 0,23). Ein Drunk, der sich für den Monk hält, ist eine sanfte Einführung in den Drunk: Der Fehler zeigt sich erst, wenn ein geschützter Spieler stirbt.
+- **Gut optimal:** Investigator, Librarian und Empath geben bis Tag 1 einen harten Kern. Bei zwei Bösen unter neun Spielern ist die Scarlet Woman nach der Investigator-Info auf zwei Spieler eingegrenzt.
+- **Böse optimal:** Der Imp tötet in Nacht 2 den Empath und blufft Soldier, damit er für Nachtangriffe nicht in Frage kommt. Den Ravenkeeper muss er meiden, kennt ihn aber nicht. Die Scarlet Woman rettet einmal. Gut ist klar vorn, für eine Lernrunde ist das gewollt. z liegt am oberen Profilrand.
+- **Wenig Weckmomente für eine Einsteigerrunde:** Investigator und Librarian wachen nur in Nacht 1 auf, Undertaker und Ravenkeeper nur bedingt. Regelmäßig wachen nur Empath, Butler und der Drunk-Monk. Das widerspricht ein Stück der Bakery/TPI-Empfehlung „viele nächtlich aktive Rollen“, löst aber keine Lint aus.
+- Butler und Drunk-als-Monk tauchen im Block wiederholt auf (Drunk-als-Monk auch in tb-11-einsteiger).
+- **Urteil: OK**
+
+### tb-09-bollwerk (fortgeschritten) – z = +0,56, P59
+- **Eigenständigkeit:** Gegenüber tb-09-spion (gleiche Stufe) ist der Beutel fast vollständig anders (Jaccard 0,07). Der gemeldete „knappe Abstand“ betrifft nur die Kennzahlen (beide P59), nicht Rollen oder Spielgefühl. Echte Nähe besteht zu tb-09-gift-und-gin (Poisoner, Saint, Mayor, Undertaker, Empath als Drunk-Rolle). Die Idee (Schutzwall statt Slayer/Drunk) trennt die beiden aber ausreichend.
+- **Böse optimal:** Poisoner in Nacht 1 auf den Empath, den einzigen guten Infogeber in Nacht 1. Dann hat Gut am ersten Tag nichts Verlässliches. Danach pendelt der Poisoner zwischen Monk/Soldier (Kill ermöglichen) und Undertaker. Der Imp blufft Ravenkeeper.
+- **Gut optimal:** Die vielen Nächte ohne Tod verlängern das Spiel und schaffen mehr Hinrichtungen, mehr Undertaker-Infos und ein realistisches Mayor-Finale. Das ist die eigentliche Siegroute von Gut. Gefahr: Bei so wenig Info sind die frühen Hinrichtungen Ratespiel, und der Saint ist unter sieben guten Spielern ein echtes Risiko. Insgesamt halte ich die Heuristik (leicht gut) für plausibel, aber das Ergebnis streut stark.
+- **Regel nicht verifiziert:** watch_out behauptet, bei Mayor-Umleitung auf den Soldier oder auf ein vom Monk geschütztes Ziel sterbe niemand. Das bitte vom Regel-Prüfer anhand der Wiki-Seite des Mayor bestätigen lassen; ich habe es nicht geprüft.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-09-doppelte-krone (experte) – z = +0,56, P59
+- **Der Schwierigkeitsgrad passt nicht:** Laut Projektdefinition heißt experte „viel Fehlinformation, höhere Storyteller-Last“. Diese Variante hat die wenigste Fehlinformation aller sechs 9er-Beutel: kein Gift, kein Drunk, kein Spy, nur den Recluse. Die Komplexität (P59) entspricht exakt der fortgeschrittenen Variante tb-09-bollwerk.
+- **Nähe zu einem Einsteiger-Beutel:** Sechs von acht Nicht-Dämon-Rollen teilt sie mit tb-10-minion-jagd (einsteiger): Investigator, Fortune Teller, Ravenkeeper, Virgin, Mayor, Scarlet Woman. Jaccard 0,55. Ein Experten-Beutel, der eine Spielerzahl weiter als Lernrunde läuft, ist nicht „experte“.
+- **Gut optimal:** Der Investigator grenzt in Nacht 1 die Scarlet Woman (oder den Recluse) auf zwei Spieler ein. Der Fortune Teller testet jede Nacht zwei Spieler zuverlässig, nur Red Herring und Recluse stören. Mit Virgin und Mayor ist Gut klar vorn. Ich sehe Gut deutlicher vorn als die Heuristik.
+- **Böse optimal:** Der Imp tötet in Nacht 2 den Fortune Teller (der Imp handelt vor ihm), blufft Chef und drängt auf die Hinrichtung des Saint. Da Böse nicht weiß, wer der Saint ist, bleibt das Glückssache. TPI: Ein Spiel ohne Gift oder Droge fühlt sich für Böse unfair an. Hier trifft das voll zu.
+- **Korrektur:** Scarlet Woman gegen Spy tauschen. Probeweise bewertet: z = −0,18, P92. Das passt ins Experten-Profil, und das Thema „alle Fähigkeiten funktionieren, die Täuschung liegt in der Registrierung“ wird stärker: Der Recluse erscheint böse, der Spy gut. Dazu kommen Spy und Saint als Experten-Druck. Folgen: Lint tb-spy-saint quittieren (Experten-Herausforderung), tb-spy-ravenkeeper ist nur ein Hinweis. Titel und Begründung („doppelte Krone“ = Scarlet Woman) anpassen. Bluffs prüfen: Der Spy kennt alle Rollen, Chef/Monk/Soldier bleiben passend.
+- **Urteil: ÜBERARBEITEN**
+
+
+## Regelprüfung (Ergänzung: neue Varianten)
+
+Geprüft: `tb-09-stimmen-der-toten`, `tb-09-bollwerk`, `tb-09-doppelte-krone`.
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/09-spieler.yaml -v` → 0 Fehler, 0 Warnungen; keine Hinweise zu den neuen Varianten.
+Basisverteilung 9 Spieler: 5 TF / 2 OS / 1 M / 1 D. Traveller: 0.
+
+### tb-09-stimmen-der-toten – BESTANDEN (mit Anmerkung)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5 TF / 2 OS (butler, drunk) / 1 M / 1 D – korrekt | – |
+| drunk_as | monk – nicht im Spiel, nicht als Bluff | validate |
+| Bluffs | washerwoman, chef, soldier – ok; Monk ausdrücklich ausgeschlossen | – |
+| Nacht 1 | Librarian → Investigator → Empath → Butler – korrekt; Drunk-Monk erst ab N2 | – |
+| Librarian darf den Drunk als „Drunk“ zeigen | korrekt | [Librarian](https://wiki.bloodontheclocktower.com/Librarian) |
+| Butler: ST überwacht nicht; tot freie Stimme (mit Vote-Token) | korrekt | [Butler](https://wiki.bloodontheclocktower.com/Butler): „It is not the Storyteller's responsibility to monitor the Butler“, „Because dead players have no ability, the Butler may vote with their vote token at any time“ |
+| Ravenkeeper ohne Gift/Recluse/Spy immer korrekt | korrekt (kein Spy, kein Recluse, kein Poisoner) | – |
+| Scarlet Woman / Imp-Selbstmord | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+
+Anmerkung: Der Zusatz „(oder 0, wenn keine Outsider im Spiel sind)“ beim Librarian ist hier gegenstandslos (2 Outsider) – kann entfallen.
+
+### tb-09-bollwerk – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5 TF / 2 OS (butler, saint) / 1 M / 1 D – korrekt | – |
+| Bluffs | ravenkeeper, chef, washerwoman – nicht im Spiel | – |
+| Nacht 1 | Poisoner → Empath → Butler – korrekt | – |
+| Mayor-Ersatztod auf Soldier/Monk-geschützten Spieler → niemand stirbt | **korrekt, verifiziert**: „the Soldier, or a player protected by the Monk, that player does not die tonight.“ | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| ST darf Mayor sterben lassen, wenn Gut früh sicher ist | korrekt (Wiki-Empfehlung „On rare occasions …“) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| Soldier/Monk/Saint vergiftet | korrekt | regeldetails.md |
+| Zählung „zwei laufende Infoquellen (Empath, Undertaker)“ | stimmt | – |
+
+Redaktionell (optional): „Wählt er dafür den Soldier …“ – „er“ ist der Storyteller, liest sich aber wie „der Mayor“.
+
+### tb-09-doppelte-krone – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5 TF / 2 OS (saint, recluse) / 1 M / 1 D – korrekt | – |
+| Bluffs | chef, monk, soldier; Alternative butler (Outsider) mit Begründung | regeldetails.md |
+| Nacht 1 | Investigator → FT – korrekt | – |
+| Recluse für Investigator/FT/Ravenkeeper | korrekt | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| Saint ohne Poisoner/Drunk nie vergiftet | korrekt (kein Drunk im Spiel) | – |
+| Virgin + Recluse-Nominierung: nichts passiert | korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| Scarlet Woman ≥5 vor dem Tod, auch wenn danach 4 | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |

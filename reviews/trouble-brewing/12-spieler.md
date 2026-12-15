@@ -90,3 +90,88 @@ Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validat
 Kosmetisch: Die rationale-Zeile ist nach der Korrektur überlang und hat drei Gedankenstriche hintereinander; mit `python -m botc fmt` umbrechen, Einschub besser in Klammern.
 
 ### tb-12-schattenspiel – unverändert (nur Metriken) – BESTANDEN
+
+
+---
+
+# Ergänzung 2026-12-15: drei weitere Varianten (Runde 1)
+
+## Balance-Kritik (Ergänzung: neue Varianten)
+
+Kennzahlen: `cd tools && python -m botc score ../setups/trouble-brewing/12-spieler.yaml`
+
+### tb-12-ohne-gift (einsteiger) – z = +1,16, P28
+- **Gut optimal:** Washerwoman, Chef und Fortune Teller ab Nacht 1, Monk und Undertaker ab Nacht 2, Mayor fürs Finale. Fast alle Infos stimmen. Gut hat bis Tag 2 meist zwei, drei harte Kandidaten.
+- **Böse optimal:** Der Spy liest das Grimoire und liefert dem Imp einen perfekten Bluff (Investigator mit echten Namen). Der Imp meidet Ravenkeeper und Mayor und tötet in Nacht 2 den Fortune Teller. Die Scarlet Woman fängt die erste Imp-Hinrichtung ab. Gut klar vorn, für eine Lernrunde vertretbar.
+- **Spy in einer Einsteigerrunde:** Bei 12 Spielern ist der Spy nicht erzwungen (anders als bei 13 ohne Baron). Ein neuer Spieler, der das ganze Grimoire lesen und daraus Bluffs ableiten soll, ist überfordert und hält die Nacht auf. Der TPI-Startbeutel kommt ohne Spy aus. Spy-Ravenkeeper (Hinweis) macht den Ravenkeeper fast wirkungslos.
+- **Titel nicht unterscheidend:** „Ohne Gift“ trifft auch auf tb-12-armenhaus und tb-13-spiegelkabinett zu. Starke Nähe zu tb-11-nachtschicht (Jaccard 0,50) und tb-13-totenwache (0,53): Einsteiger-Schablone, siehe Block-Bericht.
+- Empfehlung: In den tips ergänzen, dass der Spy das Grimoire nur mit festem Zeitlimit sieht und nicht alles verwerten muss. Den Titel schärfen, z. B. „Der Säufer in der Bibliothek“.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-12-armenhaus (fortgeschritten) – z = −0,55, P28
+- **Komplexität P28 ist unrealistisch niedrig.** Sie entsteht, weil die Heuristik Rollen einzeln summiert und vier Outsider (je 1–2 Punkte) zwei Townsfolk ersetzen. Tatsächlich muss der Storyteller den Recluse gegenüber vier Inforollen dosieren, falsche Undertaker-Rollen erfinden, den Butler überwachen und den Saint ohne Gift-Ausweg verwalten. Die Spieler müssen Outsider zählen. Gefühlt liegt das zwischen P60 und P70. Für fortgeschritten ist das noch vertretbar (Profil 25–80), aber am oberen Rand, nicht am unteren.
+- **Balance: Ich sehe Gut näher an ausgeglichen als die Heuristik.** Bei 12 Spielern mit Baron sind zwangsläufig alle vier TB-Outsider im Spiel. Böse kann also keinen Outsider bluffen. Butler, Recluse und Saint melden sich als Outsider und sind damit praktisch entlastet. Neun Townsfolk-Claims stehen dann sechs möglichen gegenüber (fünf echte und der Drunk). Mit Librarian, Investigator, Chef, Empath und Fortune Teller ohne Gift hat Gut ein starkes Zählargument.
+- **Böse optimal:** Der Imp blufft Washerwoman und bestätigt einen Minion als Townsfolk. Böse drängt auf einen Outsider, der laut Recluse-Registrierung böse wirkt, in der Hoffnung, dass es der Saint ist. Die Scarlet Woman fängt die erste Imp-Hinrichtung ab.
+- **Wiederholung:** Mit tb-13-spiegelkabinett (gleiche Stufe, Nachbarzahl) teilt sie Baron, Scarlet Woman, Drunk, Recluse, Librarian, Investigator, Chef, Empath und Fortune Teller (Jaccard 0,64). Beide haben dazu `drunk_as: undertaker`, ebenso tb-09-einsteiger. Mit tb-11-heiliger-unter-verdacht ist die Nähe 0,50.
+- Empfehlung: `drunk_as: washerwoman` (probeweise unverändert z = −0,55, P28). Drunk-als-Washerwoman kommt im Block nie vor, und die Ähnlichkeit zu tb-13-spiegelkabinett sinkt im Spielgefühl. Folge: In den Bluffs Washerwoman durch Undertaker ersetzen.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-12-klingen-im-dunkeln (experte) – z = −0,24, P67
+- **Böse optimal:** Der Poisoner vergiftet in Nacht 1 noch blind. Ab Nacht 2 kennt Böse über den Spy Slayer, Saint, Mayor und Soldier. Der Poisoner legt sich vorbeugend auf den Slayer, der Imp meidet Mayor und Soldier und tötet den Undertaker. Gleichzeitig baut Böse Druck auf den Saint auf. Dagegen hat Gut nur Investigator und Chef aus Nacht 1.
+- **Gut optimal:** Der Slayer muss an Tag 1 schießen, bevor der Spy ihn kennt. Danach trägt der Schutz (Monk, Soldier, Mayor-Umleitung) das Spiel lang, damit sich Undertaker-Infos sammeln. Ich sehe Böse deutlicher vorn als z = −0,24. Die Quittierung von tb-spy-saint („die Heuristik rechnet es ein“) ist etwas zirkulär, für experte aber akzeptabel.
+- **Wiederholung innerhalb der 12er-Experten:** Mit tb-12-schattenspiel teilt sie Investigator, Undertaker, Monk, Slayer, Poisoner und Spy. Zwei von drei Experten-Ideen bei 12 laufen damit über „Poisoner + Spy + Slayer“. Das ist auch der wiederkehrende Kern bei 10 und 11 (Block-Bericht).
+- **Saint in drei von sechs 12er-Beuteln** (heilige-trunkenheit, armenhaus, klingen-im-dunkeln). Bei armenhaus ist er durch den Baron erzwungen.
+- Für die Abwechslung wäre ein Minion-Paar ohne Poisoner wünschenswert. Bei 12 bleiben dafür nur Spy + Scarlet Woman, das schwächt die Idee. Deshalb kein Pflichttausch. Die Häufung sollte aber bei der nächsten Erzeugung (16–20 bzw. andere Blöcke) berücksichtigt werden.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### Feedback zur Heuristik
+- Komplexität: Recluse und Spy sollten mit der Zahl der betroffenen Inforollen wachsen, der Drunk mit der Art der Scheinrolle (eine falsche Undertaker-Rolle zu erfinden ist mehr Arbeit als ein falscher Slayer). Ein Lint „baron + alle Outsider im Spiel → Böse kann keinen Outsider bluffen“ mit positivem Shift für Gut würde tb-12-armenhaus realistischer bewerten.
+
+
+## Regelprüfung (Ergänzung: neue Varianten)
+
+Geprüft: `tb-12-ohne-gift`, `tb-12-armenhaus`, `tb-12-klingen-im-dunkeln`.
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/12-spieler.yaml -v` → 0 Fehler, 1 Warnung (tb-spy-saint bei klingen-im-dunkeln, quittiert). Hints: ohne-gift (tb-spy-ravenkeeper), klingen (tb-spy-soldier).
+Basisverteilung 12 Spieler: 7 TF / 2 OS / 2 M / 1 D. Traveller: 0.
+
+### tb-12-ohne-gift – ÜBERARBEITEN (Kleinigkeit)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7 TF / 2 OS (butler, drunk) / 2 M / 1 D – korrekt | – |
+| drunk_as | librarian – nicht im Spiel, nicht als Bluff | validate |
+| Bluffs | investigator, empath, soldier – nicht im Spiel | – |
+| Nacht 1 | WW → Drunk(Librarian) → Chef → FT → Butler → Spy – korrekt | – |
+| FT: falsches Ja nur vom Red Herring | korrekt (kein Recluse, kein Poisoner) | regeldetails.md |
+| Spy für Undertaker/Ravenkeeper (auch tot) | korrekt | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| rationale: „Fortune Teller, **Monk** und Butler jede Nacht“ | **falsch für Nacht 1**: Monk wacht erst ab Nacht 2 (watch_out sagt es richtig) | [Monk](https://wiki.bloodontheclocktower.com/Monk), regeldetails.md |
+| „Anders als Spurensuche (Poisoner, Recluse)“ | stimmt | 12-spieler.yaml |
+
+Korrektur: in `rationale` „Fortune Teller und Butler jede Nacht, Monk ab Nacht 2“.
+
+### tb-12-armenhaus – BESTANDEN (mit Anmerkung)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2 OS: 5 TF / 4 OS (butler, drunk, recluse, saint) / 2 M / 1 D – korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| drunk_as | undertaker – nicht im Spiel, nicht als Bluff | – |
+| Bluffs | washerwoman, monk, soldier – nicht im Spiel; kein Outsider-Bluff, begründet | – |
+| Nacht 1 | Librarian → Investigator → Chef → Empath → FT → Butler – korrekt; Drunk-Undertaker nicht in N1 | – |
+| Saint ohne Poisoner nie vergiftet | korrekt (Drunk ist Undertaker, nicht Saint) | [Saint](https://wiki.bloodontheclocktower.com/Saint) |
+| Librarian benennt einen Outsider sicher | korrekt (kein Spy, kein Gift) | – |
+| Recluse für Investigator/Chef/Empath/FT | korrekt | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| „einziges 12er-Setup ohne Poisoner und mit Baron“ | stimmt (ohne-gift hat keinen Baron) | 12-spieler.yaml |
+
+Anmerkung: Tipp „ansagen, dass jede Hinrichtung endgültig ist“ ohne Regelgehalt (optional streichen).
+
+### tb-12-klingen-im-dunkeln – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7 TF / 2 OS (butler, saint) / 2 M / 1 D – korrekt | – |
+| Bluffs | washerwoman, librarian, empath – nicht im Spiel | – |
+| Nacht 1 | Poisoner → Investigator → Chef → Butler → Spy – korrekt | – |
+| Spy nie Dämon → Slayer wirkungslos; vergifteter Slayer verbraucht | korrekt | [Spy](https://wiki.bloodontheclocktower.com/Spy), [Slayer](https://wiki.bloodontheclocktower.com/Slayer) |
+| Soldier/Monk vergiftet, Gift tötet nie | korrekt | regeldetails.md |
+| Saint vergiftet → nichts | korrekt | [Saint](https://wiki.bloodontheclocktower.com/Saint) |
+| Quittierung tb-spy-saint | ehrlich: Lint hat `shift: -1.5`, ist also in balance_z (-0.24) enthalten; Experten-Einstufung passt | data/scripts/trouble-brewing/lints.yaml |

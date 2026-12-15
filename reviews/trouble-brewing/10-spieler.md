@@ -158,3 +158,90 @@ Geprüft: nur die Änderungen aus Commit 3d1969b. `python3 -m botc validate ../s
 | rationale „der Librarian kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen“ | korrekt, die Anmerkung aus Runde 2 ist umgesetzt. Der Librarian lernt einmalig, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat. | Wiki Librarian |
 
 **Urteil: BESTANDEN.**
+
+
+---
+
+# Ergänzung 2026-12-15: drei weitere Varianten (Runde 1)
+
+## Balance-Kritik (Ergänzung: neue Varianten)
+
+Kennzahlen: `cd tools && python -m botc score ../setups/trouble-brewing/10-spieler.yaml`
+
+### tb-10-minion-jagd (einsteiger) – z = +0,70, P50
+- **Gut optimal:** Investigator, Chef, Empath und Fortune Teller decken in Nacht 1 vier Spieler oder Paare ab. Mit zwei Minions unter zehn Spielern hat Gut bis Tag 2 meist einen Minion sicher und einen Imp-Kandidatenkreis über den Fortune Teller. Ein Gift pro Nacht stört, kippt das Spiel aber nicht.
+- **Böse optimal:** Poisoner in Nacht 1 auf den Investigator (falsches Paar). Der Imp blufft Librarian („0 Outsider“ ist unwiderlegbar, aber für Gut auch nutzlos und deshalb leicht verdächtig) oder Undertaker. Die Scarlet Woman fängt die erste Imp-Hinrichtung ab. Gut-lastig, für eine Lernrunde passend.
+- **Mayor in allen drei neuen 10er-Varianten** (minion-jagd, kopfgeld, doppelt-benebelt). Das ist zu viel Wiederholung innerhalb einer Spielerzahl. Für Einsteiger ist der Mayor außerdem die schwierigste Storyteller-Entscheidung (Umleitung) und der einzige Grund für P50 statt einer niedrigen Komplexität.
+- Gegenüber tb-10-einsteiger ausreichend eigenständig (Jaccard 0,38), aber fast deckungsgleich mit tb-11-einsteiger (Jaccard 0,58: Empath, Fortune Teller, Investigator, Poisoner, Ravenkeeper, Scarlet Woman, Virgin).
+- **Korrektur:** Mayor gegen Soldier tauschen. Probeweise bewertet: z = +0,70 (unverändert), P13 statt P50. Der Soldier ist im Block die seltenste Rolle (6 von 36), die Storyteller-Last sinkt, und das Mayor-Übergewicht bei 10 verschwindet. Folgen: Soldier aus bluffs.alternatives nehmen (z. B. durch Mayor ersetzen), Begründungssatz „der Mayor gibt dem Endspiel ein Ziel“ und die Mayor-Hinweise in watch_out/tips entfernen.
+- **Urteil: ÜBERARBEITEN**
+
+### tb-10-kopfgeld (fortgeschritten) – z = +0,70, P50
+- **Böse optimal:** Der Spy liest in Nacht 1 Slayer, Mayor und Ravenkeeper aus dem Grimoire. Ist der Slayer bis Nacht 2 nicht öffentlich geschossen, tötet ihn der Imp. Der Imp meidet Mayor und Ravenkeeper. Der Spy liefert dem Imp eine stimmige Chef-Zahl. Die Scarlet Woman fängt einen Slayer-Treffer ab, solange mindestens fünf Spieler leben.
+- **Gut optimal:** Washerwoman, Investigator und Empath geben einen klaren Start. Der Slayer sollte an Tag 1 schießen, bevor der Spy ihn ausliefert. Ein Treffer macht die Scarlet Woman zum Imp, ab dann tragen Undertaker und Mayor. Ich halte das für ausgeglichen bis leicht gut, wie die Heuristik.
+- **Spy ohne Partner:** Ohne Recluse, Drunk oder Poisoner muss der Spy alles selbst erbluffen (Hinweis tb-spy-no-misdirect). Der Spy-Ravenkeeper-Effekt (Hinweis) macht den Ravenkeeper praktisch wirkungslos. Gut hat also faktisch eine Rolle weniger.
+- **Wiederholung im Block:** Das Konzept und die Kernrollen (Washerwoman, Undertaker, Ravenkeeper, Slayer, Scarlet Woman, „Zeitpunkt des Schusses“) entsprechen tb-08-letzte-kugel. Dazu kommt das dritte Mal Mayor bei 10. Innerhalb der 10er ist die Variante eigenständig (Jaccard 0,29 zu tb-10-showdown).
+- Ein Probetausch Ravenkeeper gegen Monk ergibt z = +0,85 und liegt über dem Profil fortgeschritten. Deshalb ist das kein Vorschlag. Die Nähe zu tb-08-letzte-kugel sollte dann wenigstens in der Begründung offen benannt und das Spielgefühl abgegrenzt werden: hier viel Start-Info und Spy-Wissen, dort Info-Armut.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-10-doppelt-benebelt (experte) – z = −1,06, P86
+- **Böse optimal:** Der Baron erzeugt zwei Outsider, sichtbar ist davon nur der Butler, denn der Drunk hält sich für den Slayer. Der empfohlene Saint-Bluff des Imp passt damit exakt zur Outsider-Zahl und ist ohne Librarian nicht zu widerlegen. Das ist ein sehr starker Zug, der Gut von der richtigen Hinrichtung abhält. Der Poisoner arbeitet nachts auf Empath und Fortune Teller.
+- **Gut optimal:** Empath, Fortune Teller und Undertaker sind die einzigen laufenden Infos. Die Virgin kann einen Townsfolk bestätigen, der Mayor gibt ein Finale. Der „Slayer“-Schuss scheitert immer und entlastet dabei sein Ziel fälschlich. Die Heuristik (deutlich böse) halte ich für zutreffend, eher noch zu mild wegen des Saint-Bluffs.
+- **Drunk-als-Slayer zum dritten Mal in benachbarten Spielerzahlen:** auch in tb-11-barons-gefolge und tb-12-heilige-trunkenheit. Drunk-als-Washerwoman kommt im ganzen Block nie vor.
+- Empfehlung: `drunk_as: washerwoman` (probeweise unverändert z = −1,06, P86). Der Drunk liefert dann eine falsche Nacht-1-Info statt eines leeren Schusses, und das passt besser zum Titel „doppelt benebelt“ (zwei Störquellen auf Infos). Bluff-Hinweis „Slayer ist Scheinrolle“ entsprechend ändern. Slayer wäre dann ein frecher Alternativ-Bluff.
+- Der Mayor zum dritten Mal bei 10 (siehe oben). Bei Umsetzung der Korrektur an tb-10-minion-jagd wird das ausreichend entschärft.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### Feedback zur Heuristik
+- Drunk-Störwert = 1 + (Wert der Scheinrolle)/2. Für den Slayer (utility 2) ergibt das 2, obwohl ein Drunk-Slayer kaum Info verfälscht. Er nimmt Gut nur eine Waffe weg und erzeugt höchstens eine falsche Entlastung. Für den Saint-Bluff in Baron-Beuteln ohne Librarian gibt es keine Lint. Das ist ein reales, nicht abgebildetes Plus für Böse.
+
+
+## Regelprüfung (Ergänzung: neue Varianten)
+
+Geprüft: `tb-10-minion-jagd`, `tb-10-kopfgeld`, `tb-10-doppelt-benebelt`.
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/10-spieler.yaml -v` → 0 Fehler, 0 Warnungen. Hinweise: kopfgeld (tb-spy-no-misdirect, tb-spy-ravenkeeper), doppelt-benebelt (tb-drunk-poisoner) – Hints, kein Quittierzwang.
+Basisverteilung 10 Spieler: 7 TF / 0 OS / 2 M / 1 D. Traveller: 0.
+
+### tb-10-minion-jagd – BESTANDEN (mit Anmerkung)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7/0/2/1 – korrekt | – |
+| Bluffs | librarian, undertaker, monk – ok; Librarian bei 0 OS zeigt 0 | regeldetails.md |
+| Nacht 1 | Poisoner → Investigator → Chef → Empath → FT – korrekt | – |
+| Vergiftete Virgin verbraucht ihre Fähigkeit | **korrekt, verifiziert**: „even if the Virgin was poisoned or drunk“ | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| Mayor-Umleitung auf Ravenkeeper weckt diesen | korrekt (Nachttod) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| Imp-Selbstmord mit SW + Poisoner | korrekt | regeldetails.md |
+| „Anders als Volle Information“ | stimmt (dort WW/Lib/UT/Monk) | 10-spieler.yaml |
+
+Anmerkung: „Virgin und Ravenkeeper liefern öffentlich überprüfbare Bestätigungen“ – nur die Virgin-Auslösung ist öffentlich; die Ravenkeeper-Info ist privat und nicht überprüfbar. Formulierung präzisieren (optional).
+
+### tb-10-kopfgeld – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7/0/2/1 – korrekt | – |
+| Bluffs | chef, fortuneteller, monk – nicht im Spiel | – |
+| Nacht 1 | Washerwoman → Investigator → Empath → Spy – korrekt | – |
+| Spy nie Dämon → Slayer-Schuss wirkungslos | korrekt | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| Spy registriert für Undertaker/Ravenkeeper als gute Rolle, auch tot | korrekt („even if dead“) | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| SW nach Slayer-Treffer ≥5 Lebende | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+| Hinweis des Auftraggebers „vergiftete Virgin“ | nicht anwendbar – keine Virgin und kein Poisoner in dieser Variante | – |
+| „Anders als Showdown in Ravenswood: kein Poisoner, Monk, Virgin“ | stimmt | 10-spieler.yaml |
+
+### tb-10-doppelt-benebelt – ÜBERARBEITEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2 OS: 5 TF / 2 OS (butler, drunk) / 2 M / 1 D – korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| drunk_as | slayer – nicht im Spiel, nicht als Bluff | validate |
+| Bluffs | chef, monk, saint – Saint-Bluff (Outsider) begründet, „schützt aber nicht“ korrekt | regeldetails.md |
+| Nacht 1 | Poisoner → Empath → FT → Butler – korrekt; Drunk-Slayer wacht nie | – |
+| Vergiftete Virgin verbraucht Fähigkeit | korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| Vergifteter Mayor lenkt nicht um | korrekt | – |
+| Tipp „niemand kann sie [die Outsider] bestätigen (kein Librarian)“ | **falsch**: Der Undertaker sieht bei Hinrichtung des Drunk „Drunk“ bzw. den Butler | [Undertaker](https://wiki.bloodontheclocktower.com/Undertaker) |
+| Fehlender Hinweis: Drunk (hält sich für Slayer) oder Butler nominiert die Virgin | nicht erwähnt – Outsider werden nicht hingerichtet, Virgin-Fähigkeit verbraucht | [Virgin](https://wiki.bloodontheclocktower.com/Virgin), Beispiel „The Drunk … nominates the Virgin. The Drunk remains alive“ |
+
+Korrektur:
+1. Tipp umformulieren, z. B. „… kein Librarian; nur der Undertaker kann einen hingerichteten Outsider bestätigen“.
+2. watch_out ergänzen: „Nominiert der Drunk (glaubt Slayer) oder der Butler die Virgin, wird niemand hingerichtet – beide sind Outsider; die Virgin-Fähigkeit ist trotzdem verbraucht.“

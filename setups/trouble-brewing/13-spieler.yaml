@@ -197,15 +197,19 @@ variants:
     tips:
     - Neulingen am ersten Tag erklären, dass Undertaker und Ravenkeeper erst später Infos bekommen – das hält sie
       im Gespräch, auch wenn Nacht 1 für sie leer bleibt.
-    - Den Mayor-Abprall sparsam und nachvollziehbar einsetzen; in einer Lernrunde lieber den Angriff auf den Mayor
-      wirken lassen als die Gruppe mit einem unerklärlichen Tod zu verwirren.
+    - Für Storyteller, die zum ersten Mal leiten - die Mayor-Umleitung ist eine Kann-Regel. Greift der Imp den Mayor
+      an, im Zweifel den Angriff normal wirken lassen. Wer umleiten will, entscheidet das vor dem Spiel grundsätzlich
+      (z. B. nur in den letzten Nächten, um das Mayor-Finale zu ermöglichen) und behandelt das neue Opfer wie einen
+      normalen Nachttod - stirbt so der Ravenkeeper, wacht er auf. Nie ansagen, dass umgeleitet wurde.
     - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
   acknowledged_lints:
   - id: P-COMPLEXITY
-    reason: Perzentil 59 statt höchstens 55, allein durch den Mayor (Komplexitätsgewicht 2). Ohne Baron ist die
-      Minion-Riege fest (Poisoner, Spy, Scarlet Woman), und um sich von „Die große Ratsversammlung“ abzuheben, braucht
-      die Variante Mayor oder Slayer; der Slayer kann ein Einsteigerspiel früh beenden, der Mayor nicht. Die Zusatzlast
-      trägt vor allem der Storyteller (Abprall-Entscheidung), nicht die Neulinge.
+    reason: Perzentil 59 statt höchstens 55; alleinige Ursache ist der Mayor (Komplexitätsgewicht 2). Mit Soldier
+      statt Mayor läge die Variante bei P14 – die 13er-Perzentile springen bei einem einzigen Punkt, weil die Verteilung
+      ohne Baron sehr schmal ist. Der Soldier wäre regeltechnisch möglich und würde die Warnung beseitigen, ergäbe
+      aber fast einen Klon von tb-13-einsteiger (Jaccard 0,71). Der Mayor ist bewusst als Endspielziel gewählt;
+      er beendet das Spiel nicht früh. Die Mehrlast ist die Umleitungs-Entscheidung, und Einsteiger-Runden werden
+      oft von neuen Storytellern geleitet – dafür steht in den tips eine konkrete Faustregel.
   sources:
   - https://wiki.bloodontheclocktower.com/Undertaker
   - https://wiki.bloodontheclocktower.com/Ravenkeeper

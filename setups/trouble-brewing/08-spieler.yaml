@@ -245,7 +245,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Virgin
   metrics: {balance_z: 0.46, complexity_pct: 32}
 - id: tb-08-baron-und-gefolge
-  title: Der Baron und sein Gefolge
+  title: Zählappell
   difficulty: experte
   status: entwurf
   characters:

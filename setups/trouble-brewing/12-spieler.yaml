@@ -141,7 +141,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Recluse
   metrics: {balance_z: -0.24, complexity_pct: 67}
 - id: tb-12-ohne-gift
-  title: Ohne Gift
+  title: Der Säufer in der Bibliothek
   difficulty: einsteiger
   status: entwurf
   characters:
@@ -160,8 +160,8 @@ variants:
   rationale: |-
     Lernrunde ohne Poisoner: Die einzige Quelle falscher Infos ist der Drunk, der sich für den Librarian hält,
     dazu kommen gelegentliche Spy-Registrierungen. Anders als in „Spurensuche“ (Poisoner, Recluse) stimmt also
-    fast jede Info – Gut lernt, Infos zu verknüpfen, statt jede anzuzweifeln. Viele Weckmomente: Fortune Teller,
-    Monk und Butler jede Nacht, Undertaker nach Hinrichtungen, Ravenkeeper bei seinem Tod, Washerwoman und Chef in
+    fast jede Info – Gut lernt, Infos zu verknüpfen, statt jede anzuzweifeln. Viele Weckmomente: Fortune Teller und
+    Butler jede Nacht, Monk ab Nacht 2, Undertaker nach Hinrichtungen, Ravenkeeper bei seinem Tod, Washerwoman und Chef in
     Nacht 1. Der Mayor gibt dem Endspiel ein Ziel ohne Frühende-Risiko. Böse gleicht über Wissen aus: Der Spy kennt
     alle Rollen (auch den Ravenkeeper) und versorgt den Imp mit passenden Bluffs, die Scarlet Woman fängt einen
     frühen Imp-Treffer ab. Ohne Empath, damit die Runde nicht zu gut-lastig wird; die Heuristik sieht Gut trotzdem
