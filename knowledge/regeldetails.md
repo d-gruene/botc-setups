@@ -42,6 +42,27 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - **Nacht 1 (TB):** Minion-Info → Dämon-Info → Poisoner → Washerwoman → Librarian → Investigator →
   Chef → Empath → Fortune Teller → Butler → Spy. Gerüst immer mit `python -m botc nightorder` erzeugen.
 
+## Bad Moon Rising
+- **Zombuul:** tötet nachts (ab Nacht 2) nur, wenn an diesem Tag niemand gestorben ist – eine Hinrichtung
+  eines Lebenden zählt als Tod. Beim ersten Tod wird er als tot verkündet, lebt aber weiter und registriert
+  als tot (u. a. kein lebender Nachbar für die Tea Lady). Stirbt er vergiftet/betrunken, gewinnt Gut.
+  [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul)
+- **Moonchild:** Wählt öffentlich, kurz nachdem es von seinem Tod erfährt; ist das Ziel gut, stirbt es
+  **in der Nacht**, nicht sofort. Böses Ziel: nichts passiert. Geschützte Spieler (Sailor, Fool, Tea Lady,
+  Innkeeper) sterben nicht. [Moonchild](https://wiki.bloodontheclocktower.com/Moonchild)
+- **Godfather:** lernt in Nacht 1 die Outsider-Rollen im Spiel. Zusatzkill nur, wenn ein Outsider **tagsüber**
+  gestorben ist (auch z. B. ein Tinker), höchstens einer pro Nacht; nachts gestorbene Outsider zählen nicht.
+  [Godfather](https://wiki.bloodontheclocktower.com/Godfather)
+- **Pukka:** wacht schon in Nacht 1 und vergiftet; in Nacht 1 stirbt niemand. Der zuvor Vergiftete stirbt in
+  der nächsten Nacht. Exorcist auf dem Pukka: keine neue Vergiftung, kein Tod in dieser Nacht. Innkeeper
+  schützt vor dem Pukka-Tod. [Pukka](https://wiki.bloodontheclocktower.com/Pukka)
+- **Lunatic:** wird in Nacht 1 wie der Dämon geweckt: beliebige Spieler als „Minions“, drei Bluffs – diese
+  dürfen sogar im Spiel sein. Der echte Dämon erfährt, wer der Lunatic ist, und jede Nacht dessen Ziele; die
+  Ziele des Lunatic haben keine Wirkung. [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic)
+- **Mastermind:** Wird der Dämon hingerichtet, gibt es einen weiteren Tag. Wird dann ein guter Spieler
+  hingerichtet, gewinnt Böse; wird ein böser oder **niemand** hingerichtet, gewinnt Gut. Nur wenn der
+  Mastermind lebt. [Mastermind](https://wiki.bloodontheclocktower.com/Mastermind)
+
 ## Allgemein
 - Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**; bei 5–6 Spielern kennen sich
   Böse nicht und der Dämon bekommt keine Bluffs. [Wiki – Setup](https://wiki.bloodontheclocktower.com/Setup)
