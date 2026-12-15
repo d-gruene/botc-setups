@@ -29,3 +29,18 @@ def test_site_builds_with_both_languages(tmp_path):
     assert re.search(r"<img src='https://wiki\.bloodontheclocktower\.com/images/[^']+Icon_imp\.png'", tb)
     assert not list(tmp_path.glob("**/*.png"))
     assert (tmp_path / "index.html").exists()
+
+
+def test_team_names_follow_official_glossary():
+    from botc.site import TEAM_LABEL
+    assert TEAM_LABEL["townsfolk"]["de"] == "Bürger"
+    assert TEAM_LABEL["minion"]["de"] == "Schergen"
+
+
+def test_scripts_sorted_by_difficulty(tmp_path):
+    from botc.site import sorted_script_ids
+    ids = sorted_script_ids()
+    assert ids.index("trouble-brewing") < ids.index("bad-moon-rising")
+    build(tmp_path)
+    index = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert index.index("trouble-brewing.html") < index.index("bad-moon-rising.html")
