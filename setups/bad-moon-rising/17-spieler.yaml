@@ -5,7 +5,7 @@ variants:
 - id: bmr-17-einsteiger
   title: Aufladen
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [courtier, minstrel, professor, chambermaid, exorcist, gossip, sailor, pacifist, grandmother]
     outsiders: [moonchild, tinker]
@@ -63,7 +63,7 @@ variants:
 - id: bmr-17-zwei-maeuler
   title: Zwei Mäuler
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [innkeeper, exorcist, sailor, chambermaid, professor, tealady, gambler, pacifist, gossip]
     outsiders: [lunatic, moonchild]
@@ -123,7 +123,7 @@ variants:
 - id: bmr-17-untote-maske
   title: Untote Maske
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [innkeeper, minstrel, gambler, exorcist, professor, gossip, chambermaid, grandmother]
     outsiders: [lunatic, goon, tinker]
@@ -138,10 +138,8 @@ variants:
       Tage.
   bluffs:
     recommended: [sailor, courtier, pacifist]
-    alternatives: [moonchild]
-    notes: 'Sailor erklärt, warum er nachts nicht stirbt; Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
-      ist; Pacifist ist passiv und kaum zu widerlegen. Alternative: Moonchild ist ein Outsider-Bluff, der Gut vor
-      einer Hinrichtung zögern lässt.'
+    notes: Sailor erklärt, warum er nachts nicht stirbt; Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
+      ist; Pacifist ist passiv und kaum zu widerlegen.
   rationale: |-
     Ein Lunatic hält sich für den Po, der echte Zombuul tötet nur nach Tagen ohne Tod und überlebt seinen ersten
     Tod scheinbar. Der Godfather bringt einen dritten Outsider (Tinker) und tötet nach Outsider-Toden am Tag; der Goon

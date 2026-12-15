@@ -5,7 +5,7 @@ variants:
 - id: bmr-20-einsteiger
   title: Die ganze Stadt
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [courtier, grandmother, minstrel, pacifist, gossip, innkeeper, chambermaid, tealady, professor]
     outsiders: [goon, tinker]
@@ -63,7 +63,7 @@ variants:
 - id: bmr-20-mondfinsternis
   title: Mondfinsternis
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [pacifist, gambler, gossip, minstrel, chambermaid, sailor, grandmother, innkeeper, tealady]
     outsiders: [lunatic, moonchild]
@@ -128,7 +128,7 @@ variants:
 - id: bmr-20-der-letzte-akt
   title: Der letzte Akt
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [tealady, exorcist, sailor, chambermaid, innkeeper, courtier, professor, gossip]
     outsiders: [moonchild, tinker, lunatic]
@@ -176,6 +176,7 @@ variants:
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Der Lunatic hält sich für den Zombuul: nur in Nächten nach einem Tag ohne Tod wecken.'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit

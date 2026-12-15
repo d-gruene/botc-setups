@@ -5,7 +5,7 @@ variants:
 - id: bmr-16-einsteiger
   title: Der lange Tag
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [sailor, gambler, chambermaid, pacifist, gossip, grandmother, minstrel, innkeeper, courtier, fool]
     outsiders: [moonchild]
@@ -68,7 +68,7 @@ variants:
 - id: bmr-16-der-pate-wacht
   title: Der Pate wacht
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [professor, innkeeper, grandmother, pacifist, gambler, chambermaid, tealady, minstrel, gossip, fool]
     outsiders: [lunatic]
@@ -113,6 +113,7 @@ variants:
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
+    - 'Der Lunatic hält sich für den Zombuul: nur in Nächten nach einem Tag ohne Tod wecken.'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
@@ -131,7 +132,7 @@ variants:
 - id: bmr-16-giftnebel
   title: Giftnebel
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [tealady, innkeeper, exorcist, minstrel, gossip, pacifist, professor, grandmother, gambler]
     outsiders: [lunatic, goon]
@@ -173,6 +174,7 @@ variants:
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Der Lunatic hält sich für den Zombuul: nur in Nächten nach einem Tag ohne Tod wecken.'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit

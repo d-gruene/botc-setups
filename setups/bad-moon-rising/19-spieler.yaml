@@ -5,7 +5,7 @@ variants:
 - id: bmr-19-einsteiger
   title: Der Pate schläft
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [innkeeper, professor, fool, chambermaid, gossip, gambler, pacifist, grandmother, minstrel, tealady]
     outsiders: [goon]
@@ -21,10 +21,8 @@ variants:
       Pool zwangsläufig größer – dann auch Bishop zulassen und vorher erklären.'
   bluffs:
     recommended: [sailor, courtier, tinker]
-    alternatives: [moonchild]
-    notes: 'Sailor erklärt, warum er nachts nicht stirbt; Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
-      ist; Tinker ist ein Outsider-Bluff, der einen plötzlichen Tod erklären kann. Alternative: Moonchild ist ein
-      Outsider-Bluff, der Gut vor einer Hinrichtung zögern lässt.'
+    notes: Sailor erklärt, warum er nachts nicht stirbt; Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
+      ist; Tinker ist ein Outsider-Bluff, der einen plötzlichen Tod erklären kann.
   rationale: |-
     Der Godfather nimmt einen Outsider weg – nur der Goon bleibt. Der Zombuul tötet nur nach Tagen ohne Tod, der
     Devil's Advocate bewahrt einen gewählten Spieler vor dem Hinrichtungstod. Zehn Townsfolk mit vielen Infos und Schutz.
@@ -67,7 +65,7 @@ variants:
 - id: bmr-19-doppelter-po
   title: Doppelter Po
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [tealady, gambler, pacifist, exorcist, gossip, courtier, professor, sailor, grandmother]
     outsiders: [lunatic, goon]
@@ -127,7 +125,7 @@ variants:
 - id: bmr-19-schlachthaus
   title: Schlachthaus
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [courtier, exorcist, tealady, chambermaid, sailor, gossip, gambler, fool]
     outsiders: [lunatic, goon, tinker]

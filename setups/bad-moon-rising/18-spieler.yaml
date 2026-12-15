@@ -5,7 +5,7 @@ variants:
 - id: bmr-18-einsteiger
   title: Gefräßige Nächte
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [minstrel, gossip, courtier, pacifist, tealady, chambermaid, fool, innkeeper, professor, grandmother]
     outsiders: [goon]
@@ -64,7 +64,7 @@ variants:
 - id: bmr-18-giftiger-pate
   title: Der giftige Pate
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [pacifist, minstrel, gambler, professor, tealady, fool, grandmother, sailor, gossip, chambermaid]
     outsiders: [goon]
@@ -125,7 +125,7 @@ variants:
 - id: bmr-18-wahnsinnige-ladung
   title: Wahnsinnige Ladung
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [fool, sailor, gossip, chambermaid, minstrel, tealady, exorcist, pacifist, gambler]
     outsiders: [goon, lunatic]
@@ -168,6 +168,7 @@ variants:
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Der Lunatic hält sich für den Zombuul: nur in Nächten nach einem Tag ohne Tod wecken.'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
     - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
