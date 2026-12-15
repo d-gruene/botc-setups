@@ -101,6 +101,8 @@ section.count>h2 .dist{font-family:var(--sans);font-size:.8rem;color:var(--mute)
 .tok:hover .disc{transform:translateY(-2px) scale(1.04)}
 .disc img{width:118%;height:118%;object-fit:contain;position:absolute;inset:-9%;filter:drop-shadow(0 1px 1px #0006)}
 .disc .ini{font-family:var(--serif);font-weight:700;color:#3a2a17;font-size:1.15rem}
+/* Initialen nur als Rückfall: solange ein Bild im Plättchen steckt, ausblenden (das Skript entfernt Bilder, die nicht laden) */
+.disc:has(img) .ini{visibility:hidden}
 .tok .nm{font-size:.74rem;line-height:1.2;margin-top:.3rem;max-width:84px}
 .tok .sub{font-size:.66rem;color:var(--mute);line-height:1.15}
 .tok .as{position:absolute;right:2px;top:38px;width:28px;height:28px}
