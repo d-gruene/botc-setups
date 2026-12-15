@@ -69,3 +69,16 @@ lints:
     level: hint
     when: {all: [gambler, gossip, chambermaid, grandmother, tinker, moonchild, godfather, zombuul]}
     message: Entspricht dem im BMR-Almanach empfohlenen Setup für erstmalige Storyteller.
+
+  # Aus der Balance-Kritik BMR 06–10
+  - id: bmr-low-info
+    level: hint
+    when:
+      count: {roles: [grandmother, chambermaid, gambler, exorcist], max: 1}
+    shift: -1
+    message: Höchstens eine echte Informationsrolle – Schutz ersetzt keine Info, Gut rät nur länger.
+
+  - id: bmr-zombuul-fool-bluff
+    level: hint
+    when: {all: [zombuul]}
+    message: Den Fool nicht als Zombuul-Bluff vergeben – der Scheintod des Zombuul wird als Tod verkündet.

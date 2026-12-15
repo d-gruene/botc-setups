@@ -57,14 +57,26 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   gestorben ist (auch z. B. ein Tinker), höchstens einer pro Nacht; nachts gestorbene Outsider zählen nicht.
   [Godfather](https://wiki.bloodontheclocktower.com/Godfather)
 - **Pukka:** wacht schon in Nacht 1 und vergiftet; in Nacht 1 stirbt niemand. Der zuvor Vergiftete stirbt in
-  der nächsten Nacht. Exorcist auf dem Pukka: keine neue Vergiftung, kein Tod in dieser Nacht. Innkeeper
-  schützt vor dem Pukka-Tod. [Pukka](https://wiki.bloodontheclocktower.com/Pukka)
-- **Lunatic:** wird in Nacht 1 wie der Dämon geweckt: beliebige Spieler als „Minions“, drei Bluffs – diese
-  dürfen sogar im Spiel sein. Der echte Dämon erfährt, wer der Lunatic ist, und jede Nacht dessen Ziele; die
+  der nächsten Nacht. Exorcist auf dem Pukka: keine neue Vergiftung, aber der zuvor Vergiftete stirbt
+  **trotzdem**. Tea Lady und Innkeeper können vor dem Pukka-Tod schützen. [Pukka](https://wiki.bloodontheclocktower.com/Pukka)
+- **Lunatic:** wird in Nacht 1 wie der Dämon geweckt: so viele beliebige Spieler als „Minions“, wie Minions im
+  Spiel sind, dazu drei Bluffs – diese dürfen sogar im Spiel sein. Der echte Dämon sieht in Nacht 1 den
+  Lunatic-Token und erfährt, wer der Lunatic ist (nicht dessen Bluffs); danach jede Nacht dessen Ziele. Die
   Ziele des Lunatic haben keine Wirkung. [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic)
 - **Mastermind:** Wird der Dämon hingerichtet, gibt es einen weiteren Tag. Wird dann ein guter Spieler
   hingerichtet, gewinnt Böse; wird ein böser oder **niemand** hingerichtet, gewinnt Gut. Nur wenn der
   Mastermind lebt. [Mastermind](https://wiki.bloodontheclocktower.com/Mastermind)
+
+- **Goon:** Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+  der Goon übernimmt dessen Gesinnung (wechselt also nur bei abweichender Gesinnung).
+  [Goon](https://wiki.bloodontheclocktower.com/Goon)
+- **Tea Lady:** Ihre geschützten Nachbarn sterben auch durch Hinrichtung nicht; nur der Assassin tötet sie.
+  [Tea Lady](https://wiki.bloodontheclocktower.com/Tea_Lady)
+- **Storyteller verrät nichts:** Nie erklären, warum ein Spiel weitergeht oder jemand überlebt (Mastermind,
+  Zombuul, Sailor, Devil's Advocate, Pacifist, Fool).
+- **Bluffs gegen den eigenen Dämon:** Ein Zombuul darf nicht den Fool bluffen – sein Scheintod wird als Tod
+  verkündet und entlarvt den Claim.
+- Schutzbeispiele (z. B. beim Assassin) nur mit Rollen nennen, die im Spiel sind.
 
 ## Traveller (16–20 Spieler)
 - Anzahl = Spieler − 15; die Rolle wählt der Spieler, die Gesinnung der Storyteller.
