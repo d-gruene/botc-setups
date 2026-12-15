@@ -140,3 +140,188 @@ variants:
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Recluse
   metrics: {balance_z: -0.24, complexity_pct: 67}
+- id: tb-12-ohne-gift
+  title: Der Säufer in der Bibliothek
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, chef, fortuneteller, undertaker, monk, ravenkeeper, mayor]
+    outsiders: [butler, drunk]
+    minions: [spy, scarletwoman]
+    demon: imp
+  drunk_as: librarian
+  travellers: {count: 0}
+  bluffs:
+    recommended: [investigator, empath, soldier]
+    alternatives: [virgin]
+    notes: Investigator ist eine Nacht-1-Info, die der Spy mit Grimoire-Wissen stimmig machen kann. Der Empath-Bluff
+      liefert jede Nacht eine frei gestaltbare Zahl, Soldier erklärt Nächte ohne Angriff. Virgin nur, wenn der Bluffende
+      eine Nominierung riskieren will. Librarian ist die Scheinrolle des Drunk und scheidet aus.
+  rationale: |-
+    Lernrunde ohne Poisoner: Die einzige Quelle falscher Infos ist der Drunk, der sich für den Librarian hält,
+    dazu kommen gelegentliche Spy-Registrierungen. Anders als in „Spurensuche“ (Poisoner, Recluse) stimmt also
+    fast jede Info – Gut lernt, Infos zu verknüpfen, statt jede anzuzweifeln. Viele Weckmomente: Fortune Teller und
+    Butler jede Nacht, Monk ab Nacht 2, Undertaker nach Hinrichtungen, Ravenkeeper bei seinem Tod, Washerwoman und Chef in
+    Nacht 1. Der Mayor gibt dem Endspiel ein Ziel ohne Frühende-Risiko. Böse gleicht über Wissen aus: Der Spy kennt
+    alle Rollen (auch den Ravenkeeper) und versorgt den Imp mit passenden Bluffs, die Scarlet Woman fängt einen
+    frühen Imp-Treffer ab. Ohne Empath, damit die Runde nicht zu gut-lastig wird; die Heuristik sieht Gut trotzdem
+    deutlich vorn – für eine Lernrunde vertretbar, für eine geübte Gruppe zu leicht.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat (der Spy darf als Townsfolk
+      registrieren).
+    - Drunk - glaubt, Librarian zu sein; wie Librarian wecken, Info darf falsch sein.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (der Spy darf als gut registrieren).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Librarian geweckt; seine Info darf falsch sein, er selbst sieht sich als Townsfolk.
+    - Der Spy registriert nie als Dämon – ein falsches Ja beim Fortune Teller kommt nur vom Red Herring.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt; er wählt jede Nacht neu.
+    - Der Monk wacht ab Nacht 2 und kann sich nicht selbst schützen; der Undertaker wacht nur nach Hinrichtungen,
+      ein hingerichteter Spy darf ihm eine andere Rolle zeigen.
+    - Der Ravenkeeper wacht nur, wenn er nachts stirbt; der Spy darf ihm gegenüber als gute Rolle registrieren.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Spy-Registrierungen sparsam einsetzen – ohne Poisoner sind sie neben dem Drunk die einzige Täuschung; jede
+      soll im Rückblick erklärbar sein.
+    - Die Drunk-Info plausibel halten (eine Outsider-Rolle, die im Spiel sein könnte), damit der Fehler später nachvollziehbar
+      ist.
+    - Dem Spy nachts Zeit fürs Grimoire geben, aber ein Zeitlimit setzen.
+    - Vor dem ersten Tag die Butler-Abstimmungsregel für alle kurz erklären.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 1.16, complexity_pct: 28}
+- id: tb-12-armenhaus
+  title: Das Armenhaus
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [librarian, investigator, chef, empath, fortuneteller]
+    outsiders: [butler, drunk, recluse, saint]
+    minions: [baron, scarletwoman]
+    demon: imp
+  drunk_as: undertaker
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, monk, soldier]
+    alternatives: [mayor, ravenkeeper]
+    notes: Alle vier Outsider sind im Spiel, ein Outsider-Bluff ist daher unmöglich – Böse muss Townsfolk beanspruchen.
+      Washerwoman ist eine frei erfundene Nacht-1-Info, Monk erklärt nächtliches Aufwachen, Soldier Nächte ohne
+      Angriff. Mayor oder Ravenkeeper als Alternative für ruhigere Bluffer. Undertaker ist die Scheinrolle des Drunk.
+  rationale: |-
+    Der Baron holt alle vier Outsider ins Spiel: Butler, Recluse, Saint und einen Drunk, der sich für den
+    Undertaker hält und nach Hinrichtungen womöglich falsche Rollen sieht. Nur fünf echte Townsfolk, dafür alle
+    fünf Inforollen – und kein Poisoner und kein Spy: Die Fehlinformation kommt allein aus den Outsidern. Der
+    Librarian benennt einen der vier Outsider sicher; Investigator, Chef, Empath und Fortune Teller müssen den
+    Recluse einkalkulieren. Der Saint macht jede Hinrichtung gefährlich, die Scarlet Woman sichert den Imp ab.
+    Gegenüber „Heilige Trunkenheit“ und „Schattenspiel“ das einzige 12er-Setup ohne Poisoner und mit Baron. Die
+    Heuristik sieht Böse leicht vorn.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Recluse darf als Minion
+      registrieren).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (der Recluse darf als böse registrieren).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen (der Recluse darf als böse registrieren).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist (der Recluse darf als Dämon registrieren).
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 5 Townsfolk, 4 Outsider, 2 Minions, 1 Dämon.'
+    - Wird der Saint hingerichtet, gewinnt Böse sofort. Ohne Poisoner gibt es keinen vergifteten Saint – die Regel
+      greift immer.
+    - Der Drunk wird wie der Undertaker nur in Nächten nach einer Hinrichtung geweckt; die gezeigte Rolle darf falsch
+      sein.
+    - Der Recluse kann gegenüber Investigator, Chef, Empath und Fortune Teller als böse bzw. Minion/Dämon registrieren.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Die Drunk-Undertaker-Rollen plausibel wählen (z. B. eine Rolle, die der Hingerichtete beansprucht hat), damit
+      der Fehler im Rückblick erklärbar bleibt.
+    - Recluse-Registrierungen dosieren; mit nur fünf Townsfolk wiegt jede Täuschung schwer.
+    - Vor Spielbeginn die Saint-Regel ausdrücklich erklären – eine Hinrichtung des Saint beendet das Spiel sofort
+      mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist; auch nicht, wenn der Butler den Saint als Meister
+      wählt.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Librarian
+  metrics: {balance_z: -0.55, complexity_pct: 28}
+- id: tb-12-klingen-im-dunkeln
+  title: Klingen im Dunkeln
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, chef, undertaker, monk, soldier, mayor, slayer]
+    outsiders: [butler, saint]
+    minions: [poisoner, spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, librarian, empath]
+    alternatives: [ravenkeeper, fortuneteller]
+    notes: Mit Grimoire-Wissen des Spy können Washerwoman und Librarian echte Rollen nennen – ein Librarian-Bluff
+      kann sogar korrekt auf Saint oder Butler zeigen. Der Empath-Bluff liefert jede Nacht eine Zahl, die Böse frei
+      gestalten kann. Fortune Teller als Alternative, wenn der Imp selbst Ja/Nein-Infos streuen will.
+  rationale: |-
+    Ein Spiel der harten Werkzeuge: Slayer, Mayor, Monk und Soldier sind Aktions- und Schutzrollen, echte Info
+    liefern nur Investigator, Chef und Undertaker – wiederkehrend nur der Undertaker. Poisoner und Spy stehen
+    gegenüber: Der Spy kennt jede Rolle, auch den Saint, und Böse kann Gut gezielt zu dessen Hinrichtung drängen;
+    der Poisoner kann Slayer-Schuss, Monk-Schutz oder Mayor treffen. Gut gewinnt über öffentliche Klarheit
+    (Slayer-Schuss, Mayor-Endspiel), Böse über Wissen. Anders als „Schattenspiel“ kein Drunk und kein Recluse –
+    die Spannung liegt im Saint und in wenig laufender Information.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Spy darf als gut registrieren,
+      dann den Poisoner zeigen).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (der Spy darf als gut registrieren).
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer der Saint ist vergiftet; dann passiert nichts.
+    - Der Spy registriert nie als Dämon – ein Slayer-Schuss auf den Spy tötet ihn nicht. Ein vergifteter Slayer
+      verbraucht seine Fähigkeit trotzdem.
+    - Ein vergifteter Monk schützt nicht, ein vergifteter Soldier ist ungeschützt; Gift selbst tötet nie.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Der Undertaker wacht nur nach Hinrichtungen; ein hingerichteter Spy darf ihm eine andere Rolle zeigen.
+    - Tötet sich der Imp selbst, wird ein lebender Minion (Poisoner oder Spy) zum Imp.
+    tips:
+    - Die Mayor-Umleitung so einsetzen, dass sie nicht vorhersehbar wird – sie ist hier ein Hauptgegengewicht zur
+      Spy-Information.
+    - Spy-Registrierungen nicht auf vergiftete Infos stapeln – sonst bleibt Gut mit drei Inforollen nichts.
+    - Ist der Saint vergiftet und wird hingerichtet, nur den Tod verkünden – nicht erklären, warum das Spiel weitergeht.
+  acknowledged_lints:
+  - id: tb-spy-saint
+    reason: Bewusst gewählt als Experten-Herausforderung – der Spy kennt den Saint, Gut muss Saint-Ansprüche über
+      Investigator, Chef und Mayor-/Slayer-Druck absichern. Die Heuristik rechnet den Vorteil für Böse bereits ein;
+      der Storyteller sollte Spy-Registrierungen sparsam einsetzen.
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  metrics: {balance_z: -0.24, complexity_pct: 67}

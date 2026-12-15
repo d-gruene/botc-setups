@@ -118,3 +118,159 @@ variants:
       en:
       - Don't stack poison and registration on the same piece of info – otherwise good has no chance.
       - Give the Spy enough time at night to read the Grimoire.
+  tb-12-ohne-gift:
+    title:
+      src: 026a1d8e44
+      en: The Drunk in the Library
+    rationale:
+      src: de4105a395
+      en: 'A learning game without a Poisoner: the only source of false info is the Drunk, who thinks they are the
+        Librarian, plus occasional Spy registrations. Unlike “Following the Trail” (Poisoner, Recluse), almost every
+        piece of info is true – good learns to connect info instead of doubting all of it. Lots of wake-ups: Fortune
+        Teller and Butler every night, Monk from night 2 on, Undertaker after executions, Ravenkeeper when they
+        die, Washerwoman and Chef on night 1. The Mayor gives the endgame a goal without the risk of an early end.
+        Evil compensates with knowledge: the Spy knows all characters (including the Ravenkeeper) and supplies the
+        Imp with fitting bluffs, the Scarlet Woman catches an early hit on the Imp. No Empath, so that the game
+        doesn''t favour good too much; the heuristic still sees good clearly ahead – acceptable for a learning game,
+        too easy for an experienced group.'
+    bluff_notes:
+      src: bd092b519f
+      en: Investigator is night-1 info that the Spy can make consistent with Grimoire knowledge. The Empath bluff
+        provides a freely chosen number every night, Soldier explains nights without an attack. Virgin only if the
+        bluffer is willing to risk a nomination. Librarian is the Drunk's fake character and is ruled out.
+    first_night:
+      src: e7311146f6
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Washerwoman - show two players and a Townsfolk character that one of them has (the Spy may register as a
+        Townsfolk).
+      - Drunk - thinks they are the Librarian; wake them like the Librarian, the info may be wrong.
+      - Chef - show the number of pairs of evil players sitting directly next to each other (the Spy may register
+        as good).
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 543cd5758c
+      en:
+      - The Drunk is woken like the Librarian; their info may be wrong, and they see themselves as a Townsfolk.
+      - The Spy never registers as the Demon – a false yes for the Fortune Teller only comes from the red herring.
+      - The Butler may only vote if their master votes too; they choose again every night.
+      - The Monk wakes from night 2 on and cannot protect themselves; the Undertaker only wakes after executions,
+        and an executed Spy may show them a different character.
+      - The Ravenkeeper only wakes if they die at night; the Spy may register as a good character to them.
+      - If the Mayor would die at night, another player may die instead – the Mayor then survives. With three players
+        alive and no execution, good wins.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: 3490d28a7e
+      en:
+      - Use Spy registrations sparingly – without a Poisoner, they and the Drunk are the only deception; each should
+        be explainable in hindsight.
+      - Keep the Drunk's info plausible (an Outsider character that could be in play) so that the error can be understood
+        later.
+      - Give the Spy time with the Grimoire at night, but set a time limit.
+      - Briefly explain the Butler's voting rule to everyone before the first day.
+  tb-12-armenhaus:
+    title:
+      src: 36cfdf16a8
+      en: The Poorhouse
+    rationale:
+      src: 89c2b14414
+      en: 'The Baron brings all four Outsiders into play: Butler, Recluse, Saint and a Drunk who thinks they are
+        the Undertaker and may see wrong characters after executions. Only five real Townsfolk, but all five info
+        characters – and no Poisoner and no Spy: the misinformation comes from the Outsiders alone. The Librarian
+        reliably names one of the four Outsiders; Investigator, Chef, Empath and Fortune Teller have to factor in
+        the Recluse. The Saint makes every execution dangerous, the Scarlet Woman backs up the Imp. Compared with
+        “Holy Inebriation” and “Shadow Play”, the only 12-player setup without a Poisoner and with a Baron. The
+        heuristic sees evil slightly ahead.'
+    bluff_notes:
+      src: d32ae8e920
+      en: All four Outsiders are in play, so an Outsider bluff is impossible – evil has to claim Townsfolk. Washerwoman
+        is made-up night-1 info, Monk explains waking at night, Soldier explains nights without an attack. Mayor
+        or Ravenkeeper as an alternative for quieter bluffers. Undertaker is the Drunk's fake character.
+    first_night:
+      src: e8bb17faf0
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has.
+      - Investigator - show two players and a Minion character that one of them has (the Recluse may register as
+        a Minion).
+      - Chef - show the number of pairs of evil players sitting directly next to each other (the Recluse may register
+        as evil).
+      - Empath - show the number of evil living neighbours (the Recluse may register as evil).
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring (the Recluse may register as the Demon).
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: bf53b97a3e
+      en:
+      - 'Baron: two extra Outsiders instead of Townsfolk. 5 Townsfolk, 4 Outsiders, 2 Minions, 1 Demon.'
+      - If the Saint is executed, evil wins immediately. Without a Poisoner there is no poisoned Saint – the rule
+        always applies.
+      - Like the Undertaker, the Drunk is only woken on nights after an execution; the character shown may be wrong.
+      - The Recluse can register as evil or as Minion/Demon to the Investigator, Chef, Empath and Fortune Teller.
+      - The Butler may only vote if their master votes too.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: b6b45ee27e
+      en:
+      - Choose the Drunk Undertaker's characters plausibly (e.g. a character the executed player claimed) so that
+        the error remains explainable in hindsight.
+      - Dose Recluse registrations; with only five Townsfolk, every deception weighs heavily.
+      - Explain the Saint rule explicitly before the game starts – executing the Saint ends the game immediately
+        with a win for evil. Give no hints as to who the Saint is, not even if the Butler chooses the Saint as their
+        master.
+  tb-12-klingen-im-dunkeln:
+    title:
+      src: f788368e84
+      en: Blades in the Dark
+    rationale:
+      src: 64e777122a
+      en: 'A game of hard tools: Slayer, Mayor, Monk and Soldier are action and protection characters; real info
+        comes only from Investigator, Chef and Undertaker – and only the Undertaker''s is recurring. Poisoner and
+        Spy stand opposite them: the Spy knows every character, including the Saint, and evil can deliberately push
+        good towards executing them; the Poisoner can hit the Slayer''s shot, the Monk''s protection or the Mayor.
+        Good wins through public clarity (Slayer shot, Mayor endgame), evil through knowledge. Unlike “Shadow Play”,
+        no Drunk and no Recluse – the tension lies in the Saint and in little ongoing information.'
+    bluff_notes:
+      src: 99cb604e32
+      en: With the Spy's Grimoire knowledge, Washerwoman and Librarian can name real characters – a Librarian bluff
+        can even correctly point at the Saint or the Butler. The Empath bluff provides a number every night that
+        evil can choose freely. Fortune Teller as an alternative if the Imp wants to spread yes/no info themselves.
+    first_night:
+      src: '5382840680'
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Investigator - show two players and a Minion character that one of them has (the Spy may register as good;
+        then show the Poisoner).
+      - Chef - show the number of pairs of evil players sitting directly next to each other (the Spy may register
+        as good).
+      - Butler - have them choose a master (another player).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: a04f98446a
+      en:
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned; then nothing happens.
+      - The Spy never registers as the Demon – a Slayer shot at the Spy does not kill them. A poisoned Slayer still
+        uses up their ability.
+      - A poisoned Monk protects no one, a poisoned Soldier is unprotected; poison itself never kills.
+      - If the Mayor would die at night, another player may die instead – the Mayor then survives. With three players
+        alive and no execution, good wins.
+      - The Undertaker only wakes after executions; an executed Spy may show them a different character.
+      - If the Imp kills themselves, a living Minion (Poisoner or Spy) becomes the Imp.
+    tips:
+      src: 96b9946b62
+      en:
+      - Use the Mayor redirect so that it doesn't become predictable – here it is a main counterweight to the Spy's
+        information.
+      - Don't stack Spy registrations on poisoned info – otherwise good is left with nothing from its three info
+        characters.
+      - If the Saint is poisoned and executed, only announce the death – don't explain why the game continues.

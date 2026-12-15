@@ -52,8 +52,7 @@ variants:
         Outsider. Fortune Teller and Undertaker provide ongoing info; Slayer, Virgin, Soldier, Monk and Mayor give
         good many tools for the endgame. Poisoner and Spy know where good is strong; the Scarlet Woman catches an
         Imp discovered early. (Replaces, after balance critique, the Baron variant "The Baron''s Ball", because
-        Baron bags at 13 players are too complex for intermediate and the expert variant already
-        has a Baron.)'
+        Baron bags at 13 players are too complex for intermediate and the expert variant already has a Baron.)'
     bluff_notes:
       src: e583fd2220
       en: Investigator lets the Imp incriminate one of their own Minions. Chef and Ravenkeeper are hard to disprove.
@@ -125,3 +124,173 @@ variants:
       en:
       - Poison and Drunk together are hard on good – keep misinformation consistent, not random.
       - In large games, go through the night in the Grimoire beforehand and wake players briskly.
+  tb-13-totenwache:
+    title: {src: 6bf6c0c9a8, en: Deathwatch}
+    rationale:
+      src: 16db17a747
+      en: 'A learning game in which the info isn''t dumped on night 1 but grows with every death: Empath and Fortune
+        Teller every night, Undertaker after every execution, Ravenkeeper on their night death, the Monk from night
+        2 on. Only Chef and Investigator are pure starting info. Unlike “The Grand Council” (Washerwoman, Librarian,
+        Investigator, Chef, Soldier), the focus is on ongoing info and protection; the Librarian, which is nearly
+        empty with 0 Outsiders, is dropped. Virgin and Mayor give confirmation and an endgame goal without ending
+        the game early. Evil pushes back with all three non-Baron Minions: the Poisoner deliberately corrupts one
+        ongoing piece of info, the Spy knows the Ravenkeeper and the Monk and supplies the Imp with fitting bluffs,
+        the Scarlet Woman catches an early hit on the Imp. The heuristic sees good slightly ahead – intended for
+        a learning game.'
+    bluff_notes:
+      src: 044e725661
+      en: Washerwoman and Librarian are night-1 info that the Spy can make consistent with Grimoire knowledge; for
+        the Librarian, 0 is the believable answer because no Outsiders are in play. Soldier explains nights in which
+        the bluffer isn't attacked. Slayer only as a bold alternative – a “failed” shot is easy to fake but is quickly
+        questioned.
+    first_night:
+      src: 2505c64bf4
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Investigator - show two players and a Minion character that one of them has (the Spy may register as good).
+      - Chef - show the number of pairs of evil players sitting directly next to each other (the Spy may register
+        as good).
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: f7ff518f57
+      en:
+      - The Spy never registers as the Demon – a false yes for the Fortune Teller only comes from the red herring
+        or from poison.
+      - The Monk wakes from night 2 on and cannot protect themselves; a poisoned Monk protects no one.
+      - The Undertaker only wakes after an execution; an executed Spy may show them a good character.
+      - The Ravenkeeper only wakes if they die at night; the Spy may register as a good character to them.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - If the Mayor would die at night, another player may die instead – the Mayor then survives. With three players
+        alive and no execution, good wins.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: eebf1445e4
+      en:
+      - On the first day, explain to newcomers that Undertaker and Ravenkeeper only get info later – that keeps
+        them in the conversation even if night 1 is empty for them.
+      - 'For first-time Storytellers – the Mayor redirect is optional. If the Imp attacks the Mayor, when in doubt
+        let the attack take effect normally. If you want to redirect, decide on a general policy before the game
+        (e.g. only in the last nights, to make a Mayor finale possible) and treat the new victim like a normal night
+        death – if the Ravenkeeper dies this way, they wake. If the Storyteller picks a player protected by the
+        Monk or a dead player as the substitute victim, nobody dies that night (wiki: Mayor; there is no Soldier
+        here). Announce neither the redirect nor this house policy.'
+      - In large games, go through the night in the Grimoire beforehand and wake players briskly.
+  tb-13-spiegelkabinett:
+    title:
+      src: 3ae02ac24b
+      en: Hall of Mirrors
+    rationale:
+      src: f06652e0a4
+      en: 'No poison, but hardly any info is clear-cut: the Spy may register as good, a Townsfolk or an Outsider,
+        the Recluse as evil, a Minion or the Demon, and the Drunk thinks they are the Undertaker. Almost every character
+        in play reacts to these registrations (Washerwoman, Librarian, Investigator, Chef, Empath, Fortune Teller)
+        – good has to reason out which discrepancy comes from whom. Unlike “Poison and Retinue” (Baron, Poisoner,
+        Scarlet Woman), nobody actively corrupts info here; the deception lies in the Grimoire. The Baron provides
+        the Outsiders, the Scarlet Woman catches the first Imp death. Good has six real info characters plus the
+        Monk, evil knows every character through the Spy – the heuristic sees evil slightly ahead.'
+    bluff_notes:
+      src: 800646d71f
+      en: Ravenkeeper and Soldier are hard to disprove. The Butler bluff fits because the Baron brings Outsiders
+        into play; the Spy sees which Outsiders are really there and can judge whether a third Outsider claim would
+        stand out. Mayor and Virgin are riskier (the Virgin can be tested). Undertaker is the Drunk's fake character
+        and is ruled out.
+    first_night:
+      src: cea9881ba7
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Washerwoman - show two players and a Townsfolk character that one of them has (the Spy may register as a
+        Townsfolk).
+      - Librarian - show two players and an Outsider character that one of them has (Drunk, Recluse, or the Spy
+        as an Outsider).
+      - Investigator - show two players and a Minion character that one of them has (the Recluse may register as
+        a Minion, the Spy as good).
+      - Chef - show the number of pairs of evil players sitting directly next to each other (the Spy may register
+        as good, the Recluse as evil).
+      - Empath - show the number of evil living neighbours (same registration freedom as for the Chef).
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring (the Recluse may register as the Demon).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 4fb27c314a
+      en:
+      - 'Baron: two extra Outsiders instead of Townsfolk. 7 Townsfolk, 2 Outsiders, 3 Minions, 1 Demon.'
+      - The Drunk thinks they are the Undertaker and only wakes after executions; their info may be wrong. They
+        don't wake on night 1.
+      - The Spy never registers as the Demon – a false yes for the Fortune Teller only comes from the Recluse or
+        the red herring.
+      - Registrations are decided per ability and may differ from night to night; the Spy and the Recluse can register
+        even when dead.
+      - The Monk wakes from night 2 on and cannot protect themselves.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: efada95a45
+      en:
+      - Use registrations deliberately, not across the board – without a Poisoner they are the main source of false
+        info, and each should be explainable in hindsight. Note in the Grimoire how the Spy and the Recluse registered
+        to whom.
+      - Keep the Drunk's info plausible (a character that could fit the executed player) so that the error can be
+        understood later.
+      - Give the Spy time with the Grimoire at night, but set a time limit.
+  tb-13-ohne-netz:
+    title:
+      src: e494bb1b41
+      en: No Safety Net
+    rationale:
+      src: d5394ccdc6
+      en: 'No Scarlet Woman: if the Imp is executed or hit by the Slayer, good wins immediately – the only way to
+        continue the game is the Imp killing themselves at night. In return, evil has the strongest info control
+        on the script: the Spy knows every character, the Poisoner deliberately shuts down the Slayer, the Virgin
+        or an ongoing piece of info, and the Baron brings Butler and Recluse into play. The Recluse is the central
+        trap for Slayer, Investigator, Empath and Undertaker. With Slayer, Virgin and Mayor, good has three ways
+        to cut the game short, but has to decide with little info (Librarian, Investigator, Empath, Undertaker).
+        Unlike “Council by Night”, there are Outsiders and no backup Demon. The heuristic sees evil slightly ahead;
+        the Storyteller workload is high.'
+    bluff_notes:
+      src: 10782d8bd4
+      en: The Spy can make the Chef consistent with the real seating order. Fortune Teller provides freely chosen
+        answers every night, the Monk explains a fellow player surviving. Soldier and Ravenkeeper are safe alternatives,
+        but attract Slayer shots.
+    first_night:
+      src: d14b7f9352
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Librarian - show two players and an Outsider character that one of them has (Butler, Recluse, or the Spy
+        as an Outsider).
+      - Investigator - show two players and a Minion character that one of them has (the Recluse may register as
+        a Minion, the Spy as good).
+      - Empath - show the number of evil living neighbours (the Spy may register as good, the Recluse as evil).
+      - Butler - have them choose a master (another player).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 199e418a8c
+      en:
+      - 'Baron: two extra Outsiders instead of Townsfolk. 7 Townsfolk, 2 Outsiders, 3 Minions, 1 Demon.'
+      - Without a Scarlet Woman, the game ends immediately when the Imp dies by execution or to the Slayer. If the
+        Imp kills themselves at night, the Storyteller chooses a living Minion as the new Imp and wakes them.
+      - A poisoned Slayer still uses up their ability. If they target the Recluse, the Recluse may register as the
+        Demon and dies.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - The Undertaker only wakes after an execution; the Spy and the Recluse may show them a different character.
+      - The Butler may only vote if their master votes too; they choose again every night.
+      - If the Mayor would die at night, another player may die instead – the Mayor then survives. With three players
+        alive and no execution, good wins.
+    tips:
+      src: ca347b5301
+      en:
+      - Because every hit on the Imp ends the game, only use Recluse registrations for the Slayer if they seem fair
+        in hindsight – otherwise the loss feels arbitrary to good.
+      - Note poisonings and registrations in the Grimoire together with the night; with Poisoner, Spy and Recluse
+        there are many sources of error that have to stay consistent.
+      - Briefly explain the Butler's voting rule to everyone before the first day.

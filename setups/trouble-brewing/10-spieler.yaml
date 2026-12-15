@@ -147,3 +147,194 @@ variants:
   - https://wiki.bloodontheclocktower.com/Recluse
   - https://wiki.bloodontheclocktower.com/Drunk
   metrics: {balance_z: -0.76, complexity_pct: 86}
+- id: tb-10-minion-jagd
+  title: Minion-Jagd
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, monk, soldier]
+    outsiders: []
+    minions: [poisoner, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, undertaker, mayor]
+    alternatives: [washerwoman, virgin]
+    notes: 'Der Librarian ist bei 0 Outsidern ein sicherer Bluff – er „lernt“ nur die 0, was niemand widerlegen
+      kann. Der Undertaker ist eine ruhige Rolle ohne Nacht-1-Info, die man nicht sofort belegen muss; der Mayor
+      passt zu einem Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Washerwoman als Alternative
+      für einen Minion, der gezielt einen Mitspieler „bestätigen“ will. Virgin nur für mutige Bluffer: Nominiert
+      ein angeblicher Townsfolk den angeblichen Virgin und niemand stirbt, gerät der Bluff unter Druck; erklären
+      lässt sich das nur mit Gift oder einem bösen Nominierer. Slayer bewusst nicht empfohlen.'
+  rationale: |-
+    Lernrunde mit dem Fokus auf die Minions: Investigator (zeigt eine Minion-Rolle), Chef (Paare böser
+    Nachbarn) und Empath zeigen in Richtung der beiden Minions, der Fortune Teller sucht den Imp. Weil die
+    Scarlet Woman einen Imp-Tod auffängt, lernt die Gruppe, dass auch Minion-Hinrichtungen zählen. Der
+    Poisoner ist die einzige Fehlerquelle (kein Drunk, keine Outsider). Der Monk schützt ab Nacht 2 jede Nacht
+    einen anderen Spieler vor dem Imp; der Ravenkeeper liefert bei einem Nachttod eine private Info, die die Gruppe nur über
+    seinen Claim erfährt. Der Soldier ist eine einfache, ruhige Rolle: Der Imp kann ihn nachts nicht töten,
+    solange er nicht vergiftet ist. Anders als „Volle Information“: kein Washerwoman/Librarian/Undertaker,
+    dafür Investigator, Ravenkeeper und Schutzrollen (Monk, Soldier).
+    Kein Slayer, kein Saint – das Spiel endet nicht durch einen frühen Glückstreffer.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (Poisoner oder Scarlet
+      Woman).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - 'Verteilung ohne Modifikator: 7 Townsfolk, 0 Outsider, 2 Minions, 1 Dämon.'
+    - Der Monk wacht erst ab Nacht 2 und kann sich nicht selbst schützen. Ist er vergiftet, schützt er nicht – der
+      Imp-Angriff auf sein Ziel wirkt dann normal. Schützt er den Soldier, ändert sich nichts.
+    - Der Soldier stirbt nicht durch den Imp; ist er beim Angriff vergiftet, stirbt er normal. Hinrichtungen töten
+      ihn immer. Greift der Imp den gesunden Soldier an, stirbt in dieser Nacht niemand.
+    - Der Ravenkeeper wacht nur auf, wenn er nachts stirbt; vergiftet darf seine Info falsch sein.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben. Tötet
+      sich der Imp selbst, wird ein lebender Minion zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet Woman.
+    tips:
+    - Den Monk ab Nacht 2 vor dem Imp wecken (Nachtreihenfolge) und das Schutz-Zeichen sofort legen; der Schutz
+      gilt nur gegen den Dämon und nur für diese Nacht.
+    - Gift-Infos plausibel halten (z. B. Investigator zeigt eine echte Minion-Rolle, aber zwei falsche Spieler),
+      damit die Gruppe lernt, Infos gegeneinander abzuwägen.
+    - Eine Nacht ohne Tod (Angriff auf den Soldier oder auf den vom Monk geschützten Spieler) nur mit „Niemand ist
+      gestorben“ ansagen, ohne Hinweis auf den Grund – die Gruppe soll selbst über Monk-, Soldier- oder Bluff-Claims
+      nachdenken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Investigator
+  - https://wiki.bloodontheclocktower.com/Monk
+  - https://wiki.bloodontheclocktower.com/Soldier
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 0.7, complexity_pct: 13}
+- id: tb-10-kopfgeld
+  title: Kopfgeld auf den Imp
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, investigator, empath, undertaker, ravenkeeper, mayor, slayer]
+    outsiders: []
+    minions: [spy, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, fortuneteller, monk]
+    alternatives: [soldier, librarian]
+    notes: |-
+      Der Spy sieht im Grimoire, wo die Bösen sitzen, und kann dem Imp eine Chef-Zahl liefern, die zur echten
+      Sitzordnung passt – ohne echten Chef ist sie kaum zu widerlegen. Der Fortune Teller erlaubt tägliche „Nein“-Ergebnisse, der Monk erklärt Nächte ohne
+      Tod. Soldier als ruhige Alternative; Librarian kann bei 0 Outsidern nur die 0 behaupten.
+  rationale: |-
+    Ein Spiel ohne Gift und ohne Drunk: Alle Infos sind wahr, verzerrt wird nur durch die Registrierung des Spy.
+    Dafür ist Böse anders stark: Der Spy kennt aus dem Grimoire Slayer, Mayor und Ravenkeeper, und die Scarlet
+    Woman fängt einen erfolgreichen Slayer-Schuss ab, solange mindestens fünf Spieler leben. Gut muss also den
+    Imp finden und den richtigen Zeitpunkt wählen – ein früher Treffer kostet nur die Kugel. Washerwoman,
+    Investigator und Empath liefern den Start, Undertaker und Ravenkeeper die Bestätigung. Anders als „Showdown
+    in Ravenswood“: kein Poisoner, kein Monk, keine Virgin; das Thema ist der Zeitpunkt des Schusses, nicht
+    falsche Infos. Ehrlich: Ohne Gift muss der Spy sehr gut bluffen, die Heuristik sieht Gut leicht vorn.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat (der Spy darf als Townsfolk
+      registrieren).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Spy darf als Nicht-Minion
+      registrieren; dann Scarlet Woman zeigen).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen (der Spy darf als gut registrieren).
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Verteilung ohne Modifikator: 7 Townsfolk, 0 Outsider, 2 Minions, 1 Dämon.'
+    - Der Spy registriert nie als Dämon – schießt der Slayer auf den Spy, passiert nichts.
+    - Trifft der Slayer den Imp und leben unmittelbar vorher mindestens fünf Spieler, wird die Scarlet Woman zum
+      Imp; nur den Tod verkünden, nicht erklären, warum das Spiel weitergeht.
+    - Die Slayer-Fähigkeit ist nach einem Schuss verbraucht, egal ob er trifft.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt.
+    - Der Undertaker wacht nur nach Hinrichtungen auf; ein hingerichteter Spy darf ihm eine gute Rolle zeigen. Gleiches
+      gilt für den Ravenkeeper, wenn er den Spy wählt.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet
+      Woman.
+    tips:
+    - Spy-Registrierungen sind die einzige Fehlinformation – gezielt einsetzen, damit Gut nicht nach zwei Nächten
+      alles gelöst hat, aber jede falsche Info im Rückblick erklärbar bleibt.
+    - Dem Spy Zeit für das Grimoire geben, aber ein Zeitlimit setzen.
+    - Mayor-Umleitungen bewusst wählen; ohne Gift ist die Umleitung eines der wenigen Werkzeuge des Storytellers,
+      Nächte unvorhersehbar zu halten.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
+  metrics: {balance_z: 0.7, complexity_pct: 50}
+- id: tb-10-doppelt-benebelt
+  title: Doppelt benebelt
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [empath, fortuneteller, undertaker, virgin, mayor]
+    outsiders: [butler, drunk]
+    minions: [baron, poisoner]
+    demon: imp
+  drunk_as: slayer
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, monk, saint]
+    alternatives: [ravenkeeper, soldier]
+    notes: |-
+      Mit Baron erwartet Gut Outsider – ein Saint-Bluff ist glaubwürdig und schreckt von der Hinrichtung ab
+      (schützt aber nicht). Chef ist eine Nacht-1-Zahl, die niemand prüfen kann; Monk erklärt Nächte ohne Tod.
+      Ravenkeeper und Soldier als Alternativen. Slayer ist als Scheinrolle des Drunk kein Bluff.
+  rationale: |-
+    Bei 10 Spielern gibt es normalerweise weder Outsider noch Drunk – erst der Baron bringt Butler und Drunk
+    ins Spiel. Zusammen mit dem Poisoner hat Gut zwei Störquellen: Gift auf den Infos und eine Waffe, die nie funktioniert. Der Drunk hält sich für den
+    Slayer: Sein Schuss scheitert immer, und Gut kann nicht unterscheiden, ob das Ziel unschuldig, der Slayer
+    vergiftet oder gar nicht der Slayer war. Empath, Fortune Teller und Undertaker sind die laufenden Infos,
+    Virgin und Mayor die Werkzeuge, nur fünf echte Townsfolk. Anders als „Baron und Spion“: kein Spy und kein
+    Recluse – hier lügt nicht die Registrierung, sondern das Gift. Die Heuristik sieht Böse deutlich vorn;
+    das ist für Experten gewollt, der Storyteller sollte Gift-Infos nicht zusätzlich zugunsten von Böse drehen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk – 5 Townsfolk, 2 Outsider, 2 Minions, 1 Dämon.'
+    - Der Drunk bekommt das Slayer-Token gezeigt und wacht nachts nicht auf. Sein Schuss scheitert immer, auch auf
+      den Imp; nur verkünden, dass nichts passiert.
+    - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit, auch wenn sie vergiftet ist; vergiftet führt sie
+      nicht zur Hinrichtung.
+    - Nominiert der Drunk (glaubt Slayer) oder der Butler die Virgin, wird niemand hingerichtet – beide sind Outsider.
+      Die Virgin-Fähigkeit ist trotzdem verbraucht.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt; er wählt jede Nacht neu.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – ein vergifteter Mayor lenkt
+      nicht um.
+    - Tötet sich der Imp selbst, wird ein lebender Minion (Baron oder Poisoner) zum Imp.
+    tips:
+    - Der Drunk verfälscht hier keine Info (er hält sich für den Slayer); falsche Infos entstehen nur durch Gift.
+      Diese so wählen, dass Gut die Giftnacht im Rückblick erkennen kann – sonst kippt das ohnehin böse-lastige
+      Setup weiter.
+    - Es gibt keinen Librarian; nur der Undertaker kann einen hingerichteten Outsider bestätigen. Bei Outsider-Claims
+      deshalb keine Hinweise geben.
+    - Wenn der Drunk-Slayer schießt, ohne Pause und ohne Mimik „nichts passiert“ ansagen – genauso wie bei einem
+      echten Fehlschuss.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Undertaker
+  - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
+  metrics: {balance_z: -1.06, complexity_pct: 86}

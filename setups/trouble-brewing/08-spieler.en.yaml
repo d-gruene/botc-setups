@@ -113,3 +113,141 @@ variants:
       - The Drunk-Investigator information should match the Spy's bluffing behaviour so that a believable rumour
         forms.
       - Give the Spy enough time at night to read the Grimoire.
+  tb-08-gift-im-tee:
+    title:
+      src: 5c4db095da
+      en: Poison in the Tea
+    rationale:
+      src: 7683d4945a
+      en: |-
+        A learning game in which good gets a lot of information and evil has exactly one source of error: the Poisoner.
+        Washerwoman and Librarian give hard hints on night 1, Empath and Fortune Teller wake every night, the Monk from
+        night 2, and the Butler every night as well – almost all good players are involved at night. The Librarian can
+        confirm the Butler, so newcomers can place the only Outsider early. Newcomers learn from this game that
+        contradictory information is not always a lie but may be poison. No character ends the game abruptly. Unlike the
+        first beginner variant, the Poisoner replaces the Scarlet Woman here: less of a safety net for evil, but real
+        misinformation in return.
+    bluff_notes:
+      src: e86431cedc
+      en: |-
+        Chef is one-off night-1 information whose number the Imp can choose freely; Soldier and Ravenkeeper need no ongoing
+        information and are easy for newcomers to sustain. Investigator is the bolder alternative if the Imp wants to frame
+        a good player as the Poisoner; Undertaker fits if the Imp is prepared to name a character after every execution.
+    first_night:
+      src: 6620d3b239
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Librarian - show two players and an Outsider character that one of them has (here the Butler).
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: 191a812fec
+      en:
+      - The Fortune Teller's red herring is placed on a good player during setup and stays for the whole game.
+      - A poisoned Monk does not protect; the Imp's attack on their target then works normally.
+      - The Monk cannot protect themselves and only wakes from night 2.
+      - A poisoned Butler may vote without their master – but they do not know that.
+      - If the Imp kills themselves, the Poisoner becomes the Imp; after that there is no more poisoning.
+    tips:
+      src: d7e4abc790
+      en:
+      - Keep poisoned information believable – shift an Empath number by one rather than showing obvious nonsense.
+      - After the game, reveal who was poisoned and when; that is where newcomers learn the most.
+      - 'Many active characters: wake players briskly at night so the game does not stall.'
+  tb-08-letzte-kugel:
+    title:
+      src: 0a698e623f
+      en: The Last Bullet
+    rationale:
+      src: 4552b504ef
+      en: |-
+        Good has two ways to hit the Demon directly: the Slayer's shot and the execution. The Scarlet Woman gives both a
+        false bottom – if the Imp falls with five or more players alive, she takes over, and the town may believe it has
+        already won. The Recluse is the second trap: they can register as the Demon for the Slayer and then die from the
+        shot, and appear as a Minion or Demon to the Undertaker. Washerwoman and Virgin confirm Townsfolk, Undertaker and
+        Ravenkeeper provide the later information. Without a Poisoner the information is reliable; the tension comes from
+        timing: when does the Slayer shoot, and what does a hit really mean?
+    bluff_notes:
+      src: c3f8162986
+      en: |-
+        Monk and Soldier explain why someone does not die at night and hardly draw Slayer shots. Empath is bolder but gives
+        the Imp ongoing information with which they can incriminate innocent players. Chef is risky because with only two
+        evil players the number is easy to check; Investigator if the Imp wants to name a good player as the Scarlet Woman.
+    first_night:
+      src: d05dc6fd4e
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+    watch_out:
+      src: 731946170a
+      en:
+      - 'The Slayer hits the Imp: if at least five players are alive immediately before the Imp dies, the Scarlet
+        Woman becomes the Imp at once – the game continues without explanation.'
+      - If the Slayer picks the Recluse, the Storyteller may have them register as the Demon – then the Recluse
+        dies. The Slayer has used up their ability either way.
+      - The Recluse can register as a Minion or Demon for the Undertaker and as any evil character for the Ravenkeeper;
+        for the Washerwoman they are irrelevant.
+      - The first nomination uses up the Virgin's ability; only a nominating Townsfolk is executed immediately.
+        If the Recluse nominates, nothing happens except that the ability is used up.
+      - The Ravenkeeper only wakes if they die at night – not on execution.
+      - The Undertaker only wakes after an execution; a death by the Slayer does not count.
+      - If the Imp kills themselves, the Scarlet Woman becomes the Imp.
+    tips:
+      src: 251a071d91
+      en:
+      - Carry out the Scarlet Woman takeover silently in the Grimoire straight away; explain nothing.
+      - If the Slayer misses, just say 'nothing happens'.
+      - Only have the Recluse register as the Demon for the Slayer if it does not tip the game one way – a dead
+        Recluse plus a used-up Slayer is a hard blow for good.
+  tb-08-baron-und-gefolge:
+    title:
+      src: 679ceb023d
+      en: Roll Call
+    rationale:
+      src: 4770a37090
+      en: |-
+        The Baron turns two Townsfolk into Outsiders: only three real Townsfolk face three Outsiders, and one of those
+        believes they are the Empath. Good has little reliable information – Chef on night 1, Fortune Teller every night,
+        Undertaker after executions – but no poison: the misinformation comes from the Drunk and from the Recluse, who can
+        register as evil for all three genuine information characters. The Butler costs voting power. A game of counting:
+        who claims to be a Townsfolk, and how many of them can there even be? Honest warning: according to the heuristic,
+        the bag clearly favours evil.
+    bluff_notes:
+      src: 21fd7da426
+      en: |-
+        A Librarian bluff is very believable with three Outsiders, because almost any pairing can be true. Monk and Soldier
+        explain a missing death. Virgin is risky but strong if the bluffer does not want to be nominated themselves;
+        Ravenkeeper as a safe reserve. Empath is the Drunk's believed character and therefore not a bluff.
+    first_night:
+      src: 785c2666c5
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Drunk - believes they are the Empath; wake them as the Empath, the information may be false.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: 8927c3728e
+      en:
+      - 'Check the distribution: with the Baron 3 Townsfolk / 3 Outsiders / 1 Minion / 1 Demon.'
+      - The Drunk is woken every night like the Empath; their numbers can be anything but should stay plausible.
+      - The Recluse can register as evil for the Chef, as the Demon for the Fortune Teller and as a Minion or Demon
+        for the Undertaker.
+      - If the Drunk is executed, the Undertaker sees the Drunk character.
+      - If the Imp kills themselves, the Baron becomes the Imp.
+    tips:
+      src: f7d9c7b363
+      en:
+      - Do not systematically turn the Drunk's numbers against good – a result that happens to be right makes the
+        Drunk more believable.
+      - Use Recluse registrations sparingly; good has only three genuine sources of information.
+      - Do not put the red herring on the Recluse – otherwise the Fortune Teller has two sources of error on the
+        same player and hardly any meaningful information left; put it on a Townsfolk instead.

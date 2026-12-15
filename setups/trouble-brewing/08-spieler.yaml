@@ -134,3 +134,169 @@ variants:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Librarian
   metrics: {balance_z: 0.82, complexity_pct: 71}
+- id: tb-08-gift-im-tee
+  title: Gift im Tee
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, empath, fortuneteller, monk]
+    outsiders: [butler]
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, soldier, ravenkeeper]
+    alternatives: [investigator, undertaker]
+    notes: |-
+      Chef ist eine einmalige Nacht-1-Info, deren Zahl der Imp frei wählen kann; Soldier und Ravenkeeper
+      brauchen keine laufenden Infos und sind für Neulinge leicht durchzuhalten. Investigator ist die mutigere
+      Alternative, wenn der Imp einen guten Spieler als Poisoner rahmen will; Undertaker passt, wenn der Imp
+      bereit ist, nach jeder Hinrichtung eine Rolle zu nennen.
+  rationale: |-
+    Eine Lernrunde, in der Gut viel Information bekommt und Böse genau eine Fehlerquelle hat: den Poisoner.
+    Washerwoman und Librarian liefern in Nacht 1 harte Hinweise, Empath und Fortune Teller wachen jede Nacht
+    auf, der Monk ab Nacht 2, der Butler ebenfalls jede Nacht – fast alle guten Spieler sind nachts
+    eingebunden. Der Librarian kann den Butler bestätigen, sodass Neulinge den einzigen Outsider früh einordnen
+    können. Neulinge lernen an dieser Runde, dass eine widersprüchliche Info nicht immer eine Lüge ist, sondern
+    Gift sein kann. Keine Rolle beendet das Spiel abrupt. Im Unterschied zur ersten Einsteiger-Variante steht
+    hier der Poisoner statt der Scarlet Woman: weniger Sicherheitsnetz für Böse, dafür echte Fehlinformation.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (hier der Butler).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - Der Red Herring des Fortune Teller wird beim Aufbau auf einen guten Spieler gelegt und bleibt das ganze Spiel.
+    - Ein vergifteter Monk schützt nicht; der Imp-Angriff auf sein Ziel wirkt dann normal.
+    - Der Monk kann sich nicht selbst schützen und wacht erst ab Nacht 2.
+    - Ein vergifteter Butler darf ohne seinen Meister abstimmen – er weiß das aber nicht.
+    - Tötet sich der Imp selbst, wird der Poisoner zum Imp; danach gibt es keine Vergiftung mehr.
+    tips:
+    - Vergiftete Infos glaubwürdig halten – lieber eine Empath-Zahl um eins verschieben als offensichtlichen Unsinn
+      zeigen.
+    - Nach dem Spiel aufdecken, wer wann vergiftet war; daran lernen Neulinge am meisten.
+    - 'Viele aktive Rollen: nachts zügig wecken, damit die Runde nicht stockt.'
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Fortune_Teller
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 1.18, complexity_pct: 32}
+- id: tb-08-letzte-kugel
+  title: Die letzte Kugel
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, undertaker, ravenkeeper, virgin, slayer]
+    outsiders: [recluse]
+    minions: [scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [monk, soldier, empath]
+    alternatives: [chef, investigator]
+    notes: |-
+      Monk und Soldier erklären, warum jemand nachts nicht stirbt, und ziehen kaum Slayer-Schüsse auf sich.
+      Empath ist mutiger, gibt dem Imp aber eine laufende Info, mit der er Unschuldige belasten kann. Chef ist
+      riskant, weil bei nur zwei Bösen die Zahl leicht überprüfbar ist; Investigator, wenn der Imp einen
+      guten Spieler als Scarlet Woman benennen will.
+  rationale: |-
+    Gut hat zwei Wege, den Dämon direkt zu treffen: den Slayer-Schuss und die Hinrichtung. Die Scarlet Woman
+    macht beides doppelbödig – fällt der Imp bei fünf oder mehr Lebenden, übernimmt sie, und das Dorf glaubt
+    sich womöglich schon am Ziel. Der Recluse ist die zweite Falle: Er kann für den Slayer als Dämon
+    registrieren und stirbt dann am Schuss, und für den Undertaker als Minion oder Dämon erscheinen.
+    Washerwoman und Virgin bestätigen Townsfolk, Undertaker und Ravenkeeper liefern die späteren Infos. Ohne
+    Poisoner sind die Infos verlässlich; die Spannung entsteht aus dem Timing: Wann schießt der Slayer, und
+    was bedeutet ein Treffer wirklich?
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    watch_out:
+    - 'Slayer trifft den Imp: Leben unmittelbar vor dessen Tod mindestens fünf Spieler, wird die Scarlet Woman sofort
+      zum Imp – das Spiel geht ohne Erklärung weiter.'
+    - Wählt der Slayer den Recluse, darf der Storyteller ihn als Dämon registrieren lassen – dann stirbt der Recluse.
+      Der Slayer hat seine Fähigkeit in jedem Fall verbraucht.
+    - Der Recluse kann für den Undertaker als Minion oder Dämon und für den Ravenkeeper als beliebige böse Rolle
+      registrieren; für die Washerwoman spielt er keine Rolle.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; nur ein nominierender Townsfolk wird sofort hingerichtet.
+      Nominiert der Recluse, passiert nichts außer dem Verbrauch.
+    - Der Ravenkeeper wacht nur auf, wenn er nachts stirbt – nicht bei Hinrichtung.
+    - Der Undertaker wacht nur nach einer Hinrichtung auf; ein Slayer-Tod zählt nicht.
+    - Tötet sich der Imp selbst, wird die Scarlet Woman zum Imp.
+    tips:
+    - Die Scarlet-Woman-Übernahme sofort still im Grimoire vollziehen; nichts erklären.
+    - Bei einem Fehlschuss des Slayers nur „nichts passiert“ sagen.
+    - Den Recluse für den Slayer nur dann als Dämon registrieren lassen, wenn das Spiel dadurch nicht einseitig
+      kippt – ein toter Recluse plus verbrauchter Slayer ist für Gut ein harter Schlag.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Virgin
+  metrics: {balance_z: 0.46, complexity_pct: 32}
+- id: tb-08-baron-und-gefolge
+  title: Zählappell
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [chef, undertaker, fortuneteller]
+    outsiders: [butler, recluse, drunk]
+    minions: [baron]
+    demon: imp
+  drunk_as: empath
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, monk, soldier]
+    alternatives: [virgin, ravenkeeper]
+    notes: |-
+      Ein Librarian-Bluff ist bei drei Outsidern sehr glaubwürdig, weil fast jede Paarung stimmen kann.
+      Monk und Soldier erklären einen ausbleibenden Tod. Virgin ist riskant, aber stark, wenn der Bluffer
+      selbst nicht nominiert werden will; Ravenkeeper als sichere Reserve. Empath ist die Scheinrolle des
+      Drunk und daher kein Bluff.
+  rationale: |-
+    Der Baron verwandelt zwei Townsfolk in Outsider: Nur drei echte Townsfolk stehen drei Outsidern gegenüber,
+    und einer davon hält sich für den Empath. Gut hat wenig verlässliche Information – Chef in Nacht 1,
+    Fortune Teller jede Nacht, Undertaker nach Hinrichtungen –, dafür kein Gift: Die Fehlinformation kommt aus
+    dem Drunk und aus dem Recluse, der für alle drei echten Infos böse registrieren kann. Der Butler kostet
+    Stimmkraft. Ein Spiel der Zählarbeit: Wer behauptet, Townsfolk zu sein, und wie viele davon kann es
+    überhaupt geben? Ehrliche Warnung: Der Beutel neigt laut Heuristik deutlich zu Böse.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Drunk - glaubt, Empath zu sein; wie Empath wecken, Info darf falsch sein.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Verteilung prüfen: Mit Baron 3 Townsfolk / 3 Outsider / 1 Minion / 1 Dämon.'
+    - Der Drunk wird jede Nacht wie der Empath geweckt; seine Zahlen dürfen beliebig sein, sollten aber plausibel
+      bleiben.
+    - Der Recluse kann für den Chef als böse, für den Fortune Teller als Dämon und für den Undertaker als Minion
+      oder Dämon registrieren.
+    - Der Undertaker sieht bei einer Hinrichtung des Drunk die Rolle Drunk.
+    - Tötet sich der Imp selbst, wird der Baron zum Imp.
+    tips:
+    - Die Drunk-Zahlen nicht systematisch gegen Gut drehen – ein Ergebnis, das zufällig stimmt, macht den Drunk
+      glaubwürdiger.
+    - Recluse-Registrierungen sparsam nutzen; Gut hat nur drei echte Infoquellen.
+    - Den Red Herring nicht auf den Recluse legen – sonst hat der Fortune Teller zwei Fehlerquellen auf demselben
+      Spieler und kaum Aussagekraft übrig; lieber auf einen Townsfolk.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Fortune_Teller
+  metrics: {balance_z: -1.17, complexity_pct: 71}

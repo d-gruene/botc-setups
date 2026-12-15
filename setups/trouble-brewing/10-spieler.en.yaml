@@ -125,3 +125,165 @@ variants:
       en:
       - Do not pile up Recluse and Spy registrations in the same night.
       - The number of Outsiders is a puzzle for good – Librarian claims become exciting.
+  tb-10-minion-jagd:
+    title:
+      src: d3b9c797e2
+      en: Minion Hunt
+    rationale:
+      src: b98b62fc20
+      en: |-
+        A learning game focused on the Minions: Investigator (shows a Minion character), Chef (pairs of evil neighbours)
+        and Empath point towards the two Minions, while the Fortune Teller looks for the Imp. Because the Scarlet Woman
+        catches an Imp death, the group learns that Minion executions count too. The Poisoner is the only source of error
+        (no Drunk, no Outsiders). From night 2 the Monk protects a different player from the Imp every night; the
+        Ravenkeeper provides private information on a night death, which the group only learns through their claim. The
+        Soldier is a simple, calm character: the Imp cannot kill them at night as long as they are not poisoned. Unlike
+        'Full Information': no Washerwoman/Librarian/Undertaker, but Investigator, Ravenkeeper and protective characters
+        (Monk, Soldier) instead. No Slayer, no Saint – the game does not end through an early lucky hit.
+    bluff_notes:
+      src: c225dbae27
+      en: |-
+        With 0 Outsiders the Librarian is a safe bluff – they only 'learn' the 0, which nobody can disprove. The Undertaker
+        is a calm character without night-1 information that does not have to be backed up immediately; the Mayor suits an
+        evil player who wants to pass as harmless until the endgame. Washerwoman as an alternative for a Minion who wants
+        to deliberately 'confirm' a teammate. Virgin only for bold bluffers: if a supposed Townsfolk nominates the supposed
+        Virgin and nobody dies, the bluff comes under pressure; it can only be explained by poison or an evil nominator.
+        Slayer deliberately not recommended.
+    first_night:
+      src: 4c7fecc0f6
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Investigator - show two players and a Minion character that one of them has (Poisoner or Scarlet Woman).
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: a0b379e7d6
+      en:
+      - 'Distribution without a modifier: 7 Townsfolk, 0 Outsiders, 2 Minions, 1 Demon.'
+      - The Monk only wakes from night 2 and cannot protect themselves. If poisoned, they do not protect – the Imp's
+        attack on their target then works normally. If they protect the Soldier, nothing changes.
+      - The Soldier does not die to the Imp; if poisoned at the time of the attack, they die normally. Executions
+        always kill them. If the Imp attacks the healthy Soldier, nobody dies that night.
+      - The Ravenkeeper only wakes if they die at night; if poisoned, their information may be false.
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies. If
+        the Imp kills themselves, a living Minion becomes the Imp; with at least five alive, the Scarlet Woman first.
+    tips:
+      src: a151357f5e
+      en:
+      - From night 2, wake the Monk before the Imp (night order) and place the protection marker immediately; the
+        protection only applies against the Demon and only for that night.
+      - Keep poisoned information plausible (e.g. the Investigator shows a real Minion character but two wrong players)
+        so that the group learns to weigh information against each other.
+      - Announce a night without a death (attack on the Soldier or on the player protected by the Monk) only with
+        'Nobody died', without hinting at the reason – the group should think about Monk, Soldier or bluff claims
+        themselves.
+  tb-10-kopfgeld:
+    title:
+      src: 576bd2fe19
+      en: Bounty on the Imp
+    rationale:
+      src: 5f5aca59bd
+      en: |-
+        A game without poison and without a Drunk: all information is true, distorted only by the Spy's registration. Evil
+        is strong in a different way instead: the Spy knows Slayer, Mayor and Ravenkeeper from the Grimoire, and the
+        Scarlet Woman catches a successful Slayer shot as long as at least five players are alive. So good has to find the
+        Imp and choose the right moment – an early hit only costs the bullet. Washerwoman, Investigator and Empath provide
+        the start, Undertaker and Ravenkeeper the confirmation. Unlike 'Showdown in Ravenswood': no Poisoner, no Monk, no
+        Virgin; the theme is the timing of the shot, not false information. Honestly: without poison the Spy has to bluff
+        very well, and the heuristic sees good slightly ahead.
+    bluff_notes:
+      src: 1121621cef
+      en: |-
+        The Spy sees in the Grimoire where the evil players sit and can give the Imp a Chef number that matches the real
+        seating – without a real Chef it is hard to disprove. The Fortune Teller allows daily 'no' results, the Monk
+        explains nights without a death. Soldier as a calm alternative; with 0 Outsiders the Librarian can only claim the
+        0.
+    first_night:
+      src: c52db6fc64
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Washerwoman - show two players and a Townsfolk character that one of them has (the Spy may register as a
+        Townsfolk).
+      - Investigator - show two players and a Minion character that one of them has (the Spy may register as a non-Minion;
+        then show the Scarlet Woman).
+      - Empath - show the number of evil living neighbours (the Spy may register as good).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 3c5bdad0cc
+      en:
+      - 'Distribution without a modifier: 7 Townsfolk, 0 Outsiders, 2 Minions, 1 Demon.'
+      - The Spy never registers as the Demon – if the Slayer shoots the Spy, nothing happens.
+      - If the Slayer hits the Imp and at least five players are alive immediately before, the Scarlet Woman becomes
+        the Imp; just announce the death, do not explain why the game continues.
+      - The Slayer's ability is used up after one shot, whether it hits or not.
+      - If the Mayor would die at night, another player may die instead – the Mayor survives.
+      - The Undertaker only wakes after executions; an executed Spy may show them a good character. The same applies
+        to the Ravenkeeper if they choose the Spy.
+      - If the Imp kills themselves, a living Minion becomes the Imp; with at least five alive, the Scarlet Woman
+        first.
+    tips:
+      src: 9c4d891b04
+      en:
+      - Spy registrations are the only misinformation – use them deliberately so that good has not solved everything
+        after two nights, but every false piece of information remains explainable in hindsight.
+      - Give the Spy time with the Grimoire, but set a time limit.
+      - Choose Mayor redirections deliberately; without poison, redirection is one of the Storyteller's few tools
+        for keeping nights unpredictable.
+  tb-10-doppelt-benebelt:
+    title:
+      src: ddb415a4f8
+      en: Double Haze
+    rationale:
+      src: 2862664c69
+      en: |-
+        With 10 players there are normally neither Outsiders nor a Drunk – only the Baron brings Butler and Drunk into
+        play. Together with the Poisoner, good has two sources of interference: poison on the information and a weapon that
+        never works. The Drunk believes they are the Slayer: their shot always fails, and good cannot tell whether the
+        target was innocent, the Slayer was poisoned or was not the Slayer at all. Empath, Fortune Teller and Undertaker
+        are the ongoing information, Virgin and Mayor the tools, with only five real Townsfolk. Unlike 'Baron and Spy': no
+        Spy and no Recluse – here it is not registration that lies but poison. The heuristic sees evil clearly ahead; that
+        is intended for experts, and the Storyteller should not additionally turn poisoned information in evil's favour.
+    bluff_notes:
+      src: 8ca37764c3
+      en: |-
+        With the Baron, good expects Outsiders – a Saint bluff is believable and deters execution (but does not protect).
+        Chef is a night-1 number nobody can check; Monk explains nights without a death. Ravenkeeper and Soldier as
+        alternatives. Slayer is the Drunk's believed character and therefore not a bluff.
+    first_night:
+      src: a1ba5dab3f
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: f4f193fcfb
+      en:
+      - 'Baron: two extra Outsiders instead of Townsfolk – 5 Townsfolk, 2 Outsiders, 2 Minions, 1 Demon.'
+      - The Drunk is shown the Slayer token and does not wake at night. Their shot always fails, even on the Imp;
+        just announce that nothing happens.
+      - The first nomination of the Virgin uses up her ability even if she is poisoned; when poisoned, it does not
+        lead to an execution.
+      - If the Drunk (believing they are the Slayer) or the Butler nominates the Virgin, nobody is executed – both
+        are Outsiders. The Virgin's ability is still used up.
+      - The Butler may only vote if their master votes too; they choose anew every night.
+      - If the Mayor would die at night, another player may die instead – a poisoned Mayor does not redirect.
+      - If the Imp kills themselves, a living Minion (Baron or Poisoner) becomes the Imp.
+    tips:
+      src: e518cf9e09
+      en:
+      - Here the Drunk corrupts no information (they believe they are the Slayer); false information comes only
+        from poison. Choose it so that good can recognise the poisoned night in hindsight – otherwise the already
+        evil-favouring setup tips further.
+      - There is no Librarian; only the Undertaker can confirm an executed Outsider. So give no hints on Outsider
+        claims.
+      - When the Drunk-Slayer shoots, announce 'nothing happens' without pausing and with a straight face – exactly
+        as with a real miss.

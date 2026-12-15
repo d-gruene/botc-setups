@@ -132,3 +132,167 @@ variants:
         – otherwise the Storyteller decides the game.
       - Do not artificially increase the pressure on the Saint; the players should walk into the trap or spot it
         on their own.
+  tb-09-stimmen-der-toten:
+    title:
+      src: 270f26fca7
+      en: Voices of the Dead
+    rationale:
+      src: 2a3fcd8abe
+      en: |-
+        The idea: here information comes from executions and deaths. Investigator and Librarian give a fixed starting
+        point, the Empath wakes every night, the Undertaker after every execution, and the Ravenkeeper provides hard
+        character information when they die at night. This teaches new players that even a 'wrong' execution is worth
+        something. The Butler wakes every night and brings an easy-to-understand voting rule; the Drunk believes they are
+        the Monk and never protects – that is the only source of error besides the bluffs, with no poison at all. The
+        Scarlet Woman is the safety net for evil if the Imp is exposed early. No Slayer, no Saint, no early end to the
+        game. Difference from the learning game tb-09-einsteiger: there Washerwoman, Chef and Fortune Teller carry the
+        information, here the dead do. Honestly: the heuristic sees this bag as clearly favouring good – intended for a
+        learning game.
+    bluff_notes:
+      src: ae3d391971
+      en: |-
+        Washerwoman and Chef are night-1 characters with no later duties; the Imp knows the Scarlet Woman and can invent a
+        consistent Chef number or Washerwoman information. Soldier explains why the claimant does not die at night. Fortune
+        Teller only as an alternative for a more experienced Imp player, because they have to invent new yes/no answers
+        every morning. Monk is deliberately not a bluff: the Drunk believes they are the Monk.
+    first_night:
+      src: 33775880f9
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play). The Drunk may be shown as the Drunk – they themselves never see their real character.
+      - Investigator - show two players and a Minion character that one of them has.
+      - Empath - show the number of evil living neighbours.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: 35f54b6899
+      en:
+      - The Drunk is shown the Monk token and is woken like the Monk from night 2; their protection never works.
+      - The Undertaker only wakes on nights preceded by an execution during the day.
+      - The Ravenkeeper only wakes if they die at night (not on execution); without poison and without a Recluse
+        their information is always correct.
+      - The Butler may only vote with a raised hand if their master does too; the Storyteller does not police this.
+        Once dead, they may use their dead vote freely.
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies (Travellers
+        do not count). If the Imp kills themselves, she always becomes the Imp as the only Minion.
+    tips:
+      src: 46980d173e
+      en:
+      - An Imp attack on the Drunk-Monk's target kills normally – do not spare it 'as an exception', otherwise the
+        group will not learn the Drunk rule.
+      - Briefly explain how the Butler works to everyone before the game; that saves discussion at the first vote.
+      - After the game, show which execution produced which Undertaker information – that is the learning core of
+        this game.
+  tb-09-bollwerk:
+    title:
+      src: 63758feecb
+      en: The Bulwark
+    rationale:
+      src: b9022e2a24
+      en: |-
+        The idea: good has little information but plenty of protection. Monk, Soldier and Mayor make night deaths
+        uncertain, and the Imp has to work through a line of defence. The Poisoner is evil's answer – they can switch off
+        the Soldier or the Monk for a night and so enable a kill, or corrupt the Empath or Undertaker. Every night they
+        must decide: break protection or poison information. The Saint makes every execution a risk, the Butler ties up
+        their vote. Good must recognise the Mayor early and carry them to the final day. With only two ongoing sources of
+        information (Empath, Undertaker), conversation decides more than numbers. Difference from tb-09-gift-und-gin (also
+        Poisoner, Saint, Mayor): there Slayer and Drunk decide the game, here protective characters without a second source
+        of error – hence intermediate rather than expert.
+    bluff_notes:
+      src: 8a63a9d3d5
+      en: |-
+        Ravenkeeper is hard to disprove and fits a town where night deaths are rare. Chef is a night-1 number that the Imp,
+        knowing the Poisoner, can invent consistently. Washerwoman works because the Poisoner can corrupt night-1
+        information – a contradictory Washerwoman looks poisoned rather than lying. Investigator as an alternative if the
+        Imp deliberately wants to bring their own Poisoner into play as a suspect.
+    first_night:
+      src: 9ed660ed47
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Empath - show the number of evil living neighbours.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: f892a3fb76
+      en:
+      - The Soldier is only safe from the Demon; when poisoned they die to the Imp, and they can always be executed.
+      - The Monk wakes from night 2 and cannot protect themselves; when poisoned they do not protect.
+      - If the Mayor would die at night, the Storyteller may have another player die instead; the Mayor then survives.
+        If they choose the Soldier or a player protected by the Monk, nobody dies that night.
+      - If only three players are alive and there is no execution that day, good wins through the Mayor.
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned at that moment.
+      - The Undertaker only wakes on nights after an execution.
+    tips:
+      src: c12b0dcf31
+      en:
+      - Use the Mayor's substitute death sparingly and plausibly; dodging again and again gives the Mayor away immediately.
+      - Announce nights without a death (Soldier, Monk, substitute death) without comment – never explain why nobody
+        died.
+      - If good is certain very early who the Mayor is, the wiki says the Storyteller may also let the Mayor die
+        so that evil keeps a chance.
+  tb-09-vertauschte-masken:
+    title:
+      src: 8ebdbfc7fa
+      en: Swapped Masks
+    rationale:
+      src: 90ee12eae9
+      en: |-
+        The idea: no poison, no Drunk – every good ability works, the deception lies solely in registration. Two masks face
+        each other: the Recluse can appear as evil, a Minion or the Demon to the Investigator, Fortune Teller and
+        Ravenkeeper, the Spy as good or as a Townsfolk or Outsider to the Investigator, Ravenkeeper and Virgin. The Spy
+        never affects the Fortune Teller; a false yes there comes only from the Recluse or the red herring. On top of that,
+        the Spy sees the Grimoire every night: they know the Saint, Mayor and Ravenkeeper, and evil can work deliberately
+        towards the Saint's execution. That is the expert pressure of this bag. Good pushes back with Investigator, Fortune
+        Teller and Virgin. Without a Scarlet Woman, executing the Imp ends the game; only an Imp suicide makes the Spy the
+        new Imp. Difference from tb-09-spion: there a Drunk muddles the information and the Saint is absent; here all
+        information is genuine, but the Saint trap looms. Honestly: the heuristic sees the bag as balanced; the outcome
+        depends heavily on how often the Storyteller uses the registrations.
+    bluff_notes:
+      src: c928ed70f0
+      en: |-
+        Chef is a night-1 number; with only two evil players a 0 is almost always plausible. Monk and Soldier explain
+        nights without a death and are hard to disprove without an Undertaker. The Spy chooses their own claim with
+        Grimoire knowledge from the remaining characters not in play. Empath only as an alternative, because an invented
+        number has to fit the neighbours every morning. Butler as an Outsider bluff is risky: with Saint and Recluse both
+        Outsider slots are taken, and a third Outsider claim stands out when counting.
+    first_night:
+      src: af03f5a194
+      en:
+      - Minion info - the Spy learns who the Demon is.
+      - Demon info - the Demon learns their Minion (Spy) and three bluffs.
+      - Investigator - show two players and a Minion character that one of them has. The Recluse may register as
+        a Minion (e.g. as the Spy). The Spy may register as a Townsfolk or Outsider and so drop out of the information
+        – then the Recluse is a natural choice for the Minion shown.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring. The Recluse can additionally register as the Demon, the Spy never.
+      - Spy - show the Grimoire for as long as they like (with a reasonable time limit).
+    watch_out:
+      src: f0642b04bb
+      en:
+      - If the Saint is executed, evil wins immediately; without a Poisoner or Drunk the Saint can never be poisoned
+        here.
+      - The Spy knows the Saint from the Grimoire – that is intended (lint tb-spy-saint); the Storyteller does not
+        compensate.
+      - The first nomination of the Virgin uses up her ability; only a nominating Townsfolk is executed immediately.
+        If the Spy nominates her, they may register as a Townsfolk and are then executed – appearing good in the
+        process. If the Recluse nominates her, nothing happens.
+      - If the Imp kills themselves, the Spy becomes the Imp if alive – regardless of the number of living players.
+        Wake and inform them immediately; from then on they no longer see the Grimoire.
+      - If the Mayor would die at night, the Storyteller may have another player die instead; the Mayor then survives.
+        Three players alive and no execution that day means good wins.
+      - The Ravenkeeper only wakes on a night death. If they point at the Recluse, the Recluse may register as a
+        Minion or Demon character; if they point at the Spy, the Spy may register as a Townsfolk or Outsider character.
+    tips:
+      src: 73875934b2
+      en:
+      - Use registrations sparingly and deliberately. At each information moment, briefly consider whether the Spy
+        or Recluse should bend it – too often and the game feels steered, never and the bag becomes too easy for
+        good.
+      - Put the red herring on a believable player; together with the Recluse this creates two possible false yes
+        answers.
+      - Explain the Saint rule clearly before the game starts so that a Saint loss does not feel arbitrary.
+      - Let the Spy look at the Grimoire every night with a fixed time limit so that the night does not stall.
+      - Expect the Spy to claim Saint – with Grimoire knowledge that is evil's strongest move. Do not intervene
+        and give no hint as to which Saint claim is genuine; the Saint rule must be clearly explained beforehand.

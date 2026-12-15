@@ -141,3 +141,183 @@ variants:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Recluse
   metrics: {balance_z: -0.5, complexity_pct: 96}
+- id: tb-11-nachtschicht
+  title: Nachtschicht
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [librarian, chef, empath, undertaker, monk, ravenkeeper, mayor]
+    outsiders: [butler]
+    minions: [poisoner, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, investigator, fortuneteller]
+    alternatives: [soldier, virgin]
+    notes: Washerwoman und Investigator sind Nacht-1-Infos, die sich die Bösen frei ausdenken können; der Fortune
+      Teller erlaubt dem Imp, jeden Tag „Nein“-Ergebnisse zu melden. Soldier ist eine ruhige Alternative für einen
+      Minion, der nicht viel reden will. Virgin nur, wenn der Bluffende eine Nominierung riskieren will.
+  rationale: |-
+    Lernrunde mit vielen Weckmomenten: Empath, Monk, Undertaker und Butler wachen regelmäßig auf, der Ravenkeeper
+    bei seinem Tod, Librarian und Chef in Nacht 1. Im Gegensatz zur Variante „Bestätigte Stimmen“ gibt es keinen
+    Drunk – einzige Fehlerquelle ist der Poisoner, also lernt die Gruppe genau eine Art von Fehlinformation.
+    Der Butler ist ein harmloser Outsider, den der Librarian bestätigen kann, und übt die Abstimmungsregeln. Der
+    Mayor gibt dem Endspiel ein Ziel ohne Frühende-Risiko; die Scarlet Woman fängt einen frühen Imp-Treffer ab.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (hier immer Butler, außer
+      der Librarian ist vergiftet).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt; er wählt jede Nacht neu. Vor dem ersten
+      Tag die Abstimmungsregel für alle kurz erklären.
+    - Der Monk wacht ab Nacht 2, kann sich nicht selbst schützen; ein vergifteter Monk schützt nicht.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf, nicht jede Nacht.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Ravenkeeper wacht nur, wenn er nachts stirbt; vergiftet darf seine Info falsch sein.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Ohne Drunk ist der Poisoner die einzige Erklärung für falsche Infos – Giftinfos so wählen, dass sie plausibel
+      wirken, aber nicht das ganze Spiel kippen.
+    - Die Mayor-Umleitung sparsam einsetzen, damit sie nicht zu früh auffällt.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Undertaker
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 0.83, complexity_pct: 40}
+- id: tb-11-falsche-faehrten
+  title: Falsche Fährten
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [librarian, investigator, chef, fortuneteller, undertaker, virgin, soldier]
+    outsiders: [recluse]
+    minions: [scarletwoman, spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [empath, monk, ravenkeeper]
+    alternatives: [slayer, washerwoman]
+    notes: Der Empath-Bluff erlaubt dem Imp, Nachbarn gezielt zu belasten oder zu entlasten; Monk und Ravenkeeper
+      sind schwer zu widerlegen. Der Spy kennt alle echten Rollen und kann Bluffs so wählen, dass keine Doppelbeanspruchung
+      entsteht. Slayer als freche Alternative (ein wirkungsloser „Schuss“ sieht aus wie ein Fehlschuss), Washerwoman
+      für einen gesprächigen Minion.
+  rationale: |-
+    Ein Spiel über Registrierungen, ohne aktives Gift: Der Recluse kann als böse, Minion oder Dämon erscheinen,
+    der Spy als gut, Townsfolk oder Outsider. Investigator, Chef und Undertaker müssen jede Info gegen beide
+    Möglichkeiten prüfen, der Librarian gegen den Spy (er darf als Outsider registrieren), der Fortune Teller nur
+    gegen den Recluse und den Red Herring – den Fortune Teller beeinflusst der Spy nie. Alle Fähigkeiten von Gut
+    wirken; falsch ist nur, wer wie erscheint. Die Virgin kann einen Townsfolk öffentlich bestätigen, aber auch vom
+    Spy ausgelöst werden. Der Soldier überlebt Imp-Angriffe und hält das Spiel lang genug offen, damit sich
+    Undertaker-Infos sammeln; der Spy kennt ihn allerdings, sodass der Imp ihn eher nicht angreift. Die neue Falle
+    ist die Scarlet Woman: Wird der Imp hingerichtet, während mindestens fünf Spieler leben, geht das Spiel weiter
+    – Gut muss nach dem ersten Erfolg auch die Erbin finden. Kein Drunk, kein Mayor, kein Poisoner: deutlich anders
+    als „Die Bürgermeisterwahl“ und außerhalb des Poisoner-Spy-Slayer-Kerns der Nachbarzahlen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (Recluse; der Spy darf als
+      Outsider registrieren).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Recluse darf als Minion
+      registrieren, der Spy darf aus der Info herausfallen).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (Spy darf als gut, Recluse als
+      böse registrieren).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Spy registriert nie als Dämon – ein falsches Ja beim Fortune Teller kommt nur vom Recluse oder vom Red
+      Herring.
+    - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren – dann wird er hingerichtet und wirkt dabei
+      gut. Die erste Nominierung verbraucht die Virgin-Fähigkeit in jedem Fall; nominiert der Recluse sie, passiert
+      nichts.
+    - Der Undertaker wacht nur nach Hinrichtungen; ein hingerichteter Spy oder Recluse darf ihm eine andere Rolle
+      zeigen.
+    - Der Soldier stirbt nicht durch den Imp (kein Gift im Spiel); Hinrichtungen töten ihn. Greift der Imp ihn an,
+      stirbt in dieser Nacht niemand.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben (Traveller
+      zählen nicht) – auch wenn danach nur noch vier leben. Tötet sich der Imp selbst, wird ein lebender Minion
+      zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet Woman.
+    tips:
+    - Registrierungen von Spy und Recluse sparsam und nachvollziehbar einsetzen; jede falsche Info soll im Rückblick
+      eine Erklärung haben.
+    - Den Spy das Grimoire in Ruhe ansehen lassen, aber Zeitlimit setzen, damit die Nacht flüssig bleibt.
+    - Springt die Scarlet Woman zum Imp, nichts ankündigen – nach der Hinrichtung des Imp nur verkünden, dass das
+      Spiel weitergeht, ohne Grund. In der folgenden Nacht die neue Imp wecken und ihr „Du bist“ und das Imp-Token
+      zeigen (Wiki Scarlet Woman). Springt sie nachts durch einen Imp-Selbstmord, sofort wecken und informieren;
+      in dieser Nacht handelt sie noch nicht als Imp (Wiki Imp).
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Soldier
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://wiki.bloodontheclocktower.com/Fortune_Teller
+  - https://wiki.bloodontheclocktower.com/Imp
+  metrics: {balance_z: 0.69, complexity_pct: 40}
+- id: tb-11-heiliger-unter-verdacht
+  title: Heiliger unter Verdacht
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, empath, fortuneteller, undertaker]
+    outsiders: [saint, recluse, butler]
+    minions: [baron, poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [investigator, chef, soldier]
+    alternatives: [monk, ravenkeeper]
+    notes: Investigator und Chef sind Nacht-1-Infos, mit denen die Bösen den Recluse oder einen Outsider belasten
+      können. Soldier erklärt, warum ein Spieler nachts überlebt. Ein Drunk-Claim ist sinnlos und unglaubwürdig,
+      weil der echte Drunk seine Rolle nicht kennt; wer einen Outsider vortäuschen will, muss ohne Empfehlung improvisieren
+      – mit Saint, Recluse und Butler im Spiel ist das riskant.
+  rationale: |-
+    Der Baron bringt drei Outsider, darunter Saint und Recluse: Der Recluse wirkt böse, der Saint darf nicht
+    hingerichtet werden – Gut muss bei jedem verdächtigen Outsider abwägen, ob es den Saint trifft. Librarian und
+    Washerwoman geben harte Startpunkte, Empath, Fortune Teller und Undertaker laufende Infos. Der Poisoner
+    sorgt für die Fehlinformation – anders als in „Des Barons Gefolge“ gibt es keinen Spy und keinen Drunk,
+    dafür ist die Hinrichtung selbst die Gefahr. Nur fünf Townsfolk: Die Heuristik sieht Böse leicht vorn.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen (der Recluse darf als böse registrieren).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist (der Recluse darf als Dämon registrieren).
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 5 Townsfolk, 3 Outsider, 2 Minions, 1 Dämon.'
+    - Wird der Saint hingerichtet, verliert Gut sofort – außer der Saint ist vergiftet; dann passiert nichts.
+    - Der Recluse kann gegenüber Empath, Fortune Teller und Undertaker als böse bzw. Dämon/Minion registrieren,
+      gegenüber der Washerwoman nicht relevant (sie sucht Townsfolk).
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Tötet sich der Imp selbst, wird ein lebender Minion (Baron oder Poisoner) zum Imp.
+    tips:
+    - Die Saint-Regel vor Spielbeginn ausdrücklich erklären – wird ein gesunder Saint hingerichtet, endet das Spiel
+      sofort mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist.
+    - Recluse-Registrierungen so dosieren, dass Gut den Recluse nicht allein wegen einer Info hinrichtet; sonst
+      kippt das ohnehin böse-lastige Setup weiter.
+    - Ist der Saint vergiftet und wird hingerichtet, nur den Tod verkünden – nicht erklären, warum das Spiel weitergeht.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  metrics: {balance_z: -0.95, complexity_pct: 76}

@@ -154,3 +154,199 @@ variants:
   - https://wiki.bloodontheclocktower.com/Mayor
   - https://wiki.bloodontheclocktower.com/Slayer
   metrics: {balance_z: -0.36, complexity_pct: 59}
+- id: tb-09-stimmen-der-toten
+  title: Stimmen der Toten
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [investigator, librarian, empath, undertaker, ravenkeeper]
+    outsiders: [butler, drunk]
+    minions: [scarletwoman]
+    demon: imp
+  drunk_as: monk
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, chef, soldier]
+    alternatives: [fortuneteller]
+    notes: |-
+      Washerwoman und Chef sind Nacht-1-Rollen ohne spätere Pflichten; der Imp kennt die Scarlet Woman und kann
+      eine stimmige Chef-Zahl oder Washerwoman-Info erfinden. Soldier erklärt, warum der Claim nachts nicht
+      stirbt. Fortune Teller nur als Alternative für eine geübtere Imp-Spielerin, weil sie jeden Morgen neue
+      Ja/Nein-Antworten erfinden muss. Monk ist bewusst kein Bluff: Der Drunk hält sich dafür.
+  rationale: |-
+    Die Idee: Information entsteht hier aus Hinrichtungen und Toden. Investigator und Librarian geben einen
+    festen Startpunkt, der Empath wacht jede Nacht auf, der Undertaker nach jeder Hinrichtung und der
+    Ravenkeeper liefert bei seinem Nachttod eine harte Rollen-Info. Damit lernen neue Spieler, dass auch
+    eine „falsche“ Hinrichtung etwas wert ist. Der Butler wacht jede Nacht auf und bringt eine leicht
+    verständliche Stimmregel mit; der Drunk hält sich für den Monk und schützt nie – das ist die einzige
+    Fehlerquelle neben den Bluffs, ganz ohne Gift. Die Scarlet Woman ist das Sicherheitsnetz für Böse, falls
+    der Imp früh auffliegt. Kein Slayer, kein Saint, kein früher Spielabbruch. Unterschied zur Lernrunde
+    tb-09-einsteiger: dort tragen Washerwoman, Chef und Fortune Teller die Info, hier die Toten.
+    Ehrlich: Die Heuristik sieht diesen Beutel klar gut-lastig – für eine Lernrunde gewollt.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind). Der Drunk darf als Drunk gezeigt werden – er selbst sieht seine echte Rolle nie.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - Der Drunk bekommt das Monk-Token gezeigt und wird ab Nacht 2 wie der Monk geweckt; sein Schutz wirkt nie.
+    - Der Undertaker wacht nur in Nächten auf, vor denen tagsüber jemand hingerichtet wurde.
+    - Der Ravenkeeper wacht nur auf, wenn er nachts stirbt (nicht bei Hinrichtung); seine Info ist ohne Gift und
+      ohne Recluse immer korrekt.
+    - Der Butler darf nur mit erhobener Hand abstimmen, wenn sein Meister es auch tut; der Storyteller überwacht
+      das nicht. Tot darf er seine Totenstimme frei nutzen.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben (Traveller
+      zählen nicht). Tötet sich der Imp selbst, wird sie als einziger Minion immer zum Imp.
+    tips:
+    - Ein Imp-Angriff auf das Ziel des Drunk-Monk tötet normal – nicht „ausnahmsweise“ verschonen, sonst lernt die
+      Gruppe die Drunk-Regel nicht.
+    - Den Ablauf des Butlers vor dem Spiel kurz für alle erklären; das spart Diskussionen bei der ersten Abstimmung.
+    - Nach dem Spiel zeigen, welche Hinrichtung welche Undertaker-Info gebracht hat – das ist der Lernkern dieser
+      Runde.
+  acknowledged_lints: []
+  sources:
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Drunk
+  metrics: {balance_z: 1.31, complexity_pct: 4}
+- id: tb-09-bollwerk
+  title: Das Bollwerk
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [empath, undertaker, monk, soldier, mayor]
+    outsiders: [butler, saint]
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [ravenkeeper, chef, washerwoman]
+    alternatives: [investigator]
+    notes: |-
+      Ravenkeeper ist schwer zu widerlegen und passt in eine Stadt, in der Nachttode selten sind. Chef ist eine
+      Nacht-1-Zahl, die der Imp mit Kenntnis des Poisoners stimmig erfinden kann. Washerwoman funktioniert, weil
+      der Poisoner Nacht-1-Infos verfälschen kann – eine widersprüchliche Washerwoman wirkt eher vergiftet als
+      gelogen. Investigator als Alternative, wenn der Imp den eigenen Poisoner bewusst als Verdachtsfall ins Spiel
+      bringen will.
+  rationale: |-
+    Die Idee: Gut hat wenig Information, aber viel Schutz. Monk, Soldier und Mayor machen Nachttode unsicher,
+    der Imp muss sich durch eine Verteidigungslinie arbeiten. Der Poisoner ist die Antwort von Böse – er kann den
+    Soldier oder den Monk für eine Nacht abschalten und so einen Kill ermöglichen, oder Empath bzw. Undertaker
+    verfälschen. Jede Nacht muss er sich entscheiden: Schutz brechen oder Info vergiften. Der Saint macht jede
+    Hinrichtung zum Risiko, der Butler bindet seine Stimme. Gut muss früh erkennen, wer der Mayor ist, und ihn
+    bis zum Finale tragen. Mit nur zwei laufenden Infoquellen (Empath, Undertaker) entscheidet eher das Gespräch
+    als die Zahl. Unterschied zu tb-09-gift-und-gin (ebenfalls Poisoner, Saint, Mayor): dort Slayer und Drunk als
+    Spielentscheider, hier Schutzrollen ohne zweite Fehlerquelle – deshalb fortgeschritten statt experte.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - Der Soldier ist nur vor dem Dämon sicher; vergiftet stirbt er durch den Imp, hingerichtet werden kann er immer.
+    - Der Monk wacht ab Nacht 2 und kann sich nicht selbst schützen; vergiftet schützt er nicht.
+    - Würde der Mayor nachts sterben, darf der Storyteller einen anderen Spieler sterben lassen; der Mayor überlebt
+      dann. Wählt er dafür den Soldier oder einen vom Monk geschützten Spieler, stirbt in dieser Nacht niemand.
+    - Leben nur noch drei Spieler und gibt es an diesem Tag keine Hinrichtung, gewinnt Gut durch den Mayor.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist in diesem Moment vergiftet.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Den Mayor-Ersatztod sparsam und plausibel einsetzen; wer immer wieder ausweicht, verrät den Mayor sofort.
+    - Nächte ohne Tod (Soldier, Monk, Ersatztod) kommentarlos verkünden – nie erklären, warum niemand gestorben
+      ist.
+    - Ist Gut sehr früh sicher, wer der Mayor ist, darf der Storyteller laut Wiki den Mayor auch sterben lassen,
+      damit Böse eine Chance behält.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Soldier
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Saint
+  metrics: {balance_z: 0.56, complexity_pct: 59}
+- id: tb-09-vertauschte-masken
+  title: Vertauschte Masken
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, fortuneteller, ravenkeeper, virgin, mayor]
+    outsiders: [saint, recluse]
+    minions: [spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, monk, soldier]
+    alternatives: [empath, butler]
+    notes: |-
+      Chef ist eine Nacht-1-Zahl; bei nur zwei Bösen ist eine 0 fast immer plausibel. Monk und Soldier erklären Nächte ohne Tod und sind
+      ohne Undertaker kaum zu widerlegen. Der Spy wählt seinen eigenen Claim mit Grimoire-Wissen aus den restlichen
+      nicht vergebenen Rollen. Empath nur als Alternative, weil eine erfundene Zahl jeden Morgen zu den Nachbarn passen
+      muss. Butler als Outsider-Bluff ist riskant: Mit Saint und Recluse sind beide Outsider-Plätze belegt, ein dritter
+      Outsider-Claim fällt bei der Zählung auf.
+  rationale: |-
+    Die Idee: kein Gift, kein Drunk – jede Fähigkeit von Gut funktioniert, die Täuschung liegt allein in der
+    Registrierung. Zwei Masken stehen sich gegenüber: Der Recluse kann für Investigator, Fortune Teller und Ravenkeeper
+    als böse, Minion oder Dämon erscheinen, der Spy für Investigator, Ravenkeeper und Virgin als gut bzw. als
+    Townsfolk oder Outsider. Den Fortune Teller beeinflusst der Spy nie, ein falsches Ja kommt dort nur vom Recluse
+    oder vom Red Herring. Dazu sieht der Spy jede Nacht das Grimoire: Er kennt Saint, Mayor und Ravenkeeper, und Böse
+    kann gezielt auf die Hinrichtung des Saint hinarbeiten. Das ist der Experten-Druck dieses Beutels. Gut hält mit
+    Investigator, Fortune Teller und Virgin dagegen. Ohne Scarlet Woman beendet eine Hinrichtung des Imp das Spiel;
+    nur ein Selbstmord des Imp macht den Spy zum neuen Imp. Unterschied zu tb-09-spion: dort verwirrt ein Drunk die
+    Info und der Saint fehlt; hier ist alle Info echt, dafür droht die Saint-Falle. Ehrlich: Die Heuristik sieht den
+    Beutel ausgeglichen; das Ergebnis hängt stark daran, wie oft der Storyteller die Registrierungen einsetzt.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Der Spy erfährt, wer der Dämon ist.
+    - Dämon-Info - Dämon erfährt seinen Minion (Spy) und drei Bluffs.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat. Der Recluse darf als Minion
+      registrieren (z. B. als Spy). Der Spy darf als Townsfolk oder Outsider registrieren und so aus der Info herausfallen
+      – dann bietet sich der Recluse als gezeigter Minion an.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist. Der Recluse kann zusätzlich als Dämon registrieren, der Spy nie.
+    - Spy - das Grimoire zeigen, so lange er möchte (mit vernünftigem Zeitlimit).
+    watch_out:
+    - Wird der Saint hingerichtet, gewinnt Böse sofort; ohne Poisoner und Drunk kann der Saint hier nie vergiftet
+      sein.
+    - Der Spy kennt den Saint aus dem Grimoire – das ist gewollt (Lint tb-spy-saint), der Storyteller gleicht nichts
+      aus.
+    - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit; nur ein nominierender Townsfolk wird sofort hingerichtet.
+      Nominiert der Spy sie, darf er als Townsfolk registrieren und wird dann hingerichtet – er wirkt dabei gut.
+      Nominiert der Recluse sie, passiert nichts.
+    - Tötet sich der Imp selbst, wird der Spy zum Imp, sofern er lebt – unabhängig von der Zahl der Lebenden. Ihn
+      sofort wecken und informieren; ab dann sieht er kein Grimoire mehr.
+    - Würde der Mayor nachts sterben, darf der Storyteller einen anderen Spieler sterben lassen; der Mayor überlebt
+      dann. Drei Lebende und keine Hinrichtung an diesem Tag bedeuten Sieg für Gut.
+    - Der Ravenkeeper wacht nur bei einem Nachttod auf. Zeigt er auf den Recluse, darf dieser als Minion- oder Dämon-Rolle
+      registrieren; zeigt er auf den Spy, darf dieser als Townsfolk- oder Outsider-Rolle registrieren.
+    tips:
+    - Registrierungen sparsam und bewusst einsetzen. Pro Info-Moment kurz überlegen, ob Spy oder Recluse sie verbiegen
+      soll – zu oft wirkt das Spiel gelenkt, nie macht den Beutel zu leicht für Gut.
+    - Den Red Herring auf einen glaubwürdigen Spieler legen; zusammen mit dem Recluse entstehen zwei mögliche falsche
+      Ja-Antworten.
+    - Die Saint-Regel vor Spielbeginn deutlich erklären, damit eine Saint-Niederlage nicht als Willkür empfunden
+      wird.
+    - Den Spy jede Nacht mit festem Zeitlimit ins Grimoire schauen lassen, damit die Nacht nicht stockt.
+    - Mit einem Saint-Claim des Spy rechnen – mit Grimoire-Wissen ist das der stärkste Zug für Böse. Nicht eingreifen
+      und keinen Hinweis geben, welcher Saint-Claim echt ist; die Saint-Regel muss vorab klar erklärt sein.
+  acknowledged_lints:
+  - id: tb-spy-saint
+    reason: Bewusst gewählt (Vorschlag der Balance-Kritik) – Spy statt Scarlet Woman bringt den Experten-Druck,
+      der dem Beutel ohne Gift und Drunk fehlte. Die Lint hat einen Shift von -1,5 und ist in balance_z bereits
+      enthalten; ohne Spy läge der Beutel bei z +0,56 und P59, also eher fortgeschritten und gut-lastig. Gut hat
+      mit Investigator, Fortune Teller und Virgin Werkzeuge, einen Saint-Claim abzusichern; das Restrisiko bleibt
+      ehrlich hoch.
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Fortune_Teller
+  - https://wiki.bloodontheclocktower.com/Imp
+  metrics: {balance_z: -0.18, complexity_pct: 92}

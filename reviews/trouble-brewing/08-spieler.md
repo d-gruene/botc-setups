@@ -114,3 +114,106 @@ Inhaltlich unverändert (nur Metriken). **Urteil: BESTANDEN.**
 | first_night ohne Monk | korrekt (Monk ab Nacht 2) | Wiki Monk |
 
 **Urteil: BESTANDEN.**
+
+
+---
+
+# Ergänzung 2026-12-15: drei weitere Varianten (Runde 1)
+
+## Balance-Kritik (Ergänzung: neue Varianten)
+
+Kennzahlen: `cd tools && python -m botc score ../setups/trouble-brewing/08-spieler.yaml`
+
+### tb-08-gift-im-tee (einsteiger) – z = +1,18, P32
+- **Gut optimal:** Washerwoman, Librarian (bestätigt den Butler), Empath und Fortune Teller liefern bis Tag 2 genug, um bei nur zwei Bösen den Kreis auf 2–3 Verdächtige einzugrenzen. Ein vergiftetes Ergebnis pro Nacht reicht dagegen nicht.
+- **Böse optimal:** Poisoner in Nacht 1 auf Empath oder Fortune Teller, Imp blufft Chef („0“ ist bei zwei Bösen fast immer plausibel) und tötet in Nacht 2 den Fortune Teller. Gewinnt realistisch nur über einen Fehlgriff von Gut. Für eine Lernrunde ist das in Ordnung.
+- **Widerspruch zur Begründung:** „Keine Rolle beendet das Spiel abrupt“ stimmt nur für Rollen-Fähigkeiten. Ohne Scarlet Woman endet das Spiel mit der ersten Hinrichtung des Imp, bei dieser Infodichte oft schon an Tag 1 oder 2. Für Neulinge kann das ähnlich abrupt wirken wie ein Slayer-Treffer. In den storyteller_notes erwähnen.
+- Gegenüber tb-08-einsteiger eigenständig (Jaccard 0,17; Poisoner statt Scarlet Woman, andere Infos). Der Butler ist aber wieder der einzige Outsider, wie in tb-08-einsteiger. Siehe Block-Bericht (Butler ist die Lieblingsrolle des Blocks).
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-08-letzte-kugel (fortgeschritten) – z = +0,46, P32
+- Gegenüber tb-08-heilig-und-vergiftet ist sie im Spielgefühl ausreichend eigenständig: dort Gift und Saint-Risiko, hier keine aktive Fehlinformation und die Scarlet Woman als Erbin. Jaccard 0,27; gemeinsam sind Washerwoman, Ravenkeeper und Slayer. Der knappe Abstand ist ein Abstand der Kennzahlen (beide P32), nicht der Idee.
+- **Schwach an Info:** In Nacht 1 wacht von Gut nur die Washerwoman auf. Laufende Info gibt es nur über den Undertaker nach Hinrichtungen und den Ravenkeeper beim Nachttod. Der Slayer schießt deshalb an Tag 1 bis 2 praktisch auf Verdacht. Böse muss dafür nur ruhig bleiben.
+- **Böse optimal:** Imp blufft Monk oder Soldier und tötet in Nacht 2 den Undertaker. Danach hat Gut nur noch die Washerwoman-Info und den Ravenkeeper. Die Scarlet Woman fängt einen frühen Slayer-Treffer ab, der Undertaker sieht Slayer-Tode nicht. Gut erfährt also nicht einmal, dass der Schuss getroffen hat.
+- **Wiederholung im Block:** Das Konzept „Slayer gegen Scarlet Woman, entscheidend ist der Zeitpunkt des Schusses“ und der Kern Washerwoman/Undertaker/Ravenkeeper/Slayer/Scarlet Woman kehren in tb-10-kopfgeld fast wortgleich wieder.
+- Ein Probetausch Undertaker gegen Empath (laufende Nacht-Info für den Slayer) ergibt z = +0,82 und liegt damit über dem Profil fortgeschritten (≤ 0,75). Ich empfehle ihn deshalb nicht. Die Infoarmut ist hier Teil der Idee. Dann sollte aber tb-10-kopfgeld sich stärker absetzen (siehe balance-10).
+- **Urteil: OK MIT ANMERKUNGEN**
+
+### tb-08-baron-und-gefolge (experte) – z = −1,17, P71
+- Die Verteilung 3/3/1/1 ist korrekt. Die Idee (Zählarbeit: Butler und Recluse outen sich, der Drunk hält sich für den Empath, also muss genau ein Townsfolk-Claim falsch sein) ist für Experten reizvoll und unterscheidet sich klar von tb-08-spion-und-saeufer.
+- **Böse optimal:** Imp blufft Librarian (bei drei Outsidern kaum zu widerlegen), der Baron blufft Monk oder Soldier. Der Imp tötet in Nacht 2 den Fortune Teller. Danach bleiben Gut die Chef-Zahl (eventuell durch den Recluse verzerrt), der Undertaker und falsche Empath-Zahlen. Kein Schutz im Spiel.
+- **Gut optimal:** Böse besteht nur aus zwei Spielern, die Outsider melden sich wahrscheinlich ehrlich. Das Zählargument kann einen Bluffer früh überführen. Ich halte das Spiel für weniger böse-lastig, als z = −1,17 sagt: Der Baron selbst tut nichts, und bei nur zwei Bösen reicht eine geglückte Zählung.
+- **Titel:** „Der Baron und sein Gefolge“ ist fast identisch mit tb-11-barons-gefolge („Des Barons Gefolge“) und klingt wie tb-13-gift-und-gefolge („Gift und Gefolge“). Umbenennen, z. B. „Zählappell“.
+- Der Butler steht in 6 von 9 Baron-Beuteln des Blocks (Block-Bericht). Hier ist er austauschbar; mit dem Saint statt Butler wäre das Zählen riskanter. Das ist aber kein Muss.
+- **Urteil: OK MIT ANMERKUNGEN** (Titel ändern)
+
+### Feedback zur Heuristik
+- Der Baron hat `power: 1`, die Heuristik zieht aber über die fehlenden Townsfolk-Werte stark ab. Bei 8 Spielern mit nur zwei Bösen sehe ich das Zählargument von Gut als echten Gegenwert, den die Heuristik nicht abbildet.
+
+
+## Regelprüfung (Ergänzung: neue Varianten)
+
+Geprüft: `tb-08-gift-im-tee`, `tb-08-letzte-kugel`, `tb-08-baron-und-gefolge` (Status `entwurf`).
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/08-spieler.yaml -v` → 0 Fehler, 0 Warnungen, keine Hinweise zu den neuen Varianten.
+Basisverteilung 8 Spieler: 5 TF / 1 OS / 1 M / 1 D (Wiki „Setup“). Traveller: 0 (unter 16 Spielern).
+
+### tb-08-gift-im-tee – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/1/1/1, kein Modifikator – korrekt | data/rules/player-counts.yaml |
+| Bluffs | chef, soldier, ravenkeeper – nicht im Spiel, gut | validate |
+| Nacht 1 | Poisoner → Washerwoman → Librarian → Empath → FT → Butler – korrekte Reihenfolge, Monk korrekt nicht in N1 | regeldetails.md |
+| Butler wacht jede Nacht inkl. N1 | korrekt | [Butler](https://wiki.bloodontheclocktower.com/Butler) |
+| Red Herring fest für das ganze Spiel | korrekt | [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller) |
+| Imp-Selbstmord → Poisoner wird Imp, Gift endet | korrekt (einziger Minion) | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| Poisoner-Tipps | steuern nur die Info, die der ST ohnehin festlegt – korrekt | regeldetails.md |
+
+### tb-08-letzte-kugel – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/1/1/1 – korrekt | – |
+| Bluffs | monk, soldier, empath – nicht im Spiel | validate |
+| Nacht 1 | nur Minion-/Dämon-Info und Washerwoman – korrekt | – |
+| Slayer auf Recluse | ST darf Recluse als Dämon registrieren lassen, dieser stirbt; Fähigkeit verbraucht – korrekt | [Recluse](https://wiki.bloodontheclocktower.com/Recluse), [Slayer](https://wiki.bloodontheclocktower.com/Slayer) |
+| Scarlet Woman ≥5 Lebende unmittelbar vor Dämon-Tod | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+| Virgin: erste Nominierung verbraucht, Recluse (Outsider) löst nichts aus | korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| Undertaker nur nach Hinrichtung, Slayer-Tod zählt nicht; Ravenkeeper nur bei Nachttod | korrekt | Wiki Undertaker/Ravenkeeper |
+| Recluse irrelevant für Washerwoman | korrekt | regeldetails.md |
+
+### tb-08-baron-und-gefolge – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2 OS: 3 TF (chef, undertaker, FT) / 3 OS (butler, recluse, drunk) / 1 M / 1 D – korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| drunk_as | empath – Townsfolk, nicht im Spiel, kein Bluff | validate |
+| Bluffs | librarian, monk, soldier – nicht im Spiel, nicht Empath | – |
+| Nacht 1 | Chef → Drunk(Empath) → FT → Butler – korrekt | – |
+| Recluse für Chef/FT/Undertaker | korrekt | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| Undertaker sieht hingerichteten Drunk als Drunk | korrekt | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
+| Imp-Selbstmord → Baron wird Imp | korrekt | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+### tb-08-baron-und-gefolge – Titel „Zählappell“
+- Der Titel trifft den Kern (Baron verschiebt die Outsider-Zahl, Gut muss Claims zählen) und unterscheidet sich klar von „Des Barons Gefolge“ (11) und „Gift und Gefolge“ (13). Die ID enthält weiterhin „gefolge“, nur kosmetisch.
+- **Urteil: OK**
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/08-spieler.yaml -v` → 0 Fehler, 0 Warnungen.
+
+### tb-08-baron-und-gefolge – Zählappell
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Änderung | nur `title` („Der Baron und sein Gefolge“ → „Zählappell“) | `git show 5bce5f0 -- setups/` |
+| Verteilung | 8 Spieler 5/1/1/1, Baron +2 OS → 3 TF / 3 OS / 1 M / 1 D, 0 Traveller – unverändert korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| Übrige Inhalte | unverändert gegenüber Runde 1 (BESTANDEN) | reviews/trouble-brewing/08-spieler.md |
+
+**Urteil: BESTANDEN.**
