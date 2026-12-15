@@ -32,7 +32,7 @@ variants:
       aufgewacht sind.
     watch_out:
     - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - 'Moonchild: Erfährt es seinen Tod, wählt es öffentlich einen lebenden Spieler; ist dieser gut, stirbt er in
@@ -46,14 +46,14 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Moonchild
-  metrics: {balance_z: 0.32, complexity_pct: 27}
+  metrics: {balance_z: 0.48, complexity_pct: 27}
 - id: bmr-12-pate
   title: Der Pate
   difficulty: fortgeschritten
   status: entwurf
   characters:
     townsfolk: [grandmother, chambermaid, gambler, gossip, professor, minstrel, pacifist, fool]
-    outsiders: [goon]
+    outsiders: [tinker]
     minions: [godfather, mastermind]
     demon: zombuul
   travellers: {count: 0}
@@ -62,7 +62,7 @@ variants:
     alternatives: [tealady]
     notes: Sailor und Innkeeper erklären überlebte Angriffe, Courtier ist eine einmalige Fähigkeit.
   rationale: |-
-    Der Godfather nimmt einen Outsider weg – übrig bleibt nur der Goon. Stirbt der tagsüber, darf der Godfather
+    Der Godfather nimmt einen Outsider weg – übrig bleibt nur der Tinker. Stirbt der tagsüber, darf der Godfather
     nachts töten. Der Zombuul tötet nur nach Tagen ohne Tod, der Mastermind verlängert das Spiel. Gut hat viele
     Infos und mit Pacifist und Fool Schutz.
   storyteller_notes:
@@ -75,14 +75,14 @@ variants:
       aufgewacht sind.
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 2 Minions, 1 Dämon.'
-    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
-      – höchstens einen pro Nacht.'
-    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
-      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
+      Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
+      als tot.'
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
-    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
-      Gesinnung an.'
+    - Der Tinker kann jederzeit sterben – ein Werkzeug des Storytellers, um das Spiel offen zu halten.
     tips:
     - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
     - Den scheinbaren Zombuul-Tod wie einen echten verkünden.
@@ -91,7 +91,8 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Godfather
   - https://wiki.bloodontheclocktower.com/Zombuul
-  metrics: {balance_z: -0.11, complexity_pct: 52}
+  - https://wiki.bloodontheclocktower.com/Tinker
+  metrics: {balance_z: 0.41, complexity_pct: 27}
 - id: bmr-12-wahnsinnige-nacht
   title: Zwei Schlünde
   difficulty: experte
@@ -108,15 +109,16 @@ variants:
     alternatives: [grandmother]
     notes: Innkeeper, Tea Lady und Fool erklären überlebte Angriffe. Grandmother als Alternative.
   rationale: |-
-    Ein Lunatic hält sich ebenfalls für einen Shabaloth – Gut sieht zwei „Shabaloths“, nur einer tötet. Devil's
+    Ein Lunatic hält sich ebenfalls für den Shabaloth; nur der echte tötet. Devil's
     Advocate und Assassin unterstützen Böse, der Goon stört jede Wahl. Gut hat Sailor, Pacifist, Courtier und
     Minstrel.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
@@ -127,11 +129,11 @@ variants:
     - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
       des Lunatic haben keine Wirkung.'
     - Der Shabaloth tötet ab Nacht 2 zwei Spieler; einer der in der Vornacht Gewählten kann wiederbelebt werden.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
-    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
-      Gesinnung an.'
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+      der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
     tips:
     - Lunatic und Shabaloth getrennt im Grimoire führen.
     - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
@@ -140,4 +142,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Shabaloth
   - https://wiki.bloodontheclocktower.com/Lunatic
-  metrics: {balance_z: -0.25, complexity_pct: 76}
+  metrics: {balance_z: -0.09, complexity_pct: 76}

@@ -7,18 +7,19 @@ variants:
   difficulty: einsteiger
   status: entwurf
   characters:
-    townsfolk: [sailor, exorcist, innkeeper, gossip, professor, minstrel, tealady, pacifist, fool]
+    townsfolk: [grandmother, sailor, chambermaid, exorcist, innkeeper, gossip, professor, minstrel, tealady]
     outsiders: [tinker]
     minions: [devilsadvocate, assassin, mastermind]
     demon: shabaloth
   travellers: {count: 0}
   bluffs:
-    recommended: [grandmother, gambler, courtier]
-    alternatives: [chambermaid]
-    notes: Grandmother, Gambler und Courtier sind schwer zu widerlegen.
+    recommended: [gambler, courtier, fool]
+    alternatives: [pacifist]
+    notes: Gambler und Courtier sind schwer zu widerlegen, Fool erklärt einen überlebten Angriff. Pacifist als passive
+      Alternative.
   rationale: |-
-    Viele Schutzrollen (Sailor, Innkeeper, Tea Lady, Pacifist, Fool, Exorcist) gegen den Shabaloth, der zwei pro
-    Nacht tötet. Gut lernt, Schutz einzuteilen; Böse hat mit Devil's Advocate, Assassin und Mastermind Werkzeuge
+    Viele Schutzrollen (Sailor, Innkeeper, Tea Lady, Exorcist) gegen den Shabaloth, der zwei pro Nacht tötet;
+    Grandmother und Chambermaid liefern Infos. (Überarbeitet: Fool und Pacifist durch Grandmother und Chambermaid ersetzt.) Gut lernt, Schutz einzuteilen; Böse hat mit Devil's Advocate, Assassin und Mastermind Werkzeuge
     gegen Hinrichtungen und Schutz.
   storyteller_notes:
     first_night:
@@ -27,9 +28,12 @@ variants:
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
     watch_out:
     - Der Shabaloth tötet ab Nacht 2 zwei Spieler; einer der in der Vornacht Gewählten kann wiederbelebt werden.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
@@ -43,21 +47,21 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Shabaloth
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: 0.36, complexity_pct: 32}
+  metrics: {balance_z: 0.3, complexity_pct: 32}
 - id: bmr-14-schleichendes-gift
   title: Schleichendes Gift
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [grandmother, sailor, exorcist, innkeeper, gambler, courtier, minstrel, pacifist, fool]
+    townsfolk: [grandmother, sailor, chambermaid, exorcist, innkeeper, gambler, courtier, minstrel, fool]
     outsiders: [moonchild]
     minions: [devilsadvocate, assassin, mastermind]
     demon: pukka
   travellers: {count: 0}
   bluffs:
-    recommended: [professor, tealady, chambermaid]
+    recommended: [professor, tealady, pacifist]
     alternatives: [gossip]
-    notes: Professor und Tea Lady sind schwer zu widerlegen, Chambermaid ist anspruchsvoller.
+    notes: Professor und Tea Lady sind schwer zu widerlegen, Pacifist ist passiv.
   rationale: |-
     Der Pukka vergiftet und tötet verzögert. Gut hat viel Schutz und den Courtier gegen den Pukka. Das Moonchild
     kann beim Tod einen Guten mitnehmen; Devil's Advocate, Assassin und Mastermind geben Böse Spielraum.
@@ -71,10 +75,12 @@ variants:
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
     - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
     - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
     watch_out:
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
@@ -89,7 +95,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Moonchild
-  metrics: {balance_z: -0.02, complexity_pct: 60}
+  metrics: {balance_z: 0.11, complexity_pct: 60}
 - id: bmr-14-schattendaemon
   title: Schattendämon
   difficulty: experte
@@ -112,9 +118,10 @@ variants:
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
-    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
-      Angriffsziel merken.'
-    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
     - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
     - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
@@ -122,12 +129,12 @@ variants:
       aufgewacht sind.
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
-    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
-      – höchstens einen pro Nacht.'
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
     - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
       des Lunatic haben keine Wirkung.'
     - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
-    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     tips:
     - Lunatic und Po getrennt im Grimoire führen.
     - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
@@ -137,4 +144,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Lunatic
   - https://wiki.bloodontheclocktower.com/Godfather
-  metrics: {balance_z: -0.28, complexity_pct: 83}
+  metrics: {balance_z: -0.39, complexity_pct: 83}
