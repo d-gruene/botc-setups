@@ -38,7 +38,7 @@ und Erzeugen und Prüfen sind getrennt.
 | Pfad | Zweck |
 |---|---|
 | `config/generation.yaml` | Skripte, Spielerzahlen, Schwierigkeitsprofile, Simulation an/aus |
-| `data/` | Verteilungstabelle, Rollendaten, Lints, Eichung je Skript |
+| `data/` | Verteilungstabelle, Rollendaten, Lints, Eichung je Skript, deutsche Rollennamen, Token-Bild-URLs |
 | `knowledge/` | Recherchierte Empfehlungen (mit Quellen) und Projektgrundsätze |
 | `setups/` | **Ergebnisse** – eine YAML-Datei je Skript und Spielerzahl |
 | `reviews/` | Prüfberichte der KI-Prüfer je Datei |

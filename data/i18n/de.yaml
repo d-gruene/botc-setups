@@ -1,0 +1,175 @@
+# Rollennamen (de) – automatisch abgerufen mit `python -m botc fetch-assets` am 2026-12-15.
+# Quelle: offizielles Übersetzungsportal https://translation.botc.app/projects/botc-app/game-content/de/
+# approved: false = im Portal noch nicht freigegeben. Nicht von Hand ändern, neu abrufen.
+roles:
+  apprentice:
+    approved: true
+    name: Lehrling
+  assassin:
+    approved: true
+    name: Meuchelmörder
+  baron:
+    approved: true
+    name: Baron
+  beggar:
+    approved: true
+    name: Bettler
+  bishop:
+    approved: true
+    name: Bischof
+  bureaucrat:
+    approved: true
+    name: Bürokrat
+  butler:
+    approved: true
+    name: Butler
+  chambermaid:
+    approved: true
+    name: Kammerzofe
+  chef:
+    approved: true
+    name: Koch
+  courtier:
+    approved: true
+    name: Höfling
+  devilsadvocate:
+    approved: true
+    name: Teufelsadvokat
+  drunk:
+    approved: true
+    name: Trunkenbold
+  empath:
+    approved: true
+    name: Empath
+  exorcist:
+    approved: true
+    name: Exorzist
+  fool:
+    approved: true
+    name: Narr
+  fortuneteller:
+    approved: true
+    name: Wahrsagerin
+  gambler:
+    approved: true
+    name: Glücksspieler
+  godfather:
+    approved: true
+    name: Pate
+  goon:
+    approved: true
+    name: Schläger
+  gossip:
+    approved: true
+    name: Schwätzer
+  grandmother:
+    approved: true
+    name: Großmutter
+  gunslinger:
+    approved: true
+    name: Revolverheld
+  imp:
+    approved: true
+    name: Imp
+  innkeeper:
+    approved: true
+    name: Gastwirt
+  investigator:
+    approved: true
+    name: Detektiv
+  judge:
+    approved: true
+    name: Richter
+  librarian:
+    approved: true
+    name: Bibliothekar
+  lunatic:
+    approved: true
+    name: Verrückte
+  mastermind:
+    approved: true
+    name: Strippenzieher
+  matron:
+    approved: true
+    name: Oberin
+  mayor:
+    approved: true
+    name: Bürgermeister
+  minstrel:
+    approved: true
+    name: Minnesänger
+  monk:
+    approved: true
+    name: Mönch
+  moonchild:
+    approved: true
+    name: Mondkind
+  pacifist:
+    approved: true
+    name: Pazifist
+  po:
+    approved: true
+    name: Poe
+  poisoner:
+    approved: true
+    name: Giftmischer
+  professor:
+    approved: true
+    name: Professor
+  pukka:
+    approved: true
+    name: Pukka
+  ravenkeeper:
+    approved: true
+    name: Rabenhüter
+  recluse:
+    approved: true
+    name: Einsiedler
+  sailor:
+    approved: true
+    name: Segler
+  saint:
+    approved: true
+    name: Heilige
+  scapegoat:
+    approved: true
+    name: Sündenbock
+  scarletwoman:
+    approved: true
+    name: Scharlachrote Frau
+  shabaloth:
+    approved: true
+    name: Shabaloth
+  slayer:
+    approved: true
+    name: Dämonenjäger
+  soldier:
+    approved: true
+    name: Soldat
+  spy:
+    approved: true
+    name: Spion
+  tealady:
+    approved: true
+    name: Teedame
+  thief:
+    approved: true
+    name: Dieb
+  tinker:
+    approved: true
+    name: Bastler
+  undertaker:
+    approved: true
+    name: Totengräber
+  virgin:
+    approved: true
+    name: Jungfrau
+  voudon:
+    approved: true
+    name: Voudon
+  washerwoman:
+    approved: true
+    name: Waschweib
+  zombuul:
+    approved: true
+    name: Zombuul
