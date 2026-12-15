@@ -1,0 +1,156 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 9
+variants:
+- id: tb-09-einsteiger
+  title: Lernrunde mit Sicherheitsnetz
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, chef, empath, fortuneteller, monk]
+    outsiders: [recluse, drunk]
+    minions: [scarletwoman]
+    demon: imp
+  drunk_as: undertaker
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, ravenkeeper, soldier]
+    alternatives: [investigator]
+    notes: |-
+      Librarian ist eine Nacht-1-Rolle, deren Info der Imp passend erfinden kann (z. B. den echten Recluse benennen).
+      Ravenkeeper ist der klassische sichere Bluff, weil er nur bei einem Nachttod etwas tut. Soldier erklärt,
+      warum der „Soldier“ nachts nicht stirbt – hingerichtet werden kann er trotzdem. Investigator nur als
+      Alternative: Damit müsste der Imp seine eigene Scarlet Woman ins Spiel bringen.
+  rationale: |-
+    Orientiert sich an den TPI-Empfehlungen für neue Gruppen: Empath und Fortune Teller wachen jede Nacht auf,
+    der Monk ab Nacht 2, Washerwoman und Chef liefern einen festen Startpunkt. Kein Slayer, kein Saint – das
+    Spiel endet nicht durch einen einzigen Fehler. Die Scarlet Woman gibt Böse ein Sicherheitsnetz, falls der
+    Imp früh auffliegt. Der Drunk hält sich für den Undertaker und bekommt nach jeder Hinrichtung eine
+    Info, die falsch sein darf – so lernt Gut über mehrere Tage, Informationen zu hinterfragen, ganz ohne Gift.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Scarlet Woman erfährt, wer der Imp ist.
+    - Dämon-Info - Imp erfährt die Scarlet Woman und sieht drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler, die nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn.
+    - Fortune Teller - Red Herring vorher festlegen (ein guter Spieler), dann zwei Spieler wählen lassen.
+    watch_out:
+    - Der Drunk wacht als „Undertaker“ nur in Nächten nach einer Hinrichtung auf; seine Info darf falsch sein.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben (Traveller
+      zählen nicht).
+    - Der Recluse kann für Empath, Fortune Teller und Chef als böse bzw. Dämon registrieren – sparsam einsetzen.
+    - Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.
+    - Tötet sich der Imp selbst, wird die Scarlet Woman (einziger Minion) zum Imp – unabhängig von der Zahl der
+      Lebenden; sie sofort wecken und informieren.
+    tips:
+    - Die Drunk-Undertaker-Infos plausibel halten (z. B. eine andere Townsfolk-Rolle statt eines Minions), damit
+      der Drunk nicht sofort auffällt.
+    - Den Red Herring des Fortune Tellers auf einen aktiven Spieler legen – das erzeugt gute Diskussionen.
+  acknowledged_lints: []
+  sources:
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://wiki.bloodontheclocktower.com/Undertaker
+  metrics: {balance_z: 1.27, complexity_pct: 30}
+- id: tb-09-spion
+  title: Der Spion im Grimoire
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [librarian, investigator, chef, empath, virgin]
+    outsiders: [recluse, butler]
+    minions: [spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, ravenkeeper, soldier]
+    alternatives: [monk]
+    notes: |-
+      Der Spy kennt das Grimoire und kann dem Imp eine stimmige Washerwoman-Info liefern. Ravenkeeper ist
+      sicher, weil er nur bei einem Nachttod etwas tut. Soldier erklärt, warum der vermeintliche Soldier
+      nachts nicht stirbt.
+  rationale: |-
+    Viel Startinformation gegen ein Böse, das alles weiß: Der Spy sieht jede Nacht das Grimoire und kann als
+    gut, Townsfolk oder Outsider registrieren, der Recluse liefert die Gegenrichtung. Librarian, Investigator
+    und Chef können dadurch auf falsche Spieler zeigen. Der Empath ist die einzige wiederkehrende Infoquelle
+    – der Spy weiß das und der Imp wird ihn früh angreifen. Die Virgin kann einen echten Townsfolk bestätigen;
+    nominiert der Spy sie, darf er als Townsfolk registrieren, wird hingerichtet und wirkt dabei gut. Der
+    Butler bringt eine Stimmregel ins Spiel, die der Spy ausnutzen kann.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Spy erfährt, wer der Imp ist.
+    - Dämon-Info - Imp erfährt den Spy und sieht drei Bluffs.
+    - Librarian - Recluse oder Butler zeigen; der Spy darf als Outsider registrieren.
+    - Investigator - Spy zeigen; alternativ den Recluse als Minion registrieren lassen.
+    - Chef - Zahl der benachbarten Böse-Paare; der Recluse kann als böse, der Spy als gut zählen.
+    - Empath - Anzahl der bösen lebenden Nachbarn (Registrierung von Spy/Recluse beachten).
+    - Butler - Meister wählen lassen.
+    - Spy - Grimoire zeigen.
+    watch_out:
+    - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren und wird dann sofort hingerichtet.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt – Regel vor Tag 1 kurz erklären.
+    - Spy und Recluse registrieren nur als Typ/Gesinnung, sie erhalten keine fremde Fähigkeit.
+    tips:
+    - Registrierungen sparsam einsetzen; eine verwirrende Info pro Nacht reicht.
+    - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
+  acknowledged_lints:
+  - id: P-BALANCE
+    reason: Die Heuristik zählt Librarian, Investigator, Chef, Empath und Virgin voll, berücksichtigt aber nicht,
+      dass der Spy jede dieser Infos kennt und über seine Registrierung verbiegen kann. Gut hat nur eine wiederkehrende
+      Infoquelle (Empath). Die Balance-Kritik (Runde 1) hielt eine Butler-Fassung dieses Beutels für fair; die Variante
+      mit Saint statt Butler wäre klar böse-lastig, weil der Spy den Saint kennt. Bestätigung durch die Balance-Kritik
+      in der Block-Prüfung steht aus.
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Butler
+  metrics: {balance_z: 1.27, complexity_pct: 71}
+- id: tb-09-gift-und-gin
+  title: Gift und Gin
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [chef, fortuneteller, undertaker, slayer, mayor]
+    outsiders: [saint, drunk]
+    minions: [poisoner]
+    demon: imp
+  drunk_as: empath
+  travellers: {count: 0}
+  bluffs:
+    recommended: [ravenkeeper, monk, washerwoman]
+    alternatives: [soldier]
+    notes: |-
+      Ravenkeeper und Monk sind schwer zu widerlegen. Washerwoman passt, weil der Poisoner Nacht-1-Infos
+      verfälschen kann – eine widersprüchliche Washerwoman wirkt dann eher vergiftet als gelogen. Die Virgin ist
+      bewusst kein Bluff: Nominiert ein echter Townsfolk sie, passiert nichts, und der Bluff gerät unter Druck.
+  rationale: |-
+    Zwei unzuverlässige Quellen – der Poisoner und ein Drunk, der sich für den Empath hält – gegen Rollen, die
+    das Spiel sofort entscheiden können: Slayer und Saint. Gut hat mit Chef, Fortune Teller und Undertaker
+    drei echte Infoquellen, dazu den Mayor als Endspiel-Rolle. Für Böse ist jede Nacht eine Abwägung: den
+    Slayer neutralisieren, den Fortune Teller vergiften oder den Undertaker täuschen? Ohne Scarlet Woman
+    entscheidet ein Slayer-Treffer auf den Imp das Spiel. Für erfahrene Gruppen, die Fehlinformation lieben.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Poisoner erfährt, wer der Imp ist.
+    - Dämon-Info - Imp erfährt den Poisoner und sieht drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren.
+    - 'Chef - Zahl der benachbarten Böse-Paare (vergiftet: beliebige Zahl).'
+    - Drunk - glaubt, Empath zu sein; eine Zahl zeigen, die falsch sein darf.
+    - Fortune Teller - Red Herring festlegen, dann zwei Spieler wählen lassen.
+    watch_out:
+    - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Leben
+      nur drei Spieler und gibt es keine Hinrichtung, gewinnt Gut.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Die Drunk-Empath-Zahlen in sich stimmig halten, aber nicht gezielt auf den Saint lenken – sonst entscheidet
+      der Storyteller das Spiel.
+    - Den Druck auf den Saint nicht künstlich erhöhen; die Spieler sollen selbst in die Falle laufen oder sie erkennen.
+  acknowledged_lints: []
+  sources:
+  - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Slayer
+  metrics: {balance_z: -0.39, complexity_pct: 71}
