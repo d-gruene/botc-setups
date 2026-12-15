@@ -56,3 +56,32 @@ Werkzeug: `python -m botc score` (Kalibrierung 13 Spieler: Mittel +4,40, SD 3,26
 ### Feedback zur Heuristik
 - Bei 13 Spielern (0 Basis-Outsider) kostet ein Baron zwei Townsfolk-Werte – die Zahl fällt dadurch um ≈1,3 z. 13-barons-ball und 13-gift-und-gefolge erscheinen dadurch böser, als ich sie einschätze. Stützt den offenen Punkt aus Praxistest 2 (Baron-Beutel ~2 z zu böse?).
 - Die fehlende Poisoner-/Drunk-Störung (13-barons-ball) hat keinen eigenen Lint; ein Hint „kein Poisoner und kein Drunk“ mit Verschiebung +0,5 wäre analog zu `tb-spy-no-misdirect`.
+
+## Regelprüfung (Runde 2)
+
+Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validator `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen, nur Hints.
+
+### tb-13-einsteiger – unverändert (nur Metriken) – BESTANDEN
+
+### tb-13-ratssitzung (neu, ersetzt tb-13-barons-ball) – DURCHGEFALLEN
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 9 TF / 0 O / 3 M / 1 D = 13, kein Modifikator; „Neun Townsfolk ohne Outsider“ stimmt | [Setup](https://wiki.bloodontheclocktower.com/Setup) |
+| Bluffs | Investigator, Chef, Ravenkeeper (+Empath) – gut, nicht im Spiel; Spy-gestützter Empath-Bluff plausibel | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| Nacht 1 | Poisoner → Washerwoman → Librarian → Fortune Teller → Spy ✓ (Monk, Undertaker nicht in Nacht 1) | regeldetails.md |
+| Librarian bei 0 Outsidern | korrekt (0, außer vergiftet oder Spy registriert als Outsider) | [Librarian](https://wiki.bloodontheclocktower.com/Librarian) |
+| Slayer, Mayor, Starpass/Scarlet Woman | korrekt | [Slayer](https://wiki.bloodontheclocktower.com/Slayer), [Mayor](https://wiki.bloodontheclocktower.com/Mayor), [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| Zählung „Slayer, Virgin, Soldier, Monk und Mayor“ | alle fünf im Spiel ✓ | – |
+| watch_out Virgin | **Fehler:** „Die Virgin reagiert nur auf die erste Nominierung durch einen Townsfolk“ – liest sich, als verbrauche eine Nominierung durch einen Nicht-Townsfolk die Fähigkeit nicht. Laut Wiki verliert die Virgin ihre Fähigkeit nach der **ersten** Nominierung, egal wer nominiert. | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+
+Korrektur: „Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf dabei als Townsfolk registrieren.“ (Formulierung wie in TB 14/15.)
+
+Nachtrag: Im Arbeitsbaum liegt (noch nicht committet, nicht von mir) bereits eine Änderung aller Virgin-Hinweise in TB 11–15 auf „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ Diese Formulierung ist korrekt ([Virgin](https://wiki.bloodontheclocktower.com/Virgin)); mit ihrem Commit ist der Befund behoben und das Urteil BESTANDEN.
+
+### tb-13-gift-und-gefolge – BESTANDEN
+| Befund Runde 1 | Ergebnis | Beleg |
+|---|---|---|
+| bluffs.notes „Imp kann … (oder den Recluse) benennen“ | behoben: „der Imp kennt sie nicht, kann aber eine plausible Paarung raten“ | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+
+### Vorschlag für regeldetails.md
+- **Virgin:** Die erste Nominierung verbraucht die Fähigkeit immer – auch wenn der Nominierende kein Townsfolk ist oder die Virgin vergiftet/betrunken ist. Nicht „erste Nominierung durch einen Townsfolk“ schreiben. [Virgin](https://wiki.bloodontheclocktower.com/Virgin)

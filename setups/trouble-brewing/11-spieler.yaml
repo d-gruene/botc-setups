@@ -5,7 +5,7 @@ variants:
 - id: tb-11-einsteiger
   title: Bestätigte Stimmen
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, empath, fortuneteller, ravenkeeper, virgin, soldier]
     outsiders: [drunk]
@@ -37,7 +37,8 @@ variants:
     watch_out:
     - Der Drunk-Monk wacht ab Nacht 2 auf und wählt; sein Schutz wirkt nicht.
     - Ein vergifteter Spieler bekommt beliebige Infos; Gift tötet nie und endet in der nächsten Abenddämmerung.
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort
+      hingerichtet.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
@@ -52,7 +53,7 @@ variants:
 - id: tb-11-buergermeisterwahl
   title: Die Bürgermeisterwahl
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, chef, empath, monk, slayer, mayor]
     outsiders: [drunk]
@@ -98,7 +99,7 @@ variants:
 - id: tb-11-barons-gefolge
   title: Des Barons Gefolge
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, empath, fortuneteller, soldier, mayor]
     outsiders: [recluse, drunk, butler]

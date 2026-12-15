@@ -66,3 +66,27 @@ Werkzeug: `python -m botc score` (Kalibrierung 12 Spieler: Mittel −1,08, SD 3,
 
 ### Feedback zur Heuristik
 - `tb-no-repeating-info` greift nicht, sobald der Undertaker im Spiel ist. Vorschlag für einen Hint: „weder Empath noch Fortune Teller und Poisoner oder Spy im Spiel“, Verschiebung −1 (≈ −0,3 z). Betroffen wären 12-schattenspiel, 14-schuss-im-nebel und 15-wachsame-stadt.
+
+## Regelprüfung (Runde 2)
+
+Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validator `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen, nur Hints.
+
+### tb-12-einsteiger (geändert: Soldier → Empath, Drunk als Chef) – BESTANDEN
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7 TF (librarian, investigator, empath, fortuneteller, undertaker, ravenkeeper, virgin) / 2 O / 2 M / 1 D = 12 | [Setup](https://wiki.bloodontheclocktower.com/Setup) |
+| Drunk-Scheinrolle | Chef – nicht im Spiel, nicht als Bluff; in bluffs.notes benannt | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
+| Bluffs | Washerwoman, Mayor, Butler (+Soldier) – gut, nicht im Spiel; Butler bei 2 Outsidern begründet | – |
+| Nacht 1 | Poisoner → Librarian → Investigator → Drunk(Chef) → Empath → Fortune Teller ✓ | regeldetails.md |
+| Recluse-Registrierung | Investigator, Empath, Fortune Teller, Undertaker, Ravenkeeper – alle im Spiel ✓ | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| rationale | keine veralteten Sätze (Soldier nur im Überarbeitungsvermerk) | – |
+
+### tb-12-heilige-trunkenheit – BESTANDEN
+| Befund Runde 1 | Ergebnis | Beleg |
+|---|---|---|
+| Drunk-Slayer „verrät, wer nicht der Dämon ist“ | behoben: „scheitert immer – auch auf den Dämon – und kann Gut auf eine falsche Fährte führen“ | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
+| Tip steuerte das Gift | behoben: „Ein vergifteter Saint lässt Gut bei seiner Hinrichtung nicht verlieren.“ | [Saint](https://wiki.bloodontheclocktower.com/Saint) |
+
+Kosmetisch: Die rationale-Zeile ist nach der Korrektur überlang und hat drei Gedankenstriche hintereinander; mit `python -m botc fmt` umbrechen, Einschub besser in Klammern.
+
+### tb-12-schattenspiel – unverändert (nur Metriken) – BESTANDEN

@@ -5,7 +5,7 @@ variants:
 - id: tb-14-einsteiger
   title: Laternen in der Nacht
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, chef, fortuneteller, undertaker, monk, virgin, soldier]
     outsiders: [drunk]
@@ -37,8 +37,8 @@ variants:
     watch_out:
     - Der Drunk-Ravenkeeper wacht nur auf, wenn er nachts stirbt; seine Info darf falsch sein.
     - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
-      dabei als Townsfolk registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
@@ -53,7 +53,7 @@ variants:
 - id: tb-14-schuss-im-nebel
   title: Ein Schuss im Nebel
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, empath, undertaker, monk, ravenkeeper, slayer, mayor]
     outsiders: [drunk]
@@ -102,7 +102,7 @@ variants:
 - id: tb-14-drei-gesichter
   title: Drei Gesichter
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, empath, fortuneteller, undertaker, virgin, soldier]
     outsiders: [recluse, butler, drunk]
@@ -116,7 +116,7 @@ variants:
     notes: Der Saint-Bluff ist mit drei Outsidern im Spiel glaubwürdig und schützt vor Hinrichtung. Washerwoman
       kann der Spy stimmig machen, Mayor ist unauffällig. Librarian ist die Scheinrolle des Drunk.
   rationale: |-
-    Der Baron bringt drei Outsider: Recluse, Butler und einen Drunk, der sich für den Librarian hält und
+    Mit dem Baron (+2) sind drei Outsider im Spiel: Recluse, Butler und einen Drunk, der sich für den Librarian hält und
     womöglich falsche Outsider benennt. Dazu Poisoner und Spy: Böse weiß alles und kann jede Nacht eine Info
     verfälschen. Gut hat mit Empath, Fortune Teller und Undertaker laufende Infos, mit Virgin und Soldier
     Anker. (Überarbeitet nach Balance-Kritik: Scarlet Woman → Poisoner, Mayor → Undertaker, als Experte eingestuft.)

@@ -66,3 +66,13 @@ Werkzeug: `python -m botc score` (Kalibrierung 11 Spieler: Mittel +1,33, SD 3,40
 ### Feedback zur Heuristik
 - Drunk-Störwert `1 + Wert/2` behandelt Drunk-Monk (stumm, keine Falschinfo) gleich wie einen Drunk mit Info-Rolle. Vorschlag: nur den `info`-Anteil der Scheinrolle als Fehlinformation werten; Schutz/Nutzen fällt ohnehin weg.
 - Drunk-Slayer wird nur über `utility` bewertet; der falsche Freispruch des Dämons ist aber ein echter Böse-Vorteil – mit obigem Vorschlag ggf. eigener Lint.
+
+## Regelprüfung (Runde 2)
+
+Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validator `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen, nur Hints. Geprüft wurden nur die Befunde aus Runde 1 und geänderte Aussagen.
+
+| Variante | Befund Runde 1 | Ergebnis Runde 2 | Beleg | Urteil |
+|---|---|---|---|---|
+| tb-11-einsteiger | Tip suggerierte „erfolgreichen“ Drunk-Monk | behoben: „Der Drunk-Monk schützt nie – …“ | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) | BESTANDEN |
+| tb-11-buergermeisterwahl | – (nur Metriken geändert) | – | – | BESTANDEN |
+| tb-11-barons-gefolge | Spy beeinflusse Fortune Teller | behoben: Empath ↔ Recluse/Spy, Fortune Teller ↔ Recluse/Red Herring; Verteilung 5/3/2/1 = 11 unverändert | [Spy](https://wiki.bloodontheclocktower.com/Spy), [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller) | BESTANDEN |

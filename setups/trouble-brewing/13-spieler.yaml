@@ -5,7 +5,7 @@ variants:
 - id: tb-13-einsteiger
   title: Die große Ratsversammlung
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, chef, empath, undertaker, ravenkeeper, virgin, soldier]
     outsiders: []
@@ -35,8 +35,8 @@ variants:
     watch_out:
     - Bei 0 Outsidern zeigt der Librarian die 0 – außer er ist vergiftet oder der Spy registriert als Outsider.
     - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
-      dabei als Townsfolk registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
@@ -51,7 +51,7 @@ variants:
 - id: tb-13-ratssitzung
   title: Ratssitzung bei Nacht
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, fortuneteller, undertaker, monk, virgin, slayer, soldier, mayor]
     outsiders: []
@@ -84,8 +84,8 @@ variants:
     watch_out:
     - Bei 0 Outsidern zeigt der Librarian die 0 – außer er ist vergiftet oder der Spy registriert als Outsider.
     - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
-    - Die Virgin reagiert nur auf die erste Nominierung durch einen Townsfolk; der Spy darf dabei als Townsfolk
-      registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
@@ -101,7 +101,7 @@ variants:
 - id: tb-13-gift-und-gefolge
   title: Gift und Gefolge
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, empath, fortuneteller, undertaker, monk, virgin, mayor]
     outsiders: [drunk, recluse]

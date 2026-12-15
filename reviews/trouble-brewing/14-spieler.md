@@ -59,3 +59,34 @@ Werkzeug: `python -m botc score` (Kalibrierung 14 Spieler: Mittel +1,78, SD 3,21
 ### Feedback zur Heuristik
 - `variant_distance` ignoriert `drunk_as`; 12-schattenspiel und 14-schuss-im-nebel haben beide den Drunk-FT. Vorschlag: Scheinrolle als Pseudo-Rolle mitzählen.
 - E-SIMILAR prüft nur innerhalb einer Datei. Ein Hint für benachbarte Spielerzahlen (±3) unter 0,3 hätte 11-gefolge/14-drei-gesichter (0,21) gefunden.
+
+## Regelprüfung (Runde 2)
+
+Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validator `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen, nur Hints.
+
+### tb-14-einsteiger – unverändert (nur Metriken) – BESTANDEN
+
+### tb-14-schuss-im-nebel (jetzt fortgeschritten, Soldier → Empath) – BESTANDEN
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 9 TF / 1 O / 3 M / 1 D = 14 | [Setup](https://wiki.bloodontheclocktower.com/Setup) |
+| Drunk-Scheinrolle | Fortune Teller – nicht im Spiel, nicht als Bluff | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
+| Bluffs | Chef, Soldier, Butler (+Virgin) – gut, nicht im Spiel | – |
+| Nacht 1 | Poisoner → Washerwoman → Librarian → Investigator → Empath → Drunk(FT) → Spy ✓ | regeldetails.md |
+| Befund Runde 1: Tip steuerte Gift | behoben: „Ist der Slayer vergiftet, scheitert sein Schuss und ist trotzdem verbraucht.“ | [Slayer](https://wiki.bloodontheclocktower.com/Slayer) |
+| Befund Runde 1: „nur unsichere laufende Infos“ | behoben: Empath und Undertaker als laufende Infos, Drunk-FT benannt | – |
+| rationale | Slayer, Mayor, Monk, Ravenkeeper, Empath, Undertaker im Spiel ✓; Soldier nur im Überarbeitungsvermerk; Imp-Taktik in rationale zulässig | – |
+
+### tb-14-drei-gesichter (jetzt experte, Baron + Poisoner + Spy) – BESTANDEN MIT ANMERKUNGEN
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron: 9→7 TF, 1→3 O → 7/3/3/1 = 14; watch_out-Zählung stimmt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| Drunk-Scheinrolle | Librarian – nicht im Spiel, nicht als Bluff | Drunk |
+| Bluffs | Washerwoman, Mayor, Saint (+Monk) – nicht im Spiel; Saint bei 3 Outsidern begründet | – |
+| Nacht 1 | Poisoner → Drunk(Librarian) → Investigator → Chef → Empath → FT → Butler → Spy ✓ | regeldetails.md |
+| Starpass ohne Scarlet Woman | „wählt der Storyteller einen lebenden Minion“ – korrekt, Scarlet-Woman-Satz korrekt entfernt | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| Spy-Registrierung | „nie als Dämon“ ✓ | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| rationale | Empath, FT, Undertaker, Virgin, Soldier im Spiel ✓; keine veralteten Verweise auf Mayor/Scarlet Woman | – |
+| Anmerkung | „Der Baron bringt drei Outsider“ – ungenau wie in TB 15 Runde 1: Basis ist 1 Outsider, der Baron fügt 2 hinzu. | Baron |
+
+Korrektur (empfohlen): „Mit dem Baron (+2) sind drei Outsider im Spiel: …“

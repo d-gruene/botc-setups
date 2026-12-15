@@ -5,7 +5,7 @@ variants:
 - id: tb-15-einsteiger
   title: Volles Haus
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier]
     outsiders: [butler, drunk]
@@ -54,7 +54,7 @@ variants:
 - id: tb-15-wachsame-stadt
   title: Wachsame Stadt
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [empath, librarian, chef, undertaker, monk, ravenkeeper, virgin, slayer, soldier]
     outsiders: [drunk, recluse]
@@ -65,8 +65,9 @@ variants:
   bluffs:
     recommended: [washerwoman, fortuneteller, mayor]
     alternatives: [butler]
-    notes: Washerwoman ist frei gestaltbar, Fortune Teller ein anspruchsvoller Bluff (der Spy kennt den Red Herring).
-      Mayor ist unauffällig. Investigator ist die Scheinrolle des Drunk.
+    notes: Washerwoman ist frei gestaltbar, Fortune Teller ist ein anspruchsvoller Bluff – der Spy kennt das Grimoire
+      und hilft dem Imp, stimmige Ja/Nein-Ergebnisse zu erfinden. Mayor ist unauffällig. Investigator ist die Scheinrolle
+      des Drunk.
   rationale: |-
     Der Empath ist die einzige Rolle mit laufender Dämon-Information – Gut muss dazu mit Librarian, Chef und
     Undertaker arbeiten und mit Slayer, Virgin und Soldier Druck machen. Ein Drunk hält sich für den Investigator,
@@ -86,8 +87,8 @@ variants:
     watch_out:
     - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
     - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
-      dabei als Townsfolk registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
@@ -102,7 +103,7 @@ variants:
 - id: tb-15-baron-gala
   title: Gala des Barons
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, empath, fortuneteller, undertaker, virgin, mayor]
     outsiders: [butler, drunk, recluse, saint]
@@ -116,7 +117,7 @@ variants:
     notes: Librarian ist bei vier Outsidern ein naheliegender Bluff, Monk und Ravenkeeper sind sicher. Washerwoman
       ist die Scheinrolle des Drunk.
   rationale: |-
-    Mit dem Baron (+2) sind alle vier Outsider im Spiel: Butler, Recluse, Saint und einen Drunk, der sich für die
+    Mit dem Baron (+2) sind alle vier Outsider im Spiel: Butler, Recluse, Saint und ein Drunk, der sich für die
     Washerwoman hält. Gut hat sieben Townsfolk mit starken Infos, muss aber den Saint finden, bevor es ihn
     hinrichtet. Der Poisoner verfälscht, die Scarlet Woman fängt auf.
   storyteller_notes:

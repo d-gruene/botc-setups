@@ -5,7 +5,7 @@ variants:
 - id: tb-12-einsteiger
   title: Spurensuche
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, empath, fortuneteller, undertaker, ravenkeeper, virgin]
     outsiders: [drunk, recluse]
@@ -53,7 +53,7 @@ variants:
 - id: tb-12-heilige-trunkenheit
   title: Heilige Trunkenheit
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, empath, undertaker, virgin, mayor]
     outsiders: [saint, drunk]
@@ -98,7 +98,7 @@ variants:
 - id: tb-12-schattenspiel
   title: Schattenspiel
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, undertaker, monk, ravenkeeper, virgin, slayer]
     outsiders: [drunk, recluse]
@@ -128,8 +128,8 @@ variants:
     watch_out:
     - Der Drunk wird wie der Fortune Teller geweckt; seine Antworten dürfen falsch sein.
     - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
-    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
-      dabei als Townsfolk registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
     tips:
     - Gift und Registrierung nicht auf dieselbe Info stapeln – sonst ist Gut chancenlos.

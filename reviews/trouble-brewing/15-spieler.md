@@ -61,3 +61,31 @@ Werkzeug: `python -m botc score` (Kalibrierung 15 Spieler: Mittel −0,75, SD 3,
 ### Feedback zur Heuristik
 - Komplexität unterscheidet 15-wachsame-stadt und 15-baron-gala nicht (beide P53), obwohl das Spielgefühl für Spieler sehr verschieden ist. Vorschlag: Zuschlag je Outsider über der Basiszahl (z. B. +0,5) oder Baron-Komplexität abhängig von der Spielerzahl.
 - Saint-Risiko ohne Spy überschätzt (s. o.); mit `tb-spy-saint` wäre eine Basis von −2 und −2,5 Verschiebung mit Spy konsistenter.
+
+## Regelprüfung (Runde 2)
+
+Prüfer: regel-pruefer · Basis: `git show HEAD -- setups/` (5cb0c00) · Validator `python3 -m botc validate ../setups/trouble-brewing -v`: 0 Fehler, 0 Warnungen, nur Hints. Die P-COMPLEXITY-Warnung (V3) tritt nicht mehr auf; die Quittierung wurde folgerichtig entfernt.
+
+### tb-15-einsteiger – unverändert (nur Metriken) – BESTANDEN
+
+### tb-15-wachsame-stadt (Washerwoman → Empath) – DURCHGEFALLEN
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 9 TF / 2 O / 3 M / 1 D = 15 | [Setup](https://wiki.bloodontheclocktower.com/Setup) |
+| Drunk-Scheinrolle | Investigator – nicht im Spiel, nicht als Bluff | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
+| Bluffs | Washerwoman, Fortune Teller, Mayor (+Butler) – nicht im Spiel | – |
+| Nacht 1 | Poisoner → Librarian → Drunk(Inv) → Chef → Empath → Spy ✓ (Washerwoman entfernt) | regeldetails.md |
+| rationale | „Der Empath ist die einzige Rolle mit laufender Dämon-Information“ – vertretbar (Undertaker ist hinrichtungsabhängig) | – |
+| bluffs.notes | **Fehler:** „Fortune Teller ein anspruchsvoller Bluff (der Spy kennt den Red Herring)“. Ohne Fortune Teller im Spiel gibt es keinen Red Herring – er ist Teil der Fortune-Teller-Fähigkeit und wird mit deren Reminder-Token markiert. | [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller) |
+
+Korrektur: „Fortune Teller ist ein anspruchsvoller Bluff – der Spy kennt das Grimoire und hilft dem Imp, stimmige Ja/Nein-Ergebnisse zu erfinden.“
+
+### tb-15-baron-gala – BESTANDEN MIT ANMERKUNGEN
+| Befund Runde 1 | Ergebnis | Beleg |
+|---|---|---|
+| „Der Baron bringt alle vier Outsider“ | behoben: „Mit dem Baron (+2) sind alle vier Outsider im Spiel“; 7/4/3/1 = 15 ✓ | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+
+Anmerkung (Grammatik): „… Butler, Recluse, Saint und einen Drunk“ → „… und ein Drunk“.
+
+### Vorschlag für regeldetails.md
+- **Red Herring:** existiert nur, wenn ein echter Fortune Teller im Spiel ist (Teil seiner Fähigkeit). Bei einem Fortune-Teller-Bluff oder einem Drunk-FT nicht „Red Herring“ als Argument verwenden; beim Drunk-FT legt der Storyteller ihn zwar zur Tarnung fest, er hat aber keine Wirkung. [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller)
