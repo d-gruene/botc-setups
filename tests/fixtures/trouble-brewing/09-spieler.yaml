@@ -7,28 +7,35 @@ variants:
   difficulty: einsteiger
   status: geprueft
   characters:
-    townsfolk: [chef, empath, fortuneteller, undertaker, monk]
+    townsfolk: [washerwoman, empath, fortuneteller, undertaker, monk]
     outsiders: [recluse, drunk]
     minions: [scarletwoman]
     demon: imp
-  drunk_as: virgin
+  drunk_as: chef
   travellers: {count: 0}
   bluffs:
-    recommended: [washerwoman, librarian, ravenkeeper]
+    recommended: [librarian, investigator, ravenkeeper]
     notes: Testdaten.
   rationale: Referenz-Setup nach Ben Burns (TPI), dient als Test für die Validierung.
   storyteller_notes:
-    first_night: [Testdaten]
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Chef zu sein; wie Chef wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 1.14, complexity_pct: 30}
+  metrics: {balance_z: 1.31, complexity_pct: 21}
 - id: tb-09-fixture-b
   title: Gegenprobe
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [washerwoman, investigator, slayer, mayor, ravenkeeper]
+    townsfolk: [washerwoman, investigator, slayer, mayor, undertaker]
     outsiders: [saint, butler]
     minions: [poisoner]
     demon: imp
@@ -38,8 +45,14 @@ variants:
     notes: Testdaten.
   rationale: Zweite Variante für den Abstandstest.
   storyteller_notes:
-    first_night: [Testdaten]
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 0.05, complexity_pct: 71}
+  metrics: {balance_z: 0.19, complexity_pct: 59}

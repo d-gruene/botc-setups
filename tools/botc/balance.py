@@ -23,6 +23,11 @@ from .rules import expected_counts, lint_shift
 
 SAMPLES = 4000
 SEED = 20261215
+# Anteil, mit dem Beutel mit Setup-Modifikator (Baron, Godfather) in den Vergleichsmaßstab eingehen.
+# Uniform gezogen wären es bei 13–15 Spielern 75 % (drei von vier Minion-Kombinationen) – das verschob
+# den Maßstab stark (Praxistest 2). 25 % entspricht dem Anteil bei einem Minion-Platz und lässt die
+# TPI-Eichung (9 Spieler) unverändert.
+MODIFIER_WEIGHT = 0.25
 
 
 def raw_scores(script: Script, s: Setup, with_lints: bool = True) -> dict:
@@ -30,7 +35,12 @@ def raw_scores(script: Script, s: Setup, with_lints: bool = True) -> dict:
     for rid in s.in_play:
         r = script.roles[rid]
         complexity += r.w("complexity")
-        evil += r.w("misinfo")
+        misinfo = r.w("misinfo")
+        if r.requires == "drunk_as" and s.drunk_as in script.roles:
+            # Ein Drunk stört so stark, wie die Rolle wert wäre, die er zu haben glaubt
+            fake = script.roles[s.drunk_as]
+            misinfo = 1 + (fake.w("info") + fake.w("protection") + fake.w("utility")) / 2
+        evil += misinfo
         if r.team in ("townsfolk", "outsider"):
             good += r.w("info") + r.w("protection") + r.w("utility") - r.w("risk")
         else:
@@ -59,16 +69,34 @@ def calibrate(script: Script, samples: int = SAMPLES) -> dict:
     rng = random.Random(SEED)
     out = {"script": script.id, "samples": samples, "seed": SEED, "players": {}}
     core_max = load_counts()["max_core_players"]
+    modifiers = {r.id for r in script.roles.values() if r.outsider_mods}
     for n in range(5, core_max + 1):
         raws, comps = [], []
+        strata: dict[bool, list[float]] = {True: [], False: []}
+        comp_flags: list[tuple[float, bool]] = []
         for _ in range(samples):
-            sc = raw_scores(script, random_setup(script, n, rng))
+            s = random_setup(script, n, rng)
+            sc = raw_scores(script, s)
             raws.append(sc["raw"])
             comps.append(sc["complexity"])
+            strata[bool(modifiers & set(s.minions))].append(sc["raw"])
+            comp_flags.append((sc["complexity"], bool(modifiers & set(s.minions))))
+        if strata[True] and strata[False]:
+            mean = MODIFIER_WEIGHT * statistics.fmean(strata[True]) + (1 - MODIFIER_WEIGHT) * statistics.fmean(strata[False])
+        else:
+            mean = statistics.fmean(raws)
+        # Komplexitäts-Referenz ebenso gewichten: Modifikator-Beutel auf MODIFIER_WEIGHT begrenzen
+        mod_c = [c for c, m in comp_flags if m]
+        plain_c = [c for c, m in comp_flags if not m]
+        if mod_c and plain_c:
+            keep = int(len(plain_c) * MODIFIER_WEIGHT / (1 - MODIFIER_WEIGHT))
+            ref = plain_c + mod_c[:keep] if keep <= len(mod_c) else plain_c + mod_c
+        else:
+            ref = comps
         out["players"][str(n)] = {
-            "raw_mean": round(statistics.fmean(raws), 4),
+            "raw_mean": round(mean, 4),
             "raw_sd": round(statistics.pstdev(raws), 4),
-            "complexity_sorted": sorted(round(c, 2) for c in comps)[:: max(1, samples // 200)],
+            "complexity_sorted": sorted(round(c, 2) for c in ref)[:: max(1, len(ref) // 200)],
         }
     calibration_path(script.id).write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out

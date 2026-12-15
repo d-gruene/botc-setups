@@ -39,3 +39,20 @@ def test_bmr_almanac_setup_is_low_complexity():
     # Bekannt: Die Heuristik stuft dieses einfach zu leitende Setup als böse-lastig ein (BMR gilt insgesamt als
     # leicht böse-lastig). Der Test dokumentiert das, damit Änderungen bewusst passieren.
     assert m["balance_z"] < 0
+
+
+def test_reference_is_consistent_across_player_counts():
+    """Praxistest 2: Der Maßstab darf nicht von der Häufigkeit des Barons abhängen."""
+    import random
+    import statistics
+    from botc.balance import random_setup
+    rng = random.Random(7)
+    means = {}
+    for n in (9, 15):
+        vals = []
+        for _ in range(1500):
+            s = random_setup(TB, n, rng)
+            if "baron" not in s.minions:
+                vals.append(metrics(TB, s)["balance_z"])
+        means[n] = statistics.fmean(vals)
+    assert abs(means[9] - means[15]) < 0.3, means

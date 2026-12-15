@@ -1,0 +1,149 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 10
+variants:
+- id: tb-10-einsteiger
+  title: Volle Information
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk]
+    outsiders: []
+    minions: [scarletwoman, poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [ravenkeeper, soldier, investigator]
+    alternatives: [virgin]
+    notes: |-
+      Ravenkeeper und Soldier sind sicher. Investigator ist ein starker Bluff: Der Imp kann einen seiner
+      Minions „entlarven“, um Vertrauen zu gewinnen. Virgin nur, wenn der Imp das Risiko einer Townsfolk-
+      Nominierung eingehen will.
+  rationale: |-
+    Sieben Townsfolk, davon sechs mit Informationen und ein Monk – Gut hat viel Material. Dafür hat Böse zwei
+    Minions: Der Poisoner macht eine Info pro Nacht falsch, die Scarlet Woman fängt den ersten Imp-Tod auf, solange vorher mindestens fünf Spieler leben. Bei
+    0 Outsidern lernt der Librarian „0“, was Neulingen Sicherheit gibt. Gut zum Lernen, wie man viele
+    Informationen abgleicht.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - 'Minion-Info: Die beiden Minions erfahren, wer der Imp ist; sie erfahren dabei auch voneinander.'
+    - Bei 0 Outsidern zeigt der Librarian die 0 (außer er ist vergiftet).
+    - Tötet sich der Imp selbst, darf der Storyteller wählen, welcher Minion zum Imp wird; leben mindestens fünf
+      Spieler, wird es die Scarlet Woman.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben.
+    tips:
+    - Bei vielen Infos die Nacht gut vorbereiten – Grimoire-Reihenfolge vorher durchgehen.
+    - Gift gezielt dort einsetzen, wo Gut sonst zu schnell zusammenpuzzelt.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Librarian
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://wiki.bloodontheclocktower.com/Imp
+  metrics: {balance_z: 0.7, complexity_pct: 13}
+- id: tb-10-showdown
+  title: Showdown in Ravenswood
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, chef, fortuneteller, undertaker, monk, virgin, slayer]
+    outsiders: []
+    minions: [poisoner, spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [empath, mayor, soldier]
+    alternatives: [ravenkeeper]
+    notes: Der Spy kann dem Imp stimmige Empath-Zahlen liefern. Mayor ist unauffällig, Soldier erklärt Nächte ohne
+      Tod. Ravenkeeper als sichere Alternative.
+  rationale: |-
+    Gift und Spionage gegen eine Stadt mit Werkzeugen: Der Slayer kann den Imp erschießen, die Virgin einen
+    Townsfolk bestätigen, der Monk schützt. Fortune Teller und Undertaker liefern laufende Infos, Washerwoman und
+    Chef den Start. Der Spy weiß, wer der Slayer ist. (Überarbeitet nach Balance-Kritik und Neueichung: Soldier,
+    Ravenkeeper und Mayor durch Undertaker, Virgin und Monk ersetzt; Fortgeschrittenen-Variante.)
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
+    - Der Spy darf für den Chef als gut und für die Washerwoman als Townsfolk registrieren.
+    - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren und wird dann hingerichtet.
+    - Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Bei vergifteten Infos (Washerwoman, Chef, Fortune Teller, Undertaker) glaubwürdige falsche Infos geben, damit
+      das Spiel bis zum Finale offen bleibt.
+    - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Monk
+  metrics: {balance_z: 0.41, complexity_pct: 50}
+- id: tb-10-baron-und-spion
+  title: Baron und Spion
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, librarian, empath, fortuneteller, undertaker]
+    outsiders: [recluse, drunk]
+    minions: [baron, spy]
+    demon: imp
+  drunk_as: chef
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, monk, saint]
+    alternatives: [soldier]
+    notes: |-
+      Der Baron sorgt für zwei Outsider – ein Saint-Bluff ist glaubwürdig und schützt den Imp vor der
+      Hinrichtung. Washerwoman und Monk sind unauffällig. Soldier als Alternative. Der Spy weiß, welche Outsider wirklich im Spiel sind.
+  rationale: 'Bei 10 Spielern gibt es normalerweise keine Outsider; der Baron bringt zwei ins Spiel – den Recluse
+    und einen Drunk, der sich für den Chef hält. Gut hat dadurch nur fünf echte Townsfolk. Der Spy kennt alles,
+    der Recluse kann böse registrieren. Empath, Fortune Teller und Undertaker sind die laufenden Quellen; der Librarian
+    kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen. (Überarbeitet:
+    als Experten-Variante eingestuft – Baron-Beutel sind laut Heuristik deutlich böse-lastig.)'
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Chef zu sein; wie Chef wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider – 5 Townsfolk, 2 Outsider, 2 Minions, 1 Dämon.'
+    - Der Drunk wird wie der Chef geweckt; seine Zahl darf falsch sein.
+    - Der Spy darf für den Librarian als Outsider registrieren; der Recluse kann für den Fortune Teller als Dämon
+      registrieren.
+    tips:
+    - Recluse- und Spy-Registrierungen nicht in derselben Nacht häufen.
+    - Die Outsider-Anzahl ist für Gut ein Rätsel – Librarian-Claims werden spannend.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Drunk
+  metrics: {balance_z: -0.76, complexity_pct: 86}

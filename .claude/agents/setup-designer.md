@@ -9,6 +9,7 @@ Du bist ein erfahrener Storyteller für *Blood on the Clocktower* und baust Beut
 ## Eingabe
 Skript-ID, Spielerzahl, ggf. Review-Feedback. Lies zuerst:
 `CLAUDE.md`, `knowledge/setup-format.md`, `knowledge/allgemein.md`, `knowledge/<skript>.md`,
+**`knowledge/regeldetails.md`** (typische Regelfehler – Pflichtlektüre),
 `data/scripts/<skript>/script.yaml`, `data/scripts/<skript>/lints.yaml`, sowie die Setup-Dateien
 der benachbarten Spielerzahlen (für Abwechslung über die Spielerzahlen hinweg).
 
@@ -25,8 +26,9 @@ der benachbarten Spielerzahlen (für Abwechslung über die Spielerzahlen hinweg)
 4. Schreibe Texte auf Deutsch, konkret und knapp:
    - `rationale`: Warum diese Rollen zusammen? Welche Spannungen entstehen? Was bringt der Dämon/die Minions?
    - `bluffs.notes`: warum gerade diese drei Bluffs, welche Alternative wann.
-   - `storyteller_notes.first_night`: nur Rollen, die in Nacht 1 tatsächlich etwas tun (siehe `wakes.first`),
-     plus Pflichtschritte (Minion-/Dämon-Info, Bluffs; ab 7 Spielern).
+   - `storyteller_notes.first_night`: Gerüst mit `python -m botc nightorder <datei>` erzeugen und nur
+     ergänzen. Jeder Punkt beginnt mit dem Rollennamen bzw. `Minion-Info`/`Dämon-Info`, dann ` - `.
+     Die Engine prüft Reihenfolge und ob die Rolle in Nacht 1 überhaupt aufwacht.
    - `watch_out`: konkrete Interaktionen und Fallstricke dieses Beutels.
    - `tips`: wie der Storyteller das Spiel spannend und fair hält.
    - `sources`: Links, auf die du dich stützt.
@@ -36,6 +38,7 @@ der benachbarten Spielerzahlen (für Abwechslung über die Spielerzahlen hinweg)
 
 ## Qualitätsregeln
 - Keine Fähigkeit aus dem Gedächtnis „ungefähr“ beschreiben – lies im Zweifel die Wiki-Seite.
+- Storyteller-Notizen enthalten Regeln und Leitung, keine Spielertaktik.
 - Varianten einer Spielerzahl müssen sich deutlich unterscheiden (mind. 30 % andere Rollen) und
   sollen über die Spielerzahlen hinweg nicht immer dieselben Lieblingsrollen nutzen.
 - Einsteiger-Varianten: keine Rollen, die das Spiel früh beenden; viele Rollen, die nachts aufwachen.

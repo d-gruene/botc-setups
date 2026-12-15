@@ -105,8 +105,10 @@ def check_rules(script: Script, s: Setup) -> list[Issue]:
 
     # Demon-Bluffs
     rec = list((s.bluffs or {}).get("recommended") or [])
-    if len(rec) != 3:
+    if s.players >= 7 and len(rec) != 3:
         E("E-BLUFFS", f"Genau 3 empfohlene Demon-Bluffs nötig (gefunden: {len(rec)})")
+    if s.players < 7 and rec:
+        E("E-BLUFFS", "Unter 7 Spielern bekommt der Dämon offiziell keine Bluffs – recommended muss leer sein (Tipps in bluffs.notes)")
     for b in rec + list((s.bluffs or {}).get("alternatives") or []):
         if b not in script.roles or script.roles[b].team not in GOOD_TEAMS:
             E("E-BLUFFS", f"Bluff '{b}' ist keine gute Rolle des Skripts")
@@ -116,6 +118,8 @@ def check_rules(script: Script, s: Setup) -> list[Issue]:
             E("E-BLUFFS", f"'{b}' kann nicht geblufft werden (niemand weiß, dass er diese Rolle hat)")
     if len(set(rec)) != len(rec):
         E("E-BLUFFS", "Doppelte Demon-Bluffs")
+    if s.demon == "zombuul" and "fool" in rec:
+        E("E-BLUFFS", "Fool ist kein Bluff für den Zombuul – sein Scheintod wird als Tod verkündet")
     if s.drunk_as and s.drunk_as in rec:
         W("W-BLUFF-DRUNK", f"Bluff '{s.drunk_as}' ist zugleich die Scheinrolle des Drunk – führt zu einer Doppel-Behauptung")
 
@@ -153,6 +157,77 @@ def check_rules(script: Script, s: Setup) -> list[Issue]:
     if s.players < script.min_recommended_players:
         issues.append(Issue("hint", "H-BELOW-RECOMMENDED", f"{script.name} ist offiziell erst ab {script.min_recommended_players} Spielern empfohlen"))
     return issues
+
+
+# Pseudo-Positionen der Pflichtschritte in Nacht 1 (relativ zu den Positionen aus townsquare):
+# Minion-Info vor dem Lunatic (8), Dämon-Info danach und vor dem Sailor (11).
+NIGHT1_STEPS = {"minion-info": 5, "dämon-info": 9, "minion- und dämon-info": 5}
+
+
+def night1_position(script: Script, s: Setup, item: str) -> tuple[int, str] | None:
+    """Ermittelt die Nacht-1-Position eines Notizpunkts anhand seines Anfangs ('<Rolle> - …')."""
+    head = item.split(" - ")[0].split(":")[0].strip().lower()
+    for key, pos in NIGHT1_STEPS.items():
+        if head.startswith(key):
+            return pos, key
+    for r in sorted(script.roles.values(), key=lambda r: -len(r.name)):
+        if head.startswith(r.name.lower()):
+            if r.id == "drunk" and s.drunk_as in script.roles:
+                fake = script.roles[s.drunk_as]
+                return fake.night_first, f"drunk (als {fake.name})"
+            return r.night_first, r.name
+    return None
+
+
+def check_first_night(script: Script, s: Setup) -> list[Issue]:
+    """Reihenfolge der Notizen für Nacht 1 und nur tatsächlich aktive Rollen."""
+    issues, last, last_name = [], -1, ""
+    items = (s.storyteller_notes or {}).get("first_night") or []
+    for item in items:
+        found = night1_position(script, s, str(item))
+        if not found:
+            issues.append(Issue("error", "E-NIGHT1-FORMAT", f"Nacht-1-Punkt muss mit Rollenname oder 'Minion-Info'/'Dämon-Info' beginnen: {item!r}"))
+            continue
+        pos, name = found
+        if pos == 0:
+            issues.append(Issue("error", "E-NIGHT1-ROLE", f"'{name}' wacht in Nacht 1 nicht auf, steht aber in first_night"))
+            continue
+        if pos < last:
+            issues.append(Issue("error", "E-NIGHT1-ORDER", f"'{name}' muss in Nacht 1 vor '{last_name}' kommen"))
+        last, last_name = pos, name
+    named = {night1_position(script, s, str(i))[1] for i in items if night1_position(script, s, str(i))}
+    for line in night1_skeleton(script, s):
+        key = night1_position(script, s, line)[1]
+        if key not in named and key not in NIGHT1_STEPS:
+            issues.append(Issue("error", "E-NIGHT1-MISSING", f"'{key}' wacht in Nacht 1 auf, fehlt aber in first_night"))
+    if s.players < 7 and any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
+        issues.append(Issue("error", "E-NIGHT1-INFO", "Unter 7 Spielern gibt es keine Minion-/Dämon-Info"))
+    if s.players >= 7 and not any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
+        issues.append(Issue("error", "E-NIGHT1-INFO", "Ab 7 Spielern gehören Minion-Info und Dämon-Info (inkl. Bluffs) in first_night"))
+    return issues
+
+
+def night1_skeleton(script: Script, s: Setup) -> list[str]:
+    steps = []
+    if s.players >= 7:
+        steps += [(5, "Minion-Info - Minions erfahren, wer der Dämon ist (und einander)."),
+                  (9, "Dämon-Info - Dämon erfährt seine Minions und drei Bluffs."
+                      + (" Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token zeigen und auf den Lunatic deuten."
+                         + (" Danach auf den vom Lunatic gewählten Spieler deuten."
+                            if s.lunatic_as in script.roles and script.roles[s.lunatic_as].night_first else "")
+                         if "lunatic" in s.in_play else ""))]
+    for rid in s.in_play:
+        r = script.roles[rid]
+        if rid == "drunk" and s.drunk_as in script.roles:
+            f = script.roles[s.drunk_as]
+            if f.night_first:
+                steps.append((f.night_first, f"Drunk - glaubt, {f.name} zu sein; wie {f.name} wecken, Info darf falsch sein."))
+        elif rid == "lunatic" and s.lunatic_as in script.roles and script.roles[s.lunatic_as].night_first:
+            fake = script.roles[s.lunatic_as]
+            steps.append((r.night_first, r.night1_text + f" Als Schein-{fake.name} einen Spieler wählen lassen und markieren (keine Wirkung)."))
+        elif r.night_first:
+            steps.append((r.night_first, r.night1_text or f"{r.name} - "))
+    return [t for _, t in sorted(steps)]
 
 
 def _cond(script: Script, s: Setup, when: dict) -> bool:
