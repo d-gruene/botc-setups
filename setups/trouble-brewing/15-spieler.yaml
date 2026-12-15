@@ -1,0 +1,150 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 15
+variants:
+- id: tb-15-einsteiger
+  title: Volles Haus
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier]
+    outsiders: [butler, drunk]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: investigator
+  travellers: {count: 0}
+  bluffs:
+    recommended: [mayor, saint, recluse]
+    notes: Mayor ist unauffällig. Saint und Recluse sind Outsider-Bluffs; bei zwei Outsidern im Spiel plausibel.
+      Ein Saint-Bluff schützt vor Hinrichtung. Investigator ist die Scheinrolle des Drunk.
+  rationale: |-
+    Neun Townsfolk mit vielen Infos und Schutz für eine große Einsteigerrunde. Ein Drunk hält sich für den
+    Investigator und zeigt womöglich falsche Minions. Drei Minions geben Böse genug Spielraum; die Scarlet Woman
+    fängt einen früh entdeckten Imp auf.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Drunk - glaubt, Investigator zu sein; wie Investigator wecken, Info darf falsch sein.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+    - Bei 15 Spielern Tage mit Redezeit begrenzen, damit die Partie nicht ausufert.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  metrics: {balance_z: 1.01, complexity_pct: 6}
+- id: tb-15-wachsame-stadt
+  title: Wachsame Stadt
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [empath, librarian, chef, undertaker, monk, ravenkeeper, virgin, slayer, soldier]
+    outsiders: [drunk, recluse]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: investigator
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, fortuneteller, mayor]
+    alternatives: [butler]
+    notes: Washerwoman ist frei gestaltbar, Fortune Teller ist ein anspruchsvoller Bluff – der Spy kennt das Grimoire
+      und hilft dem Imp, stimmige Ja/Nein-Ergebnisse zu erfinden. Mayor ist unauffällig. Investigator ist die Scheinrolle
+      des Drunk.
+  rationale: |-
+    Der Empath ist die einzige Rolle mit laufender Dämon-Information – Gut muss dazu mit Librarian, Chef und
+    Undertaker arbeiten und mit Slayer, Virgin und Soldier Druck machen. Ein Drunk hält sich für den Investigator,
+    der Recluse verbiegt Registrierungen. (Überarbeitet nach Balance-Kritik: Washerwoman durch Empath ersetzt.)
+    Der Spy kennt den Ravenkeeper – ein kluger Imp meidet ihn nachts.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Drunk - glaubt, Investigator zu sein; wie Investigator wecken, Info darf falsch sein.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Slayer-Schüsse auf den Recluse können als Dämon-Treffer gewertet werden – sparsam.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Recluse
+  metrics: {balance_z: 0.35, complexity_pct: 34}
+- id: tb-15-baron-gala
+  title: Gala des Barons
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, chef, empath, fortuneteller, undertaker, virgin, mayor]
+    outsiders: [butler, drunk, recluse, saint]
+    minions: [baron, poisoner, scarletwoman]
+    demon: imp
+  drunk_as: washerwoman
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, monk, ravenkeeper]
+    alternatives: [soldier]
+    notes: Librarian ist bei vier Outsidern ein naheliegender Bluff, Monk und Ravenkeeper sind sicher. Washerwoman
+      ist die Scheinrolle des Drunk.
+  rationale: |-
+    Mit dem Baron (+2) sind alle vier Outsider im Spiel: Butler, Recluse, Saint und ein Drunk, der sich für die
+    Washerwoman hält. Gut hat sieben Townsfolk mit starken Infos, muss aber den Saint finden, bevor es ihn
+    hinrichtet. Der Poisoner verfälscht, die Scarlet Woman fängt auf.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Drunk - glaubt, Washerwoman zu sein; wie Washerwoman wecken, Info darf falsch sein.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 4 Outsider, 3 Minions, 1 Dämon.'
+    - Der Drunk wird wie die Washerwoman geweckt; seine Info darf falsch sein.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    tips:
+    - Vier Outsider bedeuten viele Sonderregeln – vor Spielbeginn Butler- und Saint-Regeln allgemein erklären.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Butler
+  metrics: {balance_z: -0.98, complexity_pct: 77}

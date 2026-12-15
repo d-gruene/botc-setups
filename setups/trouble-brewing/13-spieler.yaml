@@ -1,0 +1,147 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 13
+variants:
+- id: tb-13-einsteiger
+  title: Die große Ratsversammlung
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, investigator, chef, empath, undertaker, ravenkeeper, virgin, soldier]
+    outsiders: []
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [monk, fortuneteller, mayor]
+    notes: Monk und Mayor sind unauffällig, der Fortune Teller ist mutig – der Spy kann dem Imp helfen, stimmige
+      Ja/Nein-Antworten zu erfinden.
+  rationale: |-
+    Neun Townsfolk, keine Outsider: Der Librarian lernt in der Regel die 0 – der Spy darf
+    allerdings als Outsider registrieren. Viele Infos geben auch großen Gruppen genug Gesprächsstoff. Drei Minions halten dagegen: Poisoner
+    verfälscht, Spy weiß alles, Scarlet Woman fängt den ersten Imp-Tod auf.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Bei 0 Outsidern zeigt der Librarian die 0 – außer er ist vergiftet oder der Spy registriert als Outsider.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+    - 'Mit drei Minions ist die Minion-Info wichtig: alle Minions gleichzeitig wecken und den Imp zeigen.'
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Librarian
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  metrics: {balance_z: 0.28, complexity_pct: 14}
+- id: tb-13-ratssitzung
+  title: Ratssitzung bei Nacht
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, librarian, fortuneteller, undertaker, monk, virgin, slayer, soldier, mayor]
+    outsiders: []
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [investigator, chef, ravenkeeper]
+    alternatives: [empath]
+    notes: Investigator erlaubt dem Imp, einen eigenen Minion zu belasten. Chef und Ravenkeeper sind schwer zu widerlegen.
+      Empath nur mit Hilfe des Spy, der jede Nacht stimmige Zahlen liefern kann.
+  rationale: |-
+    Neun Townsfolk ohne Outsider: Der Librarian lernt in der Regel die 0 – der Spy darf allerdings als Outsider
+    registrieren. Fortune Teller und Undertaker liefern laufende Infos, Slayer, Virgin, Soldier, Monk und Mayor
+    geben Gut viele Werkzeuge für das Endspiel. Poisoner und Spy wissen, wo Gut stark ist; die Scarlet Woman
+    fängt einen früh entdeckten Imp auf. (Ersetzt nach Balance-Kritik die Baron-Variante „Der Ball des Barons“,
+    weil Baron-Beutel bei 13 Spielern für „fortgeschritten“ zu komplex sind und schon die Experten-Variante einen
+    Baron hat.)
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Bei 0 Outsidern zeigt der Librarian die 0 – außer er ist vergiftet oder der Spy registriert als Outsider.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle Minions gleichzeitig wecken und den Imp zeigen.'
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Librarian
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Mayor
+  metrics: {balance_z: 0.44, complexity_pct: 59}
+- id: tb-13-gift-und-gefolge
+  title: Gift und Gefolge
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, empath, fortuneteller, undertaker, monk, virgin, mayor]
+    outsiders: [drunk, recluse]
+    minions: [baron, poisoner, scarletwoman]
+    demon: imp
+  drunk_as: chef
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, ravenkeeper, soldier]
+    alternatives: [butler]
+    notes: Librarian passt, weil Outsider im Spiel sind; der Imp kennt sie nicht, kann aber eine plausible Paarung
+      raten. Ravenkeeper und Soldier sind sicher. Chef ist die Scheinrolle des Drunk.
+  rationale: |-
+    Der Baron bringt einen Drunk (glaubt, Chef zu sein) und einen Recluse; dazu vergiftet der Poisoner jede
+    Nacht. Gut hat starke laufende Infos (Empath, Fortune Teller, Undertaker), muss aber stets fragen, welche
+    davon verfälscht ist. Der Mayor bietet einen alternativen Siegweg.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Chef zu sein; wie Chef wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
+    - Der Drunk wird wie der Chef geweckt; seine Zahl darf falsch sein.
+    - Ein vergifteter Spieler bekommt beliebige Infos; Gift tötet nie und endet in der nächsten Abenddämmerung.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Gift und Drunk zusammen sind hart für Gut – Fehlinformationen konsistent halten, nicht zufällig.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Drunk
+  metrics: {balance_z: -1.27, complexity_pct: 94}
