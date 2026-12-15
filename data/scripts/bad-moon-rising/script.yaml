@@ -8,6 +8,7 @@ script:
   # Offiziell erst ab 7 Spielern empfohlen; 5–6 sind möglich, aber nicht empfohlen.
   min_recommended_players: 7
   wiki: https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  # Kein offizielles Empfehlungsfeld im Wiki – die Traveller der Edition (Andy Churchill/TPI nennt sie als Empfehlung).
   recommended_travellers: [apprentice, matron, judge, bishop, voudon]
 
 roles:
@@ -92,7 +93,7 @@ roles:
     summary: Sind ihre beiden lebenden Nachbarn gut, können diese nicht sterben.
     wakes: {first: false, other: false}
     night: {first: 0, other: 0}
-    weights: {protection: 2, info: 1, complexity: 1}
+    weights: {protection: 2, complexity: 1}
   - id: pacifist
     name: Pacifist
     team: townsfolk
@@ -137,7 +138,7 @@ roles:
     summary: Glaubt, der Dämon zu sein; der echte Dämon weiß, wer der Lunatic ist und wen er nachts wählt.
     wakes: {first: true, other: true}
     night: {first: 8, other: 20}
-    night1_text: "Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein Angriffsziel merken."
+    night1_text: "Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei Bluffs zeigen (dürfen im Spiel sein)."
     weights: {misinfo: 2, complexity: 3}
     requires: lunatic_as
     tags: [not_bluffable]
