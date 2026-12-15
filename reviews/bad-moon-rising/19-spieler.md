@@ -89,3 +89,55 @@ Kennzahlen: `python3 -m botc score`, gerechnet gegen die 15er-Eichung (Traveller
 - **Gut optimal:** Chambermaid, Gossip, Gambler und Exorcist; der Exorcist auf dem Shabaloth ist der Schlüssel. Die Lunatic-Tarnung als „Po“ ist schwach: Bei Lade-Nächten sterben trotzdem zwei Spieler, und der Lunatic merkt es schnell.
 - **Gerüst fast gleich wie 19-F:** Lunatic als Po, Goon, Devil's Advocate, Assassin und Mastermind; nur der Dämon und zwei Townsfolk unterscheiden sich (Abstand etwa 0,33).
 - **Urteil: ÜBERARBEITEN.** `mastermind → godfather` (+1 Outsider: `tinker`), dafür `pacifist` raus. Ergebnis: z = −1,30, P63, im Experten-Profil, keine Ketten-Warnung (kein Moonchild). Es entsteht ein echtes „Schlachthaus“ mit Godfather-Kills nach Hinrichtungen von Goon oder Tinker. Wem das zu böse ist: Alternativ nur `lunatic_as: po → zombuul` ändern, um sich wenigstens vom „Doppelten Po“ abzusetzen.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: Commit 7302a65 (`git show HEAD -- setups/`). `python3 -m botc validate ../setups/bad-moon-rising -v`: 0 Fehler, 0 Warnungen, nur Hinweise, keine Quittierung nötig. Die `first_night`-Listen aller Varianten stimmen wortgleich mit `python3 -m botc nightorder` überein. Basis bei 15+ Spielern ohne Traveller: 9 Townsfolk / 2 Outsider / 3 Minions / 1 Dämon; Traveller = Spieler − 15; Godfather ±1 Outsider. Kein empfohlener Bluff und keine Alternative ist im Spiel.
+In dieser Runde neu gelesen: [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) (der erste Scheintod setzt den Marker „heute gestorben“, also greift der Zombuul in dieser Nacht nicht an), [Tinker](https://wiki.bloodontheclocktower.com/Tinker) (der Wiki-Tipp empfiehlt Minions und dem Zombuul ausdrücklich den Tinker-Bluff) und [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic) (laut dem Zombuul-Beispiel wacht ein Lunatic, der sich für den Zombuul hält, „nicht oft“ auf). Goon, Godfather, Moonchild und Travellers sind schon in `knowledge/regeldetails.md` belegt.
+
+### bmr-19-einsteiger
+Verteilung nachgerechnet: 10/1/3/1 (Godfather −1) = 15, 4 Traveller.
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Godfather-Beispiel ohne Outsider außerhalb des Spiels | behoben (Hinweis auf eine überlebte Hinrichtung; mit DA, Tea Lady, Pacifist bzw. Fool zutreffend) | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+| Apprentice „in seiner ersten Nacht“ | behoben | [Apprentice](https://wiki.bloodontheclocktower.com/Apprentice) |
+| `evil_max: 0` begründet | ja, als bewusste Einsteiger-Entscheidung mit Wiki-Richtwert | Travellers |
+| Nacht 1 | identisch mit `nightorder` | Tool |
+| Pool-Hinweis (4 Traveller, Pool aus 4 Rollen) | ehrlich: Bishop ist nötig und wird genannt | Travellers |
+| Tausch Mastermind→DA | DA in Nacht 1, DA/Zombuul-Hinweis, Quellen und Rationale korrekt | Devil's Advocate |
+| Bluffs Sailor/Courtier/Tinker | gültig; Tinker vom Wiki für den Zombuul empfohlen | Tinker |
+| Alternative Moonchild | regelkonform, aber für den Zombuul riskant (siehe Anmerkung) | Zombuul |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN**
+- Moonchild als Bluff des Zombuul: Wird der Zombuul hingerichtet, muss er als „Moonchild“ öffentlich jemanden wählen. In dieser Nacht greift er aber nicht an, weil sein Scheintod als Tod des Tages zählt (Zombuul-Wiki, Beispiel). Ein gewählter Guter überlebt also, und der Claim fällt auf, außer der Zombuul wählt einen Bösen oder einen Geschützten, oder der Assassin springt ein. Das ist dieselbe Fehlerklasse wie der Fool-Bluff. In `bluffs.notes` sollte das stehen, oder die Alternative wird gestrichen.
+
+### bmr-19-doppelter-po
+Verteilung nachgerechnet: 9/2/3/1 = 15, 4 Traveller.
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Traveller „aus Bad Moon Rising“ statt „empfohlen“ | behoben | [Travellers](https://wiki.bloodontheclocktower.com/Travellers) |
+| Apprentice „in seiner ersten Nacht“ | behoben | [Apprentice](https://wiki.bloodontheclocktower.com/Apprentice) |
+| Nacht 1 | identisch mit `nightorder` | Tool |
+| Rationale „Gut sieht zwei Po-Muster“ | behoben: „Der Lunatic glaubt, der Po zu sein; nur der echte Po tötet.“ | Lunatic |
+
+**Urteil: BESTANDEN**
+
+### bmr-19-schlachthaus
+Verteilung nachgerechnet: 8/3/3/1 (Godfather +1) = 15, 4 Traveller.
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Traveller „aus Bad Moon Rising“ statt „empfohlen“ | behoben | [Travellers](https://wiki.bloodontheclocktower.com/Travellers) |
+| Apprentice „in seiner ersten Nacht“ | behoben | [Apprentice](https://wiki.bloodontheclocktower.com/Apprentice) |
+| Nacht 1 | identisch mit `nightorder` | Tool |
+| Godfather-Beispiel ohne Outsider außerhalb des Spiels | behoben (Hinweis auf eine überlebte Hinrichtung; mit DA, Tea Lady, Pacifist bzw. Fool zutreffend) | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+| Tausch Mastermind→Godfather, +Tinker, −Pacifist | konsistent; Mastermind-Text entfernt, Godfather in Nacht 1, Verteilungszeile korrekt | Godfather |
+| Alternative Pacifist | nicht im Spiel, gültig | – |
+
+**Urteil: BESTANDEN**
+
+### Vorschlag für regeldetails.md
+- **Zombuul-Bluffs, Erweiterung:** Der erste Scheintod des Zombuul zählt als Tod des Tages, er greift in dieser Nacht nicht an ([Zombuul](https://wiki.bloodontheclocktower.com/Zombuul), Beispiel). Darum ist neben dem Fool auch der **Moonchild**-Bluff riskant: Das öffentlich gewählte Ziel stirbt nicht, außer es ist böse oder geschützt, oder der Assassin springt ein. Der **Tinker** ist dagegen ein vom Wiki empfohlener Zombuul-Bluff ([Tinker](https://wiki.bloodontheclocktower.com/Tinker)).
+- **Lunatic als Zombuul:** Er wacht nur in Nächten, in denen ein Zombuul angreifen dürfte ([Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), Zombuul-Beispiel).
