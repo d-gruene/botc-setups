@@ -175,3 +175,27 @@ Anmerkung: Tipp „ansagen, dass jede Hinrichtung endgültig ist“ ohne Regelge
 | Soldier/Monk vergiftet, Gift tötet nie | korrekt | regeldetails.md |
 | Saint vergiftet → nichts | korrekt | [Saint](https://wiki.bloodontheclocktower.com/Saint) |
 | Quittierung tb-spy-saint | ehrlich: Lint hat `shift: -1.5`, ist also in balance_z (-0.24) enthalten; Experten-Einstufung passt | data/scripts/trouble-brewing/lints.yaml |
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+### tb-12-ohne-gift – Titel „Der Säufer in der Bibliothek“
+- Der Titel passt (`drunk_as: librarian`, im Block 8–13 die einzige Librarian-Scheinrolle) und ist eindeutig. Die Begründung zu den Weckmomenten wurde nebenbei korrigiert (Monk ab Nacht 2), das ist richtig. Die ID `ohne-gift` bleibt unspezifisch, nur kosmetisch.
+- **Urteil: OK**
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/12-spieler.yaml -v` → 0 Fehler, 1 Warnung (klingen-im-dunkeln, quittiert; nicht Gegenstand dieser Runde).
+
+### tb-12-ohne-gift – Der Säufer in der Bibliothek
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 12 Spieler: 7 TF / 2 OS (butler, drunk) / 2 M / 1 D, 0 Traveller – unverändert korrekt | data/rules/player-counts.yaml |
+| Runde-1-Befund „Monk jede Nacht“ | behoben: „Fortune Teller und Butler jede Nacht, Monk ab Nacht 2“ | [Monk](https://wiki.bloodontheclocktower.com/Monk) |
+| Titel | geändert, ohne Regelgehalt; Drunk als Librarian passt | – |
+
+**Urteil: BESTANDEN.**

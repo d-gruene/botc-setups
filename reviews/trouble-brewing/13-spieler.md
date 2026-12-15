@@ -174,3 +174,38 @@ Korrektur (eine von beiden):
 ### Vorschlag für regeldetails.md
 - **Drunk/Butler und Virgin:** Ein Drunk, der sich für einen Townsfolk hält, wird beim Nominieren der Virgin **nicht** hingerichtet (er ist Outsider); die Fähigkeit ist dennoch verbraucht. In Setups mit Drunk + Virgin im watch_out erwähnen. [Virgin](https://wiki.bloodontheclocktower.com/Virgin) (Beispiel „The Drunk, who thinks they are the Chef, nominates the Virgin“)
 - **Monk in Aufzählungen „jede Nacht“:** Der Monk wacht nicht in Nacht 1 – auch in `rationale` nicht unter „jede Nacht“ führen.
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/` → P-COMPLEXITY bei tb-13-totenwache (P59) quittiert, 0 Fehler.
+
+### tb-13-totenwache (einsteiger) – z = +0,75, P59 – Quittierung P-COMPLEXITY
+- **Trägt die Begründung jetzt? Ja.** Der vom Regelprüfer beanstandete Satz („braucht Mayor oder Slayer, um sich abzuheben“) ist weg. Die neue Begründung nennt die Ursache (Mayor, Gewicht 2), die Alternative mit ihrem Preis (Soldier: P14, aber Jaccard 0,71 zu tb-13-einsteiger; deckt sich mit meiner Nachrechnung aus Runde 1) und die Entschärfung für neue Storyteller. Die geforderte Faustregel steht jetzt konkret in den tips: Umleitung als Kann-Regel, im Zweifel wirken lassen, vorab entscheiden, umgeleiteten Tod wie einen normalen Nachttod behandeln (Ravenkeeper wacht auf).
+- Kleine Anmerkung: „vor dem Spiel grundsätzlich entscheiden … nur in den letzten Nächten“ macht die Umleitung vorhersehbar, wenn der Storyteller das der Gruppe verrät. Das ist für eine Lernrunde unkritisch, nur „nie ansagen“ gilt sinngemäß auch für diese Vorab-Regel.
+- **Balance und Abwechslung unverändert:** Gut leicht vorn, wie gewollt. Jaccard 0,60 zu tb-13-einsteiger und 0,53 zu tb-12-ohne-gift bzw. tb-12-einsteiger. Die Runde-2-Korrekturen anderer Varianten haben hier keine neue Nähe erzeugt.
+- **Urteil: OK**
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/13-spieler.yaml -v` → 0 Fehler, 1 Warnung (P-COMPLEXITY bei totenwache, quittiert).
+
+### tb-13-totenwache
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 13 Spieler: 9 TF / 0 OS / 3 M / 1 D, 0 Traveller – korrekt | data/rules/player-counts.yaml |
+| Mayor-Umleitung ist Kann-Regel | korrekt („may choose that a different player dies“) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| Ersatzopfer wie normaler Nachttod; Ravenkeeper wacht dann auf | korrekt (Wiki-Beispiel: Imp greift Mayor an, ST wählt Ravenkeeper; Ravenkeeper wacht bei Nachttod) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor), [Ravenkeeper](https://wiki.bloodontheclocktower.com/Ravenkeeper) |
+| „Nie ansagen, dass umgeleitet wurde“ | korrekt (Tod wird ohne Ursache verkündet) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| Grundsatzentscheidung vor dem Spiel, Umleitung nur in den letzten Nächten | Leitungsratschlag ohne Regelverstoß; deckt sich mit Wiki-Empfehlung, den Mayor bis zum Finaltag zu halten | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) |
+| Lücke im Tipp | Monk ist im Spiel: Wählt der ST als Ersatzopfer einen Monk-geschützten (oder toten) Spieler, stirbt **niemand** – im Tipp nicht erwähnt | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) („a player protected by the Monk, that player does not die tonight“) |
+| Quittierung P-COMPLEXITY | jetzt ehrlich: P14 mit Soldier **nachgerechnet** (Testkopie, `validate` erwartet balance_z=0.59, complexity_pct=14); Jaccard 0,71 zu tb-13-einsteiger nachgezählt (10 gemeinsame / 14 Rollen); falsche Behauptung „nur Mayor oder Slayer“ entfernt; Verweis auf Tipp vorhanden | Scratchpad-Testkopie, 13-spieler.yaml |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN.** Im Mayor-Tipp ergänzen: „Ein Monk-geschützter oder bereits toter Spieler als Ersatzopfer bedeutet: niemand stirbt.“ Redaktionell: „ - “ als Gedankenstrich durch „ – “ ersetzen.
+
+### Vorschlag für regeldetails.md
+- **Mayor-Ersatzopfer:** Wählt der Storyteller einen toten Spieler, den Soldier oder einen Monk-geschützten Spieler, stirbt in dieser Nacht niemand. In Tipps zur Umleitung erwähnen, wenn Monk oder Soldier im Spiel sind. [Mayor](https://wiki.bloodontheclocktower.com/Mayor)

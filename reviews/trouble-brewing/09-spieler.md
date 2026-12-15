@@ -262,3 +262,45 @@ Redaktionell (optional): „Wählt er dafür den Soldier …“ – „er“ ist
 | Saint ohne Poisoner/Drunk nie vergiftet | korrekt (kein Drunk im Spiel) | – |
 | Virgin + Recluse-Nominierung: nichts passiert | korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
 | Scarlet Woman ≥5 vor dem Tod, auch wenn danach 4 | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc score ../setups/trouble-brewing/09-spieler.yaml` → tb-09-doppelte-krone z = −0,18, P92. `validate ../setups/trouble-brewing/` → 0 Fehler, tb-spy-saint quittiert.
+
+### tb-09-doppelte-krone „Vertauschte Masken“ (experte) – z = −0,18, P92
+- **Korrektur umgesetzt:** Spy statt Scarlet Woman, Begründung, Titel, Nacht-1-Reihenfolge, Virgin/Ravenkeeper-Registrierung und Imp-Selbstmord sind konsistent. Es gibt keine Reste von „Krone“ oder „Erbin“ im Text. Nur die ID `doppelte-krone` passt nicht mehr zum Inhalt. Wenn IDs noch umbenannt werden dürfen (Status entwurf), sollte sie geändert werden, z. B. `tb-09-vertauschte-masken`.
+- **Böse optimal:** Der Spy liest in Nacht 1 Fortune Teller, Saint und Mayor. Der Imp tötet in Nacht 2 den Fortune Teller, der also nur eine Nacht Info liefert. Der Spy behauptet Saint als Doppel-Claim (stärkster Zug): Gut kann dann keinen der beiden hinrichten, ohne die Niederlage zu riskieren, und es gibt weder Librarian noch Undertaker zur Auflösung. Beim Investigator lässt der Storyteller den Spy herausfallen und zeigt den Recluse.
+- **Gut optimal:** Der Fortune Teller grenzt in Nacht 1 ein. Die Virgin prüft den Spy: Nominiert er sie und registriert als Townsfolk, stirbt er, und die Hinrichtung wirkt bestätigend. Das ist eine echte Falle für Gut. Ein Imp-Treffer beendet das Spiel sofort, weil es keine Scarlet Woman gibt. Ich sehe Böse leicht vorn, für experte passend. Die Heuristik (ausgeglichen) liegt nah dran.
+- **Schwierigkeitsgrad passt jetzt:** P92 und eine hohe Registrierungslast. Ein Einsteiger-Klon ist es nicht mehr, Jaccard zu tb-10-minion-jagd sinkt von 0,55 auf 0,31.
+- **Neue Ähnlichkeiten:** Höchster Wert 0,33 zu tb-09-spion (Investigator, Recluse, Spy, Virgin), unkritisch. Thematisch sind jetzt aber zwei der sechs 9er-Beutel Spy-plus-Recluse-Registrierungsspiele. Die Abgrenzung (Drunk gegen Saint-Falle) steht in der Begründung und genügt. Im Block 8–13 ist es nach tb-12-klingen-im-dunkeln der zweite Beutel mit Spy und Saint, das ist noch kein Muster.
+- **Urteil: OK MIT ANMERKUNGEN** (ID anpassen, falls zulässig)
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/09-spieler.yaml -v` → 0 Fehler, 1 Warnung (tb-spy-saint, quittiert); Hinweis tb-spy-ravenkeeper.
+
+### tb-09-doppelte-krone – Vertauschte Masken (Scarlet Woman → Spy)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 9 Spieler: 5 TF (investigator, FT, ravenkeeper, virgin, mayor) / 2 OS (saint, recluse) / 1 M (spy) / 1 D, kein Modifikator, 0 Traveller – korrekt | data/rules/player-counts.yaml |
+| Bluffs | chef, monk, soldier; Alt. empath, butler – nicht im Spiel; Butler-Outsider-Bluff begründet | regeldetails.md |
+| Nacht 1 | Minion-Info → Dämon-Info → Investigator → FT → Spy – korrekt; Ravenkeeper/Virgin/Mayor wachen nicht | regeldetails.md |
+| Spy registriert für Investigator, Ravenkeeper, Virgin als gut/Townsfolk/Outsider | korrekt | [Spy](https://wiki.bloodontheclocktower.com/Spy) („might register as good & as a Townsfolk or Outsider, even if dead“) |
+| Spy beeinflusst FT nie; falsches Ja nur Recluse/Red Herring | korrekt | [Spy](https://wiki.bloodontheclocktower.com/Spy), regeldetails.md |
+| Investigator: Recluse darf als beliebiger Minion (auch „Spy“) gezeigt werden | korrekt (Wiki-Beispiel: Recluse registriert als Poisoner) | [Investigator](https://wiki.bloodontheclocktower.com/Investigator) |
+| Spy-Grimoire „so lange er möchte, mit Zeitlimit“ | korrekt („for as long as they need“) | [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| Virgin: Spy als Townsfolk → hingerichtet; Recluse → nichts | korrekt (Wiki-Beispiel Spy/Virgin) | [Virgin](https://wiki.bloodontheclocktower.com/Virgin), [Spy](https://wiki.bloodontheclocktower.com/Spy) |
+| Saint nie vergiftet (kein Poisoner) | korrekt | [Saint](https://wiki.bloodontheclocktower.com/Saint) |
+| „Ohne SW beendet eine Imp-Hinrichtung das Spiel; nur Selbstmord macht den Spy zum Imp“ | korrekt | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| watch_out Imp-Selbstmord: „wird der Spy als einziger Minion zum Imp – unabhängig von der Zahl der Lebenden“ | **unvollständig**: nur ein **lebender** Minion wird Imp („choose an alive Minion“). Ist der Spy tot, gibt es keinen Nachfolger | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| „Ihn sofort wecken; ab dann kein Grimoire“ | korrekt („Wake the new Imp, show them the YOU ARE info token, then the Imp token“) | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+| Mayor-Umleitung, Ravenkeeper-Registrierungen | korrekt | [Mayor](https://wiki.bloodontheclocktower.com/Mayor), [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| Vergleich „tb-09-spion: Drunk, kein Saint“ | stimmt (Drunk als FT, Recluse, kein Saint) | 09-spieler.yaml |
+| Quittierung tb-spy-saint | ehrlich: Shift −1,5 stimmt mit lints.yaml überein; Vergleichswerte z +0,56/P59 = alte SW-Fassung; Restrisiko benannt; geht auf Balance-Kritik Runde 1 zurück | data/scripts/trouble-brewing/lints.yaml, reviews/…/09-spieler.md |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN.** watch_out präzisieren: „Tötet sich der Imp selbst, wird der Spy zum Imp, sofern er lebt – unabhängig von der Zahl der Lebenden.“

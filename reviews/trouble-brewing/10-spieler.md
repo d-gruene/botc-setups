@@ -245,3 +245,54 @@ Anmerkung: „Virgin und Ravenkeeper liefern öffentlich überprüfbare Bestäti
 Korrektur:
 1. Tipp umformulieren, z. B. „… kein Librarian; nur der Undertaker kann einen hingerichteten Outsider bestätigen“.
 2. watch_out ergänzen: „Nominiert der Drunk (glaubt Slayer) oder der Butler die Virgin, wird niemand hingerichtet – beide sind Outsider; die Virgin-Fähigkeit ist trotzdem verbraucht.“
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc score ../setups/trouble-brewing/10-spieler.yaml` → tb-10-minion-jagd z = +0,70, P13. Jaccard: ad-hoc-Skript (Nicht-Dämon-Rollen, Nachbarzahlen 9–11).
+
+### tb-10-minion-jagd (einsteiger) – z = +0,70, P13
+- **Korrektur umgesetzt:** Soldier statt Mayor, Bluff-Alternativen, Begründung, watch_out und tips sind sauber angepasst. Es gibt keine Mayor-Reste außer dem gewollten Bluff. Das Mayor-Übergewicht bei 10 ist weg, die Storyteller-Last ist einsteigergerecht.
+- **Neues Problem, durch meinen eigenen Vorschlag aus Runde 1 entstanden:** Jaccard zu **tb-11-einsteiger** (einsteiger, Nachbarzahl, Status geprueft) steigt von 0,58 auf **0,73**. Gemeinsam sind Investigator, Empath, Fortune Teller, Ravenkeeper, Virgin, Soldier, Poisoner und Scarlet Woman. Der Unterschied ist nur Chef gegen Washerwoman plus Drunk-Monk. Das ist der höchste Wert im Block und liegt über den 0,71, die bei tb-13-totenwache als „Klon“ gewertet wurden. Wer 10 und 11 hintereinander als Lernrunde spielt, bekommt fast denselben Beutel.
+- **Gut/Böse optimal:** Unverändert gegenüber Runde 1, gut-lastig, für eine Lernrunde passend. Der Soldier tut wenig (ohne Spy kennt Böse ihn nicht, also wirkt er als Schutz), das ist in Ordnung.
+- **Korrektur (Pflicht), Probetausche bewertet:**
+  - **Virgin → Monk:** z = +0,70, P13, Jaccard maximal 0,58 (tb-11-einsteiger). Das ist der minimale Eingriff. Folgen: Monk aus bluffs.recommended entfernen (z. B. `librarian, undertaker, mayor`, Alternative washerwoman), Virgin-Hinweise in watch_out/tips streichen, in der Begründung „Bestätigungs- und Schutzrollen“ durch „Schutzrollen (Monk, Soldier)“ ersetzen. Monk ab Nacht 2 erklären, Hinweis, dass ein vergifteter Monk nicht schützt.
+  - Alternative mit mehr Abstand: **Empath → Undertaker und Soldier → Monk:** z = +0,41, P13, Jaccard maximal 0,50. Allerdings verliert die Minion-Jagd den Empath, und der Undertaker ist ohnehin die häufigste Rolle (25 von 36). Deshalb ist das nur die zweite Wahl.
+  - Nicht empfohlen: Soldier → Washerwoman oder Ravenkeeper → Washerwoman (jeweils 0,73), Ravenkeeper → Undertaker (0,58, aber dann 0,58 auch zu tb-11-falsche-faehrten und Undertaker-Übergewicht).
+- **Urteil: ÜBERARBEITEN** (Virgin → Monk)
+
+### Feedback zur Heuristik
+- Alle sechs Probetausche (Soldier, Ravenkeeper oder Virgin gegen Monk, Undertaker oder Washerwoman) ergeben exakt z = +0,70 und P13. In diesem Bereich unterscheidet die Heuristik die Townsfolk praktisch nicht. Für die Auswahl entscheidet dann allein die Abwechslung. Das spricht erneut für eine Jaccard-Kennzahl in `coverage` oder `validate` (Warnung ab etwa 0,65 zu Nachbarzahlen gleicher Stufe), sonst erzeugt eine Korrektur unbemerkt den nächsten Klon, wie hier.
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/10-spieler.yaml -v` → 0 Fehler, 0 Warnungen (Hinweis tb-drunk-poisoner bei doppelt-benebelt).
+
+### tb-10-minion-jagd (Mayor → Soldier)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 10 Spieler: 7 TF / 0 OS / 2 M (poisoner, scarletwoman) / 1 D, 0 Traveller – korrekt | data/rules/player-counts.yaml |
+| Bluffs | librarian, undertaker, monk; Alt. washerwoman, mayor – nicht im Spiel | – |
+| Nacht 1 | Poisoner → Investigator → Chef → Empath → FT – korrekt; Soldier/Ravenkeeper/Virgin wachen nicht | regeldetails.md |
+| Soldier: nur vor Dämon sicher, vergiftet ungeschützt, Hinrichtung tötet; gesunder Soldier angegriffen → niemand stirbt (kein Mayor im Spiel) | korrekt | [Soldier](https://wiki.bloodontheclocktower.com/Soldier) |
+| Runde-1-Anmerkung Ravenkeeper „öffentlich überprüfbar“ | behoben („private Info, die die Gruppe nur über seinen Claim erfährt“) | [Ravenkeeper](https://wiki.bloodontheclocktower.com/Ravenkeeper) |
+| Mayor-Reste in watch_out/tips | entfernt | – |
+| Virgin, Scarlet Woman, Imp-Selbstmord | unverändert korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin), [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+| Tipp „Niemand ist gestorben“ ohne Grund | regelkonform (ST nennt keine Ursachen) | [Mayor](https://wiki.bloodontheclocktower.com/Mayor) (Analogie: „without saying how“) |
+
+**Urteil: BESTANDEN.**
+
+### tb-10-doppelt-benebelt (Textkorrekturen)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2 OS: 5 TF / 2 OS (butler, drunk) / 2 M / 1 D – korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| Runde-1-Befund Tipp „niemand kann Outsider bestätigen“ | behoben: „nur der Undertaker kann einen hingerichteten Outsider bestätigen“ – stimmt (kein Librarian/Washerwoman/Ravenkeeper) | [Undertaker](https://wiki.bloodontheclocktower.com/Undertaker) |
+| Runde-1-Befund Drunk/Butler nominiert Virgin | behoben: niemand hingerichtet, Fähigkeit verbraucht | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| Quellen | Virgin, Undertaker ergänzt | – |
+
+**Urteil: BESTANDEN.**

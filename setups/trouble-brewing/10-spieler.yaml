@@ -152,28 +152,30 @@ variants:
   difficulty: einsteiger
   status: entwurf
   characters:
-    townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, virgin, soldier]
+    townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, monk, soldier]
     outsiders: []
     minions: [poisoner, scarletwoman]
     demon: imp
   travellers: {count: 0}
   bluffs:
-    recommended: [librarian, undertaker, monk]
-    alternatives: [washerwoman, mayor]
+    recommended: [librarian, undertaker, mayor]
+    alternatives: [washerwoman, virgin]
     notes: |-
       Der Librarian ist bei 0 Outsidern ein sicherer Bluff – er „lernt“ nur die 0, was niemand widerlegen kann.
-      Undertaker und Monk sind ruhige Rollen ohne Nacht-1-Info, die man nicht sofort belegen muss. Washerwoman
-      als Alternative für einen Minion, der gezielt einen Mitspieler „bestätigen“ will; Mayor für einen
-      Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Slayer bewusst nicht empfohlen.
+      Der Undertaker ist eine ruhige Rolle ohne Nacht-1-Info, die man nicht sofort belegen muss; der Mayor passt
+      zu einem Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Washerwoman als Alternative für einen
+      Minion, der gezielt einen Mitspieler „bestätigen“ will. Virgin nur für mutige Bluffer: Nominiert ein
+      Townsfolk den angeblichen Virgin und niemand stirbt, ist der Bluff aufgeflogen. Slayer bewusst nicht
+      empfohlen.
   rationale: |-
     Lernrunde mit dem Fokus auf die Minions: Investigator (zeigt eine Minion-Rolle), Chef (Paare böser
     Nachbarn) und Empath zeigen in Richtung der beiden Minions, der Fortune Teller sucht den Imp. Weil die
     Scarlet Woman einen Imp-Tod auffängt, lernt die Gruppe, dass auch Minion-Hinrichtungen zählen. Der
-    Poisoner ist die einzige Fehlerquelle (kein Drunk, keine Outsider). Die Virgin kann einen Townsfolk
-    öffentlich bestätigen; der Ravenkeeper liefert bei einem Nachttod eine private Info, die die Gruppe nur über
+    Poisoner ist die einzige Fehlerquelle (kein Drunk, keine Outsider). Der Monk schützt ab Nacht 2 jede Nacht
+    einen anderen Spieler vor dem Imp; der Ravenkeeper liefert bei einem Nachttod eine private Info, die die Gruppe nur über
     seinen Claim erfährt. Der Soldier ist eine einfache, ruhige Rolle: Der Imp kann ihn nachts nicht töten,
-    solange er nicht vergiftet ist. Anders als „Volle Information“: kein Washerwoman/Librarian/Undertaker/Monk,
-    dafür Bestätigungs- und Schutzrollen.
+    solange er nicht vergiftet ist. Anders als „Volle Information“: kein Washerwoman/Librarian/Undertaker,
+    dafür Investigator, Ravenkeeper und Schutzrollen (Monk, Soldier).
     Kein Slayer, kein Saint – das Spiel endet nicht durch einen frühen Glückstreffer.
   storyteller_notes:
     first_night:
@@ -188,23 +190,25 @@ variants:
       davon der Dämon oder der Red Herring ist.
     watch_out:
     - 'Verteilung ohne Modifikator: 7 Townsfolk, 0 Outsider, 2 Minions, 1 Dämon.'
-    - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit, egal wer nominiert – auch wenn sie vergiftet ist.
-      Nur ein nominierender Townsfolk wird sofort hingerichtet; ein Minion oder der Imp löst nichts aus.
+    - Der Monk wacht erst ab Nacht 2 und kann sich nicht selbst schützen. Ist er vergiftet, schützt er nicht – der
+      Imp-Angriff auf sein Ziel wirkt dann normal. Schützt er den Soldier, ändert sich nichts.
     - Der Soldier stirbt nicht durch den Imp; ist er beim Angriff vergiftet, stirbt er normal. Hinrichtungen töten
       ihn immer. Greift der Imp den gesunden Soldier an, stirbt in dieser Nacht niemand.
     - Der Ravenkeeper wacht nur auf, wenn er nachts stirbt; vergiftet darf seine Info falsch sein.
     - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben. Tötet
       sich der Imp selbst, wird ein lebender Minion zum Imp; bei mindestens fünf Lebenden zuerst die Scarlet Woman.
     tips:
-    - Vor dem ersten Tag die Virgin-Regel kurz für alle erklären, damit Neulinge die Bestätigungen einordnen können.
+    - Den Monk ab Nacht 2 vor dem Imp wecken (Nachtreihenfolge) und das Schutz-Zeichen sofort legen; der Schutz
+      gilt nur gegen den Dämon und nur für diese Nacht.
     - Gift-Infos plausibel halten (z. B. Investigator zeigt eine echte Minion-Rolle, aber zwei falsche Spieler),
       damit die Gruppe lernt, Infos gegeneinander abzuwägen.
-    - Eine Nacht ohne Tod (Angriff auf den Soldier) nur mit „Niemand ist gestorben“ ansagen, ohne Hinweis auf den
-      Grund – die Gruppe soll selbst über Soldier- oder Bluff-Claims nachdenken.
+    - Eine Nacht ohne Tod (Angriff auf den Soldier oder auf den vom Monk geschützten Spieler) nur mit „Niemand ist
+      gestorben“ ansagen, ohne Hinweis auf den Grund – die Gruppe soll selbst über Monk-, Soldier- oder Bluff-Claims
+      nachdenken.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Investigator
-  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Monk
   - https://wiki.bloodontheclocktower.com/Soldier
   - https://wiki.bloodontheclocktower.com/Ravenkeeper
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman

@@ -255,7 +255,8 @@ variants:
     - Die Drunk-Undertaker-Rollen plausibel wählen (z. B. eine Rolle, die der Hingerichtete beansprucht hat), damit
       der Fehler im Rückblick erklärbar bleibt.
     - Recluse-Registrierungen dosieren; mit nur fünf Townsfolk wiegt jede Täuschung schwer.
-    - Vor Spielbeginn ansagen, dass jede Hinrichtung endgültig ist, und keine Hinweise geben, wer der Saint ist.
+    - Vor Spielbeginn die Saint-Regel ausdrücklich erklären – eine Hinrichtung des Saint beendet das Spiel sofort
+      mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist; auch der Butler-Meister verrät nichts.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Baron

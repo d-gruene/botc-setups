@@ -27,7 +27,7 @@ Grundlage: Rollenzählung über alle 36 Beutel (18 geprüft + 18 neu) und paarwe
 - Die Paare gleicher Schwierigkeit innerhalb einer Spielerzahl sind fast überall eigenständig (Jaccard ≤ 0,38). Ausnahme ist tb-13-totenwache ↔ tb-13-einsteiger (0,60), das ist bei 13 strukturell bedingt. Die von den Designern gemeldeten knappen Abstände (tb-08-letzte-kugel, tb-09-bollwerk) betreffen nur die Kennzahlen, nicht die Rollen (0,27 bzw. 0,07).
 
 ### Aufträge an den Designer (Block)
-- Pflicht: die drei ÜBERARBEITEN-Varianten (tb-09-doppelte-krone, tb-10-minion-jagd, tb-11-falsche-faehrten). Zusammen bauen sie die Cluster 1 und 3 und das Mayor-Übergewicht bei 10 ab.
+- Pflicht: die drei ÜBERARBEITEN-Varianten (tb-09-vertauschte-masken (vormals tb-09-doppelte-krone), tb-10-minion-jagd, tb-11-falsche-faehrten). Zusammen bauen sie die Cluster 1 und 3 und das Mayor-Übergewicht bei 10 ab.
 - Empfohlen: tb-10-doppelt-benebelt `drunk_as: washerwoman`, tb-12-armenhaus `drunk_as: washerwoman` (alternativ eine andere bisher ungenutzte Scheinrolle). Probeweise ist z jeweils unverändert. Titel von tb-08-baron-und-gefolge und tb-12-ohne-gift ändern.
 - Für künftige Blöcke: Soldier und Ravenkeeper als Drunk-Scheinrolle sowie Experten-Ideen ohne Baron gezielt einplanen.
 

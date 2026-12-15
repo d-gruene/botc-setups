@@ -270,7 +270,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Saint
   metrics: {balance_z: 0.56, complexity_pct: 59}
-- id: tb-09-doppelte-krone
+- id: tb-09-vertauschte-masken
   title: Vertauschte Masken
   difficulty: experte
   status: entwurf
@@ -318,8 +318,8 @@ variants:
     - Die erste Nominierung der Virgin verbraucht ihre Fähigkeit; nur ein nominierender Townsfolk wird sofort hingerichtet.
       Nominiert der Spy sie, darf er als Townsfolk registrieren und wird dann hingerichtet – er wirkt dabei gut.
       Nominiert der Recluse sie, passiert nichts.
-    - Tötet sich der Imp selbst, wird der Spy als einziger Minion zum Imp – unabhängig von der Zahl der Lebenden.
-      Ihn sofort wecken und informieren; ab dann sieht er kein Grimoire mehr.
+    - Tötet sich der Imp selbst, wird der Spy zum Imp, sofern er lebt – unabhängig von der Zahl der Lebenden. Ihn
+      sofort wecken und informieren; ab dann sieht er kein Grimoire mehr.
     - Würde der Mayor nachts sterben, darf der Storyteller einen anderen Spieler sterben lassen; der Mayor überlebt
       dann. Drei Lebende und keine Hinrichtung an diesem Tag bedeuten Sieg für Gut.
     - Der Ravenkeeper wacht nur bei einem Nachttod auf. Zeigt er auf den Recluse, darf dieser als Minion- oder Dämon-Rolle
@@ -332,6 +332,8 @@ variants:
     - Die Saint-Regel vor Spielbeginn deutlich erklären, damit eine Saint-Niederlage nicht als Willkür empfunden
       wird.
     - Den Spy jede Nacht mit festem Zeitlimit ins Grimoire schauen lassen, damit die Nacht nicht stockt.
+    - Mit einem Saint-Claim des Spy rechnen – mit Grimoire-Wissen ist das der stärkste Zug für Böse. Nicht eingreifen
+      und keinen Hinweis geben, welcher Saint-Claim echt ist; die Saint-Regel muss vorab klar erklärt sein.
   acknowledged_lints:
   - id: tb-spy-saint
     reason: Bewusst gewählt (Vorschlag der Balance-Kritik) – Spy statt Scarlet Woman bringt den Experten-Druck,

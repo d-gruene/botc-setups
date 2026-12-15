@@ -254,7 +254,9 @@ variants:
       eine Erklärung haben.
     - Den Spy das Grimoire in Ruhe ansehen lassen, aber Zeitlimit setzen, damit die Nacht flüssig bleibt.
     - Springt die Scarlet Woman zum Imp, nichts ankündigen – nach der Hinrichtung des Imp nur verkünden, dass das
-      Spiel weitergeht, ohne Grund.
+      Spiel weitergeht, ohne Grund. In der folgenden Nacht die neue Imp wecken und ihr „Du bist“ und das Imp-Token
+      zeigen (Wiki Scarlet Woman). Springt sie nachts durch einen Imp-Selbstmord, sofort wecken und informieren;
+      in dieser Nacht handelt sie noch nicht als Imp (Wiki Imp).
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Spy
@@ -263,6 +265,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Soldier
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://wiki.bloodontheclocktower.com/Fortune_Teller
+  - https://wiki.bloodontheclocktower.com/Imp
   metrics: {balance_z: 0.69, complexity_pct: 40}
 - id: tb-11-heiliger-unter-verdacht
   title: Heiliger unter Verdacht
@@ -306,8 +309,8 @@ variants:
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
     - Tötet sich der Imp selbst, wird ein lebender Minion (Baron oder Poisoner) zum Imp.
     tips:
-    - Die Saint-Hinrichtung ist ein harter Spielabbruch – vorher klar ansagen, dass jede Hinrichtung endgültig ist,
-      und keine Hinweise geben, wer der Saint ist.
+    - Die Saint-Regel vor Spielbeginn ausdrücklich erklären – wird ein gesunder Saint hingerichtet, endet das Spiel
+      sofort mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist.
     - Recluse-Registrierungen so dosieren, dass Gut den Recluse nicht allein wegen einer Info hinrichtet; sonst
       kippt das ohnehin böse-lastige Setup weiter.
     - Ist der Saint vergiftet und wird hingerichtet, nur den Tod verkünden – nicht erklären, warum das Spiel weitergeht.

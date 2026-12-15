@@ -156,3 +156,53 @@ Korrektur: Satz in `rationale` präzisieren, z. B. „Investigator, Chef, Librar
 | „anders als Des Barons Gefolge: kein Spy, kein Drunk“ | stimmt | – |
 
 Anmerkung: Tipp „vorher klar ansagen, dass jede Hinrichtung endgültig ist“ hat keinen Regelgehalt (Hinrichtungen sind immer endgültig) – streichen oder durch „Saint-Regel vor Spielbeginn erklären“ ersetzen (optional).
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc score ../setups/trouble-brewing/11-spieler.yaml` → tb-11-falsche-faehrten z = +0,69, P40.
+
+### tb-11-falsche-faehrten (fortgeschritten) – z = +0,69, P40
+- **Korrektur umgesetzt:** Scarlet Woman statt Poisoner, Soldier statt Slayer. Begründung (Fortune Teller nur gegen Recluse und Red Herring, wie vom Regelprüfer gefordert), Nacht 1, watch_out (Scarlet Woman ab 5 Lebenden, Imp-Selbstmord) und Bluffs sind konsistent. Es gibt keine Gift- oder Slayer-Reste außer dem gewollten Slayer-Bluff.
+- **Böse optimal:** Der Spy liest Soldier, Virgin und Librarian. Der Imp meidet den Soldier und tötet in Nacht 2 den Fortune Teller oder Undertaker. Der Spy registriert gegenüber Investigator und Chef als gut, der Recluse zieht den Verdacht auf sich. Wird der Imp früh hingerichtet, übernimmt die Scarlet Woman. **Gut optimal:** Librarian, Investigator, Chef und Fortune Teller geben in Nacht 1 viel echte Info. Ohne Gift ist jede Abweichung durch Spy oder Recluse erklärbar und damit rechnerisch auflösbar. Ich sehe Gut leicht vorn, wie die Heuristik. Für fortgeschritten passt das.
+- **Schwachstelle:** Gegen einen Spy ist der Soldier fast wirkungslos (Hinweis tb-spy-soldier), weil der Imp ihn einfach meidet. Gut hat damit faktisch sechs aktive Townsfolk. Der Soldier ist nur dann etwas wert, wenn er sich spät outet und als halbwegs vertrauenswürdig gilt. Die Begründung sagt das ehrlich. Ich habe den Tausch in Runde 1 selbst vorgeschlagen und halte ihn trotzdem für vertretbar, weil er den Beutel ins Profil bringt und den Cluster aufbricht.
+- **Cluster aufgelöst:** Jaccard zu tb-12-schattenspiel sinkt von 0,62 auf 0,40, zu tb-10-showdown deutlich. Neu höchster Wert: 0,50 zu tb-12-einsteiger (andere Stufe, gemeinsamer Kern Librarian/Investigator/Fortune Teller/Undertaker/Virgin/Recluse/Scarlet Woman). Dazu 0,46 zu tb-10-minion-jagd und tb-10-baron-und-spion. Alles im üblichen Rahmen des Blocks, kein Klon.
+- **Urteil: OK MIT ANMERKUNGEN**
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/11-spieler.yaml -v` → 0 Fehler, 0 Warnungen (Hinweis tb-spy-soldier bei falsche-faehrten).
+
+### tb-11-falsche-faehrten (Poisoner → Scarlet Woman, Slayer → Soldier)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 11 Spieler: 7 TF / 1 OS (recluse) / 2 M (scarletwoman, spy) / 1 D, 0 Traveller – korrekt | data/rules/player-counts.yaml |
+| Bluffs | empath, monk, ravenkeeper; Alt. slayer, washerwoman – nicht im Spiel | – |
+| Slayer-Bluff „wirkungsloser Schuss sieht aus wie Fehlschuss“ | korrekt (Fehlschuss = nichts passiert) | [Slayer](https://wiki.bloodontheclocktower.com/Slayer) |
+| Nacht 1 | Minion-Info → Dämon-Info → Librarian → Investigator → Chef → FT → Spy – korrekt; Poisoner-Zeile entfernt | regeldetails.md |
+| rationale: Inv/Chef/Undertaker gegen Spy+Recluse, Librarian gegen Spy, FT nur Recluse/Red Herring | korrekt – Runde-1-Befund behoben | [Spy](https://wiki.bloodontheclocktower.com/Spy), [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
+| „Alle Fähigkeiten von Gut wirken“ | korrekt (kein Poisoner, kein Drunk) | – |
+| Soldier ohne Gift immer sicher vor Imp; Hinrichtung tötet; Angriff → niemand stirbt (kein Mayor) | korrekt | [Soldier](https://wiki.bloodontheclocktower.com/Soldier) |
+| Scarlet Woman ≥5 unmittelbar vorher, Traveller zählen nicht | korrekt | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) („Travellers do not count as players …“) |
+| Imp-Selbstmord: lebender Minion, bei ≥5 zuerst SW | korrekt | [Imp](https://wiki.bloodontheclocktower.com/Imp), regeldetails.md |
+| Tipp „nichts ankündigen, nur verkünden, dass das Spiel weitergeht, ohne Grund“ | regelkonform („continues as if nothing happened“) | [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman) |
+| Virgin/Spy, Virgin/Recluse, Undertaker | korrekt | [Virgin](https://wiki.bloodontheclocktower.com/Virgin) |
+| „Kein Drunk, kein Mayor, kein Poisoner: anders als Die Bürgermeisterwahl“ | stimmt (dort Drunk, Mayor, Poisoner) | 11-spieler.yaml |
+
+Optionale Anmerkung: Im SW-Tipp könnte ergänzt werden, dass die neue Imp in derselben Nacht geweckt wird (YOU ARE + Imp-Token) – [Scarlet Woman](https://wiki.bloodontheclocktower.com/Scarlet_Woman), How to Run.
+
+**Urteil: BESTANDEN.**
+
+### tb-11-heiliger-unter-verdacht (Bluff-Hinweis)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Neuer Satz „Drunk-Claim sinnlos, weil der echte Drunk seine Rolle nicht kennt“ | korrekt; Drunk zudem nicht im Spiel und nie als Bluff zulässig | [Drunk](https://wiki.bloodontheclocktower.com/Drunk), regeldetails.md |
+| Verteilung | Baron +2 OS: 5/3/2/1 – unverändert korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| Runde-1-Anmerkung „jede Hinrichtung endgültig“ | nicht umgesetzt (optional, kein Regelfehler) | – |
+
+**Urteil: BESTANDEN.**

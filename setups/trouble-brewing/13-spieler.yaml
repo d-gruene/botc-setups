@@ -197,10 +197,12 @@ variants:
     tips:
     - Neulingen am ersten Tag erklären, dass Undertaker und Ravenkeeper erst später Infos bekommen – das hält sie
       im Gespräch, auch wenn Nacht 1 für sie leer bleibt.
-    - Für Storyteller, die zum ersten Mal leiten - die Mayor-Umleitung ist eine Kann-Regel. Greift der Imp den Mayor
+    - Für Storyteller, die zum ersten Mal leiten – die Mayor-Umleitung ist eine Kann-Regel. Greift der Imp den Mayor
       an, im Zweifel den Angriff normal wirken lassen. Wer umleiten will, entscheidet das vor dem Spiel grundsätzlich
       (z. B. nur in den letzten Nächten, um das Mayor-Finale zu ermöglichen) und behandelt das neue Opfer wie einen
-      normalen Nachttod - stirbt so der Ravenkeeper, wacht er auf. Nie ansagen, dass umgeleitet wurde.
+      normalen Nachttod – stirbt so der Ravenkeeper, wacht er auf. Wählt der Storyteller als Ersatzopfer einen vom
+      Monk geschützten Spieler oder einen Toten, stirbt in dieser Nacht niemand (Wiki Mayor; einen Soldier gibt
+      es hier nicht). Weder die Umleitung noch diese eigene Vorab-Regel ansagen.
     - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
   acknowledged_lints:
   - id: P-COMPLEXITY

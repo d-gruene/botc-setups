@@ -193,3 +193,27 @@ Basisverteilung 8 Spieler: 5 TF / 1 OS / 1 M / 1 D (Wiki „Setup“). Traveller
 | Recluse für Chef/FT/Undertaker | korrekt | [Recluse](https://wiki.bloodontheclocktower.com/Recluse) |
 | Undertaker sieht hingerichteten Drunk als Drunk | korrekt | [Drunk](https://wiki.bloodontheclocktower.com/Drunk) |
 | Imp-Selbstmord → Baron wird Imp | korrekt | [Imp](https://wiki.bloodontheclocktower.com/Imp) |
+
+
+# Ergänzung 2026-12-15: Runde 2
+
+## Balance-Kritik (Ergänzung, Runde 2)
+
+### tb-08-baron-und-gefolge – Titel „Zählappell“
+- Der Titel trifft den Kern (Baron verschiebt die Outsider-Zahl, Gut muss Claims zählen) und unterscheidet sich klar von „Des Barons Gefolge“ (11) und „Gift und Gefolge“ (13). Die ID enthält weiterhin „gefolge“, nur kosmetisch.
+- **Urteil: OK**
+
+
+## Regelprüfung (Ergänzung, Runde 2)
+
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/08-spieler.yaml -v` → 0 Fehler, 0 Warnungen.
+
+### tb-08-baron-und-gefolge – Zählappell
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Änderung | nur `title` („Der Baron und sein Gefolge“ → „Zählappell“) | `git show 5bce5f0 -- setups/` |
+| Verteilung | 8 Spieler 5/1/1/1, Baron +2 OS → 3 TF / 3 OS / 1 M / 1 D, 0 Traveller – unverändert korrekt | [Baron](https://wiki.bloodontheclocktower.com/Baron) |
+| Übrige Inhalte | unverändert gegenüber Runde 1 (BESTANDEN) | reviews/trouble-brewing/08-spieler.md |
+
+**Urteil: BESTANDEN.**
