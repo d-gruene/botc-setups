@@ -51,7 +51,7 @@ cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlunge
 | `data/scripts/<skript>/script.en.yaml` | englische Rollen-Zusammenfassungen (Begleitdatei) |
 | `data/icons.yaml` | Token-Bild-URLs aus dem offiziellen Wiki (generiert; Bilder liegen nicht im Repo) |
 | `knowledge/` | recherchierte Empfehlungen mit Quellen + eigene Überlegungen |
-| `setups/<skript>/<NN>-spieler.yaml` | Ergebnisse: 2–3 Varianten je Spielerzahl |
+| `setups/<skript>/<NN>-spieler.yaml` | Ergebnisse: 2–6 Varianten je Spielerzahl (Standard 3) |
 | `setups/<skript>/<NN>-spieler.en.yaml` | englische Freitexte je Variante (Agent `uebersetzer`, Fingerabdruck `src`) |
 | `reviews/<skript>/<NN>-spieler.md` | Prüfberichte von Regel-Prüfer und Balance-Kritiker |
 | `simulations/` | Berichte der (optionalen) KI-Simulation |

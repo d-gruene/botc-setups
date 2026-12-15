@@ -1,7 +1,7 @@
 # botc-setups
 
 KI-gestützte, regelgeprüfte Setups für **Blood on the Clocktower** – aktuell für *Trouble Brewing* und
-*Bad Moon Rising*, jeweils für 6 bis 20 Spieler in 2–3 Varianten (Einsteiger / Fortgeschritten / Experte).
+*Bad Moon Rising*, jeweils für 6 bis 20 Spieler in 2–6 Varianten (Einsteiger / Fortgeschritten / Experte).
 Erweiterbar auf weitere Skripte.
 
 **Fertige Setups:** https://d-gruene.github.io/botc-setups/ (nur Inhalte aus `main`)
@@ -12,7 +12,7 @@ Erweiterbar auf weitere Skripte.
 Recherche (knowledge/)  ──►  Kandidatensuche (botc candidates, deterministisch)
                                    │
                                    ▼
-                       setup-designer (KI) schreibt 2–3 Varianten + Texte
+                       setup-designer (KI) schreibt 2–6 Varianten + Texte
                                    │
                                    ▼
           Regel-Engine (botc validate): Verteilung, Baron/Godfather, Drunk/Lunatic,

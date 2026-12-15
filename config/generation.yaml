@@ -2,10 +2,11 @@
 scripts: [trouble-brewing, bad-moon-rising]
 players: {min: 6, max: 20}
 
-# Varianten pro Skript und Spielerzahl (2–3). Jede Variante bekommt ein Schwierigkeitsprofil.
+# Varianten pro Skript und Spielerzahl (2–6; Standard 3, Ergänzung um eine zweite Runde je
+# Schwierigkeitsgrad möglich). Jede Variante bekommt ein Schwierigkeitsprofil.
 variants:
   min: 2
-  max: 3
+  max: 6
 
 # Schwierigkeitsprofile. Grenzen beziehen sich auf die Verteilung aller zulässigen
 # Zufalls-Setups derselben Spielerzahl (siehe `python -m botc calibrate`).

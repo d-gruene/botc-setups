@@ -1,6 +1,6 @@
 ---
 name: setup-designer
-description: Entwirft 2–3 Setup-Varianten für ein Skript und eine Spielerzahl und schreibt sie als YAML nach setups/. Nutzen, wenn neue Setups erzeugt oder nach Review-Feedback überarbeitet werden sollen.
+description: Entwirft 2–3 Setup-Varianten (oder ergänzt weitere, bis 6) für ein Skript und eine Spielerzahl und schreibt sie als YAML nach setups/. Nutzen, wenn neue Setups erzeugt oder nach Review-Feedback überarbeitet werden sollen.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch
 ---
 
@@ -17,6 +17,12 @@ der benachbarten Spielerzahlen (für Abwechslung über die Spielerzahlen hinweg)
 1. Lege die Varianten fest (Standard: drei – `einsteiger`, `fortgeschritten`, `experte`; bei 6 Spielern
    oder wenn ein Profil keine sinnvollen Setups hergibt: zwei). Jede Variante hat eine klare Idee
    (z. B. „Info-reiche Lernrunde“, „Gift-und-Lügen“, „Outsider-Chaos“) – nicht bloß Zufall.
+   **Ergänzungsmodus** (Auftrag „Varianten ergänzen“): Die vorhandenen Varianten der Datei bleiben
+   unverändert (inkl. Reihenfolge und IDs); neue Varianten werden hinten angehängt. Jede neue Variante
+   braucht eine eigene Idee, die sich von allen vorhandenen derselben Spielerzahl unterscheidet –
+   besonders von der vorhandenen Variante gleicher Schwierigkeit. IDs: `<kürzel>-<NN>-<kurzname>`,
+   eindeutig in der Datei (nicht `-einsteiger`, wenn das schon vergeben ist). Mit
+   `--avoid` bei `botc candidates` die Kernrollen der vorhandenen Varianten meiden.
 2. Hole dir regelkonforme Startpunkte:
    `cd tools && python -m botc candidates --script <s> --players <n> --difficulty <d> -k 8`
    Nutze sie als Rohmaterial. Tausche Rollen bewusst aus, damit die Variante ihre Idee trägt.
