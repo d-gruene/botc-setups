@@ -1,0 +1,138 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 7
+variants:
+- id: bmr-07-einsteiger
+  title: Der Hof des Narren
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [grandmother, chambermaid, courtier, minstrel, fool]
+    outsiders: []
+    minions: [assassin]
+    demon: zombuul
+  travellers: {count: 0}
+  bluffs:
+    recommended: [gambler, professor, tealady]
+    alternatives: [pacifist]
+    notes: Gambler und Professor sind schwer zu widerlegen; Tea Lady erklärt Nächte ohne Tod in der Nachbarschaft.
+      Pacifist als passive Alternative.
+  rationale: |-
+    Ein zugänglicher BMR-Einstieg: Der Zombuul tötet nur nach Tagen ohne Tod, Courtier und Minstrel geben Gut
+    zwei Wege, böse Fähigkeiten auszuschalten, der Fool überlebt seinen ersten Tod. Grandmother und Chambermaid
+    liefern Infos. Der Assassin ist der einmalige Schockmoment für Böse.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
+      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Courtier macht einmal pro Spiel eine Rolle für drei Nächte und drei Tage betrunken.
+    - 'Minstrel: Stirbt ein Minion durch Hinrichtung, sind alle anderen Spieler (außer Travellern) bis zur Abenddämmerung
+      des nächsten Tages betrunken.'
+    - Der Fool stirbt beim ersten Mal nicht.
+    - Tötet der Dämon den Enkel der Grandmother, stirbt sie mit.
+    tips:
+    - Den scheinbaren Tod des Zombuul wie einen echten Tod verkünden.
+    - Courtier und Minstrel vor Spielbeginn kurz erklären – sie sind die Trümpfe von Gut.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Zombuul
+  - https://wiki.bloodontheclocktower.com/Assassin
+  - https://wiki.bloodontheclocktower.com/Courtier
+  metrics: {balance_z: 0.41, complexity_pct: 25}
+- id: bmr-07-patenonkel
+  title: Der Pate und das Kesselflickerkind
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [sailor, courtier, minstrel, tealady]
+    outsiders: [tinker]
+    minions: [godfather]
+    demon: po
+  travellers: {count: 0}
+  bluffs:
+    recommended: [innkeeper, gambler, fool]
+    alternatives: [chambermaid]
+    notes: Innkeeper und Fool erklären Nächte ohne Tod, Gambler ist schwer zu widerlegen. Chambermaid als Alternative
+      für einen Po, der Zahlen erfinden will.
+  rationale: |-
+    Bei 7 Spielern gibt es normalerweise keinen Outsider; der Godfather bringt einen Tinker ins Spiel – stirbt der
+    tagsüber, darf der Godfather nachts töten. Der Po kann aufladen und dann drei Spieler auf einmal töten. Sailor,
+    Tea Lady und Courtier halten dagegen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 4 Townsfolk, 1 Outsider, 1 Minion, 1 Dämon.'
+    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
+      – höchstens einen pro Nacht.'
+    - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
+    - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
+    - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
+    tips:
+    - Den Tinker nicht tagsüber sterben lassen, nur um dem Godfather einen Kill zu schenken.
+    - Nächte, in denen der Po niemanden wählt, als ruhige Nächte verkünden – kein Hinweis auf das Aufladen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Godfather
+  - https://wiki.bloodontheclocktower.com/Po
+  - https://wiki.bloodontheclocktower.com/Tinker
+  metrics: {balance_z: 0.06, complexity_pct: 55}
+- id: bmr-07-puppenspieler
+  title: Der Puppenspieler
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [exorcist, innkeeper, gambler, gossip, professor]
+    outsiders: []
+    minions: [mastermind]
+    demon: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: [sailor, tealady, fool]
+    alternatives: [chambermaid]
+    notes: Sailor, Tea Lady und Fool erklären ausbleibende Tode. Chambermaid für einen Pukka, der jede Nacht Zahlen
+      erfinden will.
+  rationale: |-
+    Der Pukka vergiftet jede Nacht und tötet verzögert – Infos sind ständig unsicher. Der Exorcist kann ihn
+    blockieren, der Innkeeper schützt, Gambler und Gossip gehen Risiken für Infos ein. Der Mastermind macht die
+    Hinrichtung des Dämons nur zum Zwischenschritt.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
+    watch_out:
+    - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
+      niemand.
+    - Der Exorcist wählt ab Nacht 2 jede Nacht einen anderen Spieler als zuvor; ist es der Dämon, wacht dieser nicht
+      auf und erfährt, wer der Exorcist ist.
+    - 'Innkeeper: zwei gewählte Spieler können in dieser Nacht nicht sterben, einer davon ist bis zur Abenddämmerung
+      betrunken.'
+    - 'Gossip: Ist seine öffentliche Aussage wahr, stirbt in der Nacht ein Spieler (Storyteller wählt).'
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    tips:
+    - Pukka-Interaktionen vorher im Almanach nachlesen.
+    - Gossip-Aussagen genau notieren – sie lösen nur aus, wenn sie wahr sind.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Pukka
+  - https://wiki.bloodontheclocktower.com/Exorcist
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  metrics: {balance_z: 0.58, complexity_pct: 81}
