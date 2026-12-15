@@ -97,6 +97,13 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - Bureaucrat und Thief wachen jede Nacht auf, auch in Nacht 1.
   [Travellers](https://wiki.bloodontheclocktower.com/Travellers)
 - Ein Saint-Bluff schreckt nur ab – er schützt nicht vor Hinrichtung.
+- Eine offizielle Empfehlungsliste für Traveller gibt das Wiki nur für Trouble Brewing; für Bad Moon Rising
+  sind Apprentice, Matron, Judge, Bishop, Voudon „die Traveller der Edition“.
+- Gesinnung laut Wiki: ein Traveller fast immer gut, bei 3–5 Travellern „einen, manchmal zwei“ böse –
+  `evil_max: 0` ab drei Travellern begründen.
+- Der Apprentice wacht in **seiner** ersten Nacht (Traveller können später einsteigen).
+- Der Devil's Advocate kann den Zombuul nicht wählen, solange dieser als tot registriert.
+- Die Ziele des Lunatic sind nicht öffentlich und wirken nicht; `lunatic_as` darf ein anderer Dämon sein.
 
 ## Allgemein
 - Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**; bei 5–6 Spielern kennen sich
