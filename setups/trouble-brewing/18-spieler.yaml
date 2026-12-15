@@ -1,0 +1,172 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 18
+variants:
+- id: tb-18-einsteiger
+  title: Wache Nächte
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier, mayor]
+    outsiders: [butler, drunk]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: investigator
+  travellers:
+    count: 3
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
+    evil_max: 0
+    notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
+  bluffs:
+    recommended: [librarian, saint, virgin]
+    notes: 'Librarian lässt sich glaubwürdig erfinden. Ein Saint-Bluff schreckt vor einer Hinrichtung ab. Virgin
+      ist mutig: Nominiert ein echter Townsfolk sie, passiert nichts – der Bluff fliegt auf, außer der Imp behauptet,
+      vergiftet gewesen zu sein. Investigator ist die Scheinrolle des Drunk.'
+  rationale: |-
+    Viele Rollen, die nachts aufwachen, und ein Drunk, der sich für den Investigator hält. Mayor, Monk und
+    Soldier geben Gut Schutz im Endspiel. Drei Traveller machen die Runde lebendig.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Investigator zu sein; wie Investigator wecken, Info darf falsch sein.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren (nie als Dämon) – nur gegenüber Rollen im Spiel.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler
+      (Traveller zählen nicht), greift zuerst die Scarlet Woman.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
+    tips:
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Setup
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  metrics: {balance_z: 1.01, complexity_pct: 34}
+- id: tb-18-jaeger-und-gejagte
+  title: Jäger und Gejagte
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [librarian, investigator, chef, undertaker, monk, ravenkeeper, virgin, slayer, mayor]
+    outsiders: [recluse, drunk]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: empath
+  travellers:
+    count: 3
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
+    evil_max: 1
+    notes: 'Alle fünf empfohlenen Traveller passen. Der Storyteller legt die Gesinnung fest; eher gut, damit Böse
+      keine zusätzlichen Stimmen bekommt. Richtwert: höchstens 1 böse(r) Traveller.'
+  bluffs:
+    recommended: [washerwoman, soldier, butler]
+    alternatives: [fortuneteller]
+    notes: Washerwoman und Soldier sind unauffällig, Butler ein plausibler Outsider-Bluff. Fortune Teller nur mit
+      Hilfe des Spy. Empath ist die Scheinrolle des Drunk.
+  rationale: |-
+    Ein Drunk hält sich für den Empath. Gut hat starke Startinfos und den Undertaker, dazu Slayer, Virgin und
+    Mayor für das Endspiel. Der Spy kennt alle Werkzeuge – Gut muss schneller sein als die Fehlinformation.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Drunk - glaubt, Empath zu sein; wie Empath wecken, Info darf falsch sein.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Empath geweckt; seine Zahlen dürfen falsch sein.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem; ein Drunk-Slayer scheitert immer.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
+    tips:
+    - Drunk-Infos in sich stimmig halten.
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Setup
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  metrics: {balance_z: 0.02, complexity_pct: 77}
+- id: tb-18-festsaal
+  title: Der Festsaal
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, chef, empath, fortuneteller, undertaker, virgin, mayor]
+    outsiders: [butler, drunk, recluse, saint]
+    minions: [baron, poisoner, scarletwoman]
+    demon: imp
+  drunk_as: soldier
+  travellers:
+    count: 3
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
+    evil_max: 1
+    notes: 'Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Böse Traveller
+      nur sparsam – jede böse Stimme verschiebt die Balance. Richtwert: höchstens 1 böse(r) Traveller. Ein böser
+      Gunslinger oder Thief verschiebt das Endspiel zusätzlich zu Böse.'
+  bluffs:
+    recommended: [washerwoman, monk, ravenkeeper]
+    alternatives: [librarian]
+    notes: Washerwoman, Monk und Ravenkeeper sind schwer zu widerlegen; Librarian als Alternative bei vier Outsidern.
+      Soldier ist die Scheinrolle des Drunk.
+  rationale: |-
+    Mit dem Baron (+2) sind alle vier Outsider im Spiel: Butler, Recluse, Saint und ein Drunk. Gut hat nur
+    sieben Townsfolk und muss den Saint schützen; Poisoner und Scarlet Woman machen Böse robust. Die Traveller
+    bringen zusätzliche Stimmen und Unruhe ins Endspiel.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider – im 15er-Kern 7 Townsfolk, 4 Outsider, 3 Minions, 1 Dämon.'
+    - Der Drunk hält sich für den Soldier und ist nicht vor dem Dämon geschützt.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort
+      hingerichtet.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
+    tips:
+    - Vier Outsider-Sonderregeln vor Spielbeginn allgemein erklären.
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Setup
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Saint
+  metrics: {balance_z: -0.98, complexity_pct: 77}
