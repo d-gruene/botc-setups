@@ -9,6 +9,7 @@
   calibrate [skript…]      Vergleichsverteilung (data/scripts/<id>/calibration.json) neu berechnen
   coverage                 Welche Skript/Spielerzahl-Kombinationen fehlen noch?
   site --out DIR           statische Webseite (GitHub Pages) erzeugen
+  fetch-assets [--lang de] Rollennamen-Übersetzung und Token-Bild-URLs aus offiziellen Quellen abrufen
 """
 from __future__ import annotations
 
@@ -133,6 +134,16 @@ def cmd_site(args) -> int:
     return 0
 
 
+def cmd_fetch_assets(args) -> int:
+    from .assets import fetch
+    missing, counts = fetch(args.lang)
+    print(f"{counts['names']} Namen ({args.lang}), {counts['icons']} Bild-URLs abgerufen")
+    for k, v in missing.items():
+        if v:
+            print(f"  {k}: {', '.join(v)}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="botc")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -148,6 +159,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("calibrate"); p.add_argument("scripts", nargs="*"); p.set_defaults(f=cmd_calibrate)
     p = sub.add_parser("coverage"); p.set_defaults(f=cmd_coverage)
     p = sub.add_parser("site"); p.add_argument("--out", default="_site"); p.set_defaults(f=cmd_site)
+    p = sub.add_parser("fetch-assets"); p.add_argument("--lang", default="de"); p.set_defaults(f=cmd_fetch_assets)
     args = ap.parse_args(argv)
     return args.f(args)
 

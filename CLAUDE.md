@@ -2,7 +2,8 @@
 
 Dieses Repository erzeugt, prüft und versioniert Setups (Rollen-Beutel) für *Blood on the Clocktower*.
 Sprache für Inhalte, Commits und PRs: **Deutsch**. Rollennamen bleiben **englisch** (offizielle Namen),
-IDs sind die Kleinbuchstaben-IDs aus `data/scripts/<skript>/script.yaml`.
+IDs sind die Kleinbuchstaben-IDs aus `data/scripts/<skript>/script.yaml`. Deutsche Rollennamen gibt es nur in der
+Anzeige der Webseite (`data/i18n/de.yaml`, aus dem offiziellen Übersetzungsportal abgerufen, nie von Hand pflegen).
 
 ## Grundsätze
 
@@ -29,6 +30,8 @@ python -m botc candidates --script trouble-brewing --players 9 --difficulty eins
 python -m botc fmt [pfad]               # Metriken eintragen + kanonisch formatieren
 python -m botc coverage                 # Was fehlt noch?
 python -m botc calibrate && python -m botc fmt ../setups ../tests/fixtures   # nach Änderung von Gewichten/Lints
+python -m botc site --out ../_site     # Webseite lokal bauen (offline)
+python -m botc fetch-assets             # nach neuen Rollen: deutsche Namen + Token-Bild-URLs abrufen (Netz)
 cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlungen
 ```
 
@@ -40,6 +43,8 @@ cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlunge
 | `data/scripts/<skript>/script.yaml` | Rollen, Teams, Setup-Modifikatoren, Gewichte |
 | `data/scripts/<skript>/lints.yaml` | skriptspezifische Prüfregeln (error/warning/hint) |
 | `data/scripts/<skript>/calibration.json` | Vergleichsverteilung (generiert) |
+| `data/i18n/de.yaml` | deutsche Rollennamen (offizielles Übersetzungsportal, generiert) |
+| `data/icons.yaml` | Token-Bild-URLs aus dem offiziellen Wiki (generiert; Bilder liegen nicht im Repo) |
 | `knowledge/` | recherchierte Empfehlungen mit Quellen + eigene Überlegungen |
 | `setups/<skript>/<NN>-spieler.yaml` | Ergebnisse: 2–3 Varianten je Spielerzahl |
 | `reviews/<skript>/<NN>-spieler.md` | Prüfberichte von Regel-Prüfer und Balance-Kritiker |
