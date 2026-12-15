@@ -140,6 +140,7 @@ variants:
     - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
     - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
     - 'Chambermaid: zählt, wie viele der zwei Gewählten heute Nacht durch ihre eigene Fähigkeit aufgewacht sind.'
+    - 'Der Lunatic hält sich für den Zombuul: nur in Nächten nach einem Tag ohne Tod wecken.'
     tips:
     - Lunatic und echten Dämon getrennt im Grimoire führen; Ziele des Lunatic markieren.
     - Der Lunatic bekommt in Nacht 1 eigene „Minions“ und drei Bluffs – vorher festlegen.
