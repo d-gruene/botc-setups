@@ -145,3 +145,200 @@ variants:
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Drunk
   metrics: {balance_z: -1.27, complexity_pct: 94}
+- id: tb-13-totenwache
+  title: Totenwache
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [chef, investigator, empath, fortuneteller, undertaker, monk, ravenkeeper, virgin, mayor]
+    outsiders: []
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, librarian, soldier]
+    alternatives: [slayer]
+    notes: Washerwoman und Librarian sind Nacht-1-Infos, die der Spy mit Grimoire-Wissen stimmig machen kann; beim
+      Librarian ist die 0 die glaubwürdige Antwort, weil keine Outsider im Spiel sind. Soldier erklärt Nächte, in
+      denen der Bluffende nicht angegriffen wird. Slayer nur als mutige Alternative – ein „gescheiterter“ Schuss
+      ist leicht vorzutäuschen, wird aber schnell hinterfragt.
+  rationale: |-
+    Lernrunde, in der die Infos nicht in Nacht 1 abgeladen werden, sondern mit jedem Tod wachsen: Empath und
+    Fortune Teller jede Nacht, Undertaker nach jeder Hinrichtung, Ravenkeeper bei seinem Nachttod, der Monk ab
+    Nacht 2. Nur Chef und Investigator sind reine Startinfos. Anders als „Die große Ratsversammlung“ (Washerwoman,
+    Librarian, Investigator, Chef, Soldier) liegt der Schwerpunkt also auf laufender Info und Schutz; der bei 0
+    Outsidern fast leere Librarian fällt weg. Virgin und Mayor geben Bestätigung und ein Endspiel-Ziel, ohne das
+    Spiel früh zu beenden. Böse hält mit allen drei Nicht-Baron-Minions dagegen: Der Poisoner verfälscht gezielt
+    eine laufende Info, der Spy kennt Ravenkeeper und Monk und liefert dem Imp passende Bluffs, die Scarlet Woman
+    fängt einen frühen Imp-Treffer ab. Die Heuristik sieht Gut leicht vorn – für eine Lernrunde gewollt.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Spy darf als gut registrieren).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (der Spy darf als gut registrieren).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Spy registriert nie als Dämon – ein falsches Ja beim Fortune Teller kommt nur vom Red Herring oder vom
+      Gift.
+    - Der Monk wacht ab Nacht 2 und kann sich nicht selbst schützen; ein vergifteter Monk schützt nicht.
+    - Der Undertaker wacht nur nach einer Hinrichtung; ein hingerichteter Spy darf ihm eine gute Rolle zeigen.
+    - Der Ravenkeeper wacht nur, wenn er nachts stirbt; der Spy darf ihm gegenüber als gute Rolle registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Neulingen am ersten Tag erklären, dass Undertaker und Ravenkeeper erst später Infos bekommen – das hält sie
+      im Gespräch, auch wenn Nacht 1 für sie leer bleibt.
+    - Den Mayor-Abprall sparsam und nachvollziehbar einsetzen; in einer Lernrunde lieber den Angriff auf den Mayor
+      wirken lassen als die Gruppe mit einem unerklärlichen Tod zu verwirren.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints:
+  - id: P-COMPLEXITY
+    reason: Perzentil 59 statt höchstens 55, allein durch den Mayor (Komplexitätsgewicht 2). Ohne Baron ist die
+      Minion-Riege fest (Poisoner, Spy, Scarlet Woman), und um sich von „Die große Ratsversammlung“ abzuheben, braucht
+      die Variante Mayor oder Slayer; der Slayer kann ein Einsteigerspiel früh beenden, der Mayor nicht. Die Zusatzlast
+      trägt vor allem der Storyteller (Abprall-Entscheidung), nicht die Neulinge.
+  sources:
+  - https://wiki.bloodontheclocktower.com/Undertaker
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 0.75, complexity_pct: 59}
+- id: tb-13-spiegelkabinett
+  title: Spiegelkabinett
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, librarian, investigator, chef, empath, fortuneteller, monk]
+    outsiders: [drunk, recluse]
+    minions: [baron, spy, scarletwoman]
+    demon: imp
+  drunk_as: undertaker
+  travellers: {count: 0}
+  bluffs:
+    recommended: [ravenkeeper, soldier, butler]
+    alternatives: [mayor, virgin]
+    notes: Ravenkeeper und Soldier sind schwer zu widerlegen. Der Butler-Bluff passt, weil der Baron Outsider ins
+      Spiel bringt; der Spy sieht, welche Outsider wirklich da sind, und kann einschätzen, ob ein dritter Outsider-Claim
+      auffällt. Mayor und Virgin sind riskanter (Virgin kann getestet werden). Undertaker ist die Scheinrolle des
+      Drunk und scheidet aus.
+  rationale: |-
+    Kein Gift, aber kaum eine Info ist eindeutig: Der Spy darf als gut, Townsfolk oder Outsider registrieren, der
+    Recluse als böse, Minion oder Dämon, und der Drunk hält sich für den Undertaker. Fast jede Rolle im Spiel reagiert
+    auf diese Registrierungen (Washerwoman, Librarian, Investigator, Chef, Empath, Fortune Teller) – Gut muss
+    begründen, welche Abweichung von wem kommt. Anders als „Gift und Gefolge“ (Baron, Poisoner, Scarlet Woman)
+    verfälscht hier niemand aktiv; die Täuschung steckt im Grimoire. Der Baron sorgt für die Outsider, die Scarlet
+    Woman fängt den ersten Imp-Tod auf. Gut hat sechs echte Infos plus den Monk, Böse kennt durch den Spy jede
+    Rolle – die Heuristik sieht Böse leicht vorn.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat (der Spy darf als Townsfolk
+      registrieren).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (Drunk, Recluse, oder der
+      Spy als Outsider).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Recluse darf als Minion
+      registrieren, der Spy als gut).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen (Spy darf als gut, Recluse als
+      böse registrieren).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen (gleiche Registrierungsfreiheit wie beim Chef).
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist (der Recluse darf als Dämon registrieren).
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
+    - Der Drunk hält sich für den Undertaker und wacht nur nach Hinrichtungen; seine Info darf falsch sein. In Nacht
+      1 wacht er nicht.
+    - Der Spy registriert nie als Dämon – ein falsches Ja beim Fortune Teller kommt nur vom Recluse oder vom Red
+      Herring.
+    - Registrierungen werden pro Fähigkeit entschieden und dürfen sich von Nacht zu Nacht unterscheiden; Spy und
+      Recluse können registrieren, auch wenn sie tot sind.
+    - Der Monk wacht ab Nacht 2 und kann sich nicht selbst schützen.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Registrierungen gezielt, nicht flächendeckend einsetzen – ohne Poisoner sind sie die Hauptquelle falscher
+      Infos, und jede soll im Rückblick erklärbar sein. Im Grimoire notieren, wem gegenüber Spy und Recluse wie
+      registriert haben.
+    - Die Drunk-Infos plausibel halten (eine Rolle, die zum Hingerichteten passen könnte), damit der Fehler später
+      nachvollziehbar ist.
+    - Dem Spy nachts Zeit fürs Grimoire geben, aber ein Zeitlimit setzen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Baron
+  metrics: {balance_z: -0.65, complexity_pct: 59}
+- id: tb-13-ohne-netz
+  title: Ohne doppelten Boden
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [librarian, investigator, empath, undertaker, virgin, slayer, mayor]
+    outsiders: [butler, recluse]
+    minions: [baron, poisoner, spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, fortuneteller, monk]
+    alternatives: [soldier, ravenkeeper]
+    notes: Den Chef kann der Spy mit der echten Sitzordnung stimmig machen. Fortune Teller liefert jede Nacht frei
+      gestaltbare Antworten, der Monk erklärt einen überlebenden Mitspieler. Soldier und Ravenkeeper sind sichere
+      Alternativen, ziehen aber Slayer-Schüsse an.
+  rationale: |-
+    Keine Scarlet Woman: Wird der Imp hingerichtet oder vom Slayer getroffen, gewinnt Gut sofort – der einzige Weg,
+    das Spiel fortzusetzen, ist der Selbstmord des Imp in der Nacht. Dafür hat Böse die stärkste Info-Kontrolle des
+    Skripts: Der Spy kennt jede Rolle, der Poisoner schaltet gezielt Slayer, Virgin oder eine laufende Info aus, und
+    der Baron bringt Butler und Recluse ins Spiel. Der Recluse ist die zentrale Falle für Slayer, Investigator,
+    Empath und Undertaker. Gut hat mit Slayer, Virgin und Mayor drei Wege, das Spiel abzukürzen, muss aber mit
+    wenigen Infos (Librarian, Investigator, Empath, Undertaker) entscheiden. Anders als „Ratssitzung bei Nacht“ gibt
+    es Outsider und keinen Ersatzdämon. Die Heuristik sieht Böse leicht vorn; die Storyteller-Last ist hoch.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (Butler, Recluse, oder der
+      Spy als Outsider).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat (der Recluse darf als Minion
+      registrieren, der Spy als gut).
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen (Spy darf als gut, Recluse als böse registrieren).
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
+    - Ohne Scarlet Woman endet das Spiel sofort, wenn der Imp durch Hinrichtung oder Slayer stirbt. Tötet sich der
+      Imp nachts selbst, wählt der Storyteller einen lebenden Minion als neuen Imp und weckt ihn.
+    - Ein vergifteter Slayer verbraucht seine Fähigkeit trotzdem. Zielt er auf den Recluse, darf dieser als Dämon
+      registrieren und stirbt.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
+    - Der Undertaker wacht nur nach einer Hinrichtung; Spy und Recluse dürfen ihm eine andere Rolle zeigen.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt; er wählt jede Nacht neu.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben – der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    tips:
+    - Weil jeder Treffer auf den Imp das Spiel beendet, Recluse-Registrierungen beim Slayer nur einsetzen, wenn
+      sie im Rückblick fair wirken – sonst fühlt sich die Niederlage für Gut willkürlich an.
+    - Vergiftungen und Registrierungen im Grimoire mit Nacht notieren; mit Poisoner, Spy und Recluse gibt es viele
+      Fehlerquellen, die konsistent bleiben müssen.
+    - Vor dem ersten Tag die Butler-Abstimmungsregel für alle kurz erklären.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Imp
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Recluse
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Baron
+  metrics: {balance_z: -0.96, complexity_pct: 99}
