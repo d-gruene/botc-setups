@@ -17,6 +17,11 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   böse, Minion oder Dämon registrieren – relevant für Empath, Fortune Teller, Chef, Investigator,
   Undertaker, Ravenkeeper, Slayer; **nicht** für die Washerwoman (Townsfolk).
   [Recluse](https://wiki.bloodontheclocktower.com/Recluse)
+- **Spy und Fortune Teller:** Der Spy registriert nie als Dämon und beeinflusst den Fortune Teller daher
+  nicht. Ein falsches Ja kommt nur vom Recluse oder vom Red Herring. Für Chef/Empath kann der Spy als gut,
+  für Washerwoman als Townsfolk, für Librarian als Outsider registrieren.
+  [Spy](https://wiki.bloodontheclocktower.com/Spy), [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller)
+- **Librarian bei 0 Outsidern:** zeigt die 0 – außer er ist vergiftet/betrunken oder der Spy registriert als Outsider.
 - **Soldier:** nur vor dem **Dämon** sicher; Hinrichtung tötet ihn. Vergiftet/als Drunk ungeschützt –
   Gift selbst tötet nie. [Wiki](https://wiki.bloodontheclocktower.com/Soldier)
 - **Slayer:** Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
@@ -36,4 +41,7 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**; bei 5–6 Spielern kennen sich
   Böse nicht und der Dämon bekommt keine Bluffs. [Wiki – Setup](https://wiki.bloodontheclocktower.com/Setup)
 - Bluffs: nur gute Rollen, nicht im Spiel, nicht Drunk/Lunatic; die Scheinrolle des Drunk nicht als Bluff.
-- Storyteller-Notizen beschreiben Regeln und Leitung – Spielertaktik gehört in `bluffs.notes` oder `rationale`.
+- Storyteller-Notizen beschreiben Regeln und Leitung – Spielertaktik (z. B. „der Imp wird X meiden“) gehört in
+  `bluffs.notes` oder `rationale`.
+- Zählangaben („sechs Inforollen“) immer nachzählen.
+- Tipps für den Storyteller dürfen nur steuern, was der Storyteller entscheidet (nicht die Ziele von Spielern).

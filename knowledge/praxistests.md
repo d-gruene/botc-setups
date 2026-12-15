@@ -49,3 +49,11 @@ Bei 9 Spielern unverändert, TPI-Anker unverändert; über alle Spielerzahlen ko
 
 **Offen:** Ob ein Baron-Beutel wirklich ~2 z-Punkte böser ist, lässt sich nur mit Daten aus echten Runden
 klären. Bis dahin: Baron-Beutel bewusst mit starken Townsfolk kombinieren.
+
+**Prozessfehler (Praxistest 2):** Ein Branchwechsel im gemeinsamen Arbeitsverzeichnis, während ein Prüfagent
+lief, entzog diesem die Dateien. Der Agent hat das korrekt erkannt und seine Berichte gesichert.
+Konsequenz: Jeder Branch bekommt einen eigenen `git worktree`; Agenten arbeiten nur darin.
+
+**Wiederkehrende Fehlerklassen in Begleittexten** (Regelprüfung TB 06–10): Starpass-Bedingung erfunden,
+Spy-Wirkung auf den Fortune Teller behauptet, falsch gezählte Rollen, Spielertaktik in Storyteller-Hinweisen.
+→ in `knowledge/regeldetails.md` aufgenommen. Zweimal vergaß der Designer `drunk_as`; die Engine fing beides ab.

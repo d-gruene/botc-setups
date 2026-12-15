@@ -12,7 +12,10 @@ Eingabe: Skript-ID (z. B. `trouble-brewing`) und Block (`06-10`, `11-15`, `16-20
 1. **Vorbedingungen**
    - `python -m pytest -q` muss grün sein (Regel-Engine + Eichung).
    - Existiert `knowledge/<skript>.md` nicht oder ist sie dünn → zuerst Agent `recherche` beauftragen.
-   - Branch anlegen: `git switch -c setups/<skript>/<block>` (von aktuellem `main`).
+   - Branch in einem **eigenen Worktree** anlegen: `git worktree add ../wt/<skript>-<block> -b setups/<skript>/<block> main`.
+     Niemals im gemeinsamen Verzeichnis den Branch wechseln, solange Prüfagenten laufen (Praxistest 2:
+     ein Branchwechsel ließ die Dateien unter einem laufenden Prüfer verschwinden).
+     Agenten bekommen das Worktree-Verzeichnis als Arbeitsverzeichnis genannt.
 
 2. **Entwurf pro Spielerzahl** (aufsteigend, damit der Designer die vorige Datei für Abwechslung kennt):
    Agent `setup-designer` → `setups/<skript>/<NN>-spieler.yaml` (Status `entwurf`), danach
