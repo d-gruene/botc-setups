@@ -22,6 +22,11 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   für Washerwoman als Townsfolk, für Librarian als Outsider registrieren.
   [Spy](https://wiki.bloodontheclocktower.com/Spy), [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller)
 - **Librarian bei 0 Outsidern:** zeigt die 0 – außer er ist vergiftet/betrunken oder der Spy registriert als Outsider.
+- **Drunk:** Seine Fähigkeit wirkt **nie** – ein Drunk-Slayer scheitert immer (auch auf den Dämon) und
+  verrät nichts über sein Ziel; ein Drunk-Monk schützt nie. Nur seine Infos sind beliebig.
+  [Drunk](https://wiki.bloodontheclocktower.com/Drunk)
+- **Poisoner:** Das Giftziel wählt der Poisoner-**Spieler**. Storyteller-Tipps dürfen nicht so klingen, als
+  steuere der Storyteller das Gift. [Poisoner](https://wiki.bloodontheclocktower.com/Poisoner)
 - **Soldier:** nur vor dem **Dämon** sicher; Hinrichtung tötet ihn. Vergiftet/als Drunk ungeschützt –
   Gift selbst tötet nie. [Wiki](https://wiki.bloodontheclocktower.com/Soldier)
 - **Slayer:** Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
