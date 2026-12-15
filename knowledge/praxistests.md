@@ -57,3 +57,16 @@ Konsequenz: Jeder Branch bekommt einen eigenen `git worktree`; Agenten arbeiten 
 **Wiederkehrende Fehlerklassen in Begleittexten** (Regelprüfung TB 06–10): Starpass-Bedingung erfunden,
 Spy-Wirkung auf den Fortune Teller behauptet, falsch gezählte Rollen, Spielertaktik in Storyteller-Hinweisen.
 → in `knowledge/regeldetails.md` aufgenommen. Zweimal vergaß der Designer `drunk_as`; die Engine fing beides ab.
+
+## Praxistest 3 – Bad Moon Rising und Abschluss Trouble Brewing (2026-12-15)
+
+- **Zentrale Textkorrekturen während laufender Prüfung:** Ein Prüfer bemerkte fremde, nicht committete
+  Änderungen in seinen Dateien (Virgin-Satz). Inhaltlich richtig, aber derselbe Prozessfehler wie in
+  Praxistest 2 – Änderungen an einem Worktree erst nach Abschluss der dort laufenden Prüfung.
+- **Komplexitäts-Referenz** hatte dieselbe Baron-Verzerrung wie der Balance-Maßstab; ebenfalls auf 25 %
+  Modifikator-Beutel gewichtet.
+- **YAML-Anker** (`*id001`) entstanden bei geteilten Listen (Traveller-Pool); Formatierer schreibt sie nicht mehr.
+- **Force-Push blockiert:** Ein bereits gepushter PR-Branch wurde lokal rebased; der Force-Push wurde
+  (zu Recht) blockiert. Lösung: Framework per Merge hereinholen. Regel im Skill ergänzt.
+- **Bluffs regelbasiert:** Für BMR 16–20 werden Bluffs aus einer festen Präferenzliste mit geprüften
+  Kurzbegründungen gewählt – weniger Freitext, weniger Fehlerfläche.
