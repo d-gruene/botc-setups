@@ -15,14 +15,14 @@ variants:
   travellers:
     count: 3
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
-    evil_max: 1
-    notes: 'Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Für neue Spieler zuerst Scapegoat, Beggar oder
-      Bureaucrat anbieten; Gunslinger und Thief greifen stärker ins Abstimmen ein. Richtwert: höchstens 1 böse(r)
-      Traveller.'
+    evil_max: 0
+    notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
+      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
+      halten.
   bluffs:
-    recommended: [librarian, saint, recluse]
-    notes: Librarian lässt sich glaubwürdig erfinden. Saint und Recluse sind Outsider-Bluffs; ein Saint-Bluff schützt
-      vor Hinrichtung. Investigator ist die Scheinrolle des Drunk.
+    recommended: [librarian, saint, virgin]
+    notes: 'Librarian lässt sich glaubwürdig erfinden. Ein Saint-Bluff schreckt vor einer Hinrichtung ab. Virgin
+      ist mutig: Nominiert ein echter Townsfolk sie, passiert nichts. Investigator ist die Scheinrolle des Drunk.'
   rationale: |-
     Viele Rollen, die nachts aufwachen, und ein Drunk, der sich für den Investigator hält. Mayor, Monk und
     Soldier geben Gut Schutz im Endspiel. Drei Traveller machen die Runde lebendig.
@@ -44,9 +44,11 @@ variants:
     - Der Spy darf als gut, Townsfolk oder Outsider registrieren (nie als Dämon) – nur gegenüber Rollen im Spiel.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
-    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
-      greift zuerst die Scarlet Woman.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler
+      (Traveller zählen nicht), greift zuerst die Scarlet Woman.
     - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
     tips:
     - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
   acknowledged_lints: []
@@ -54,7 +56,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Setup
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
-  metrics: {balance_z: 1.01, complexity_pct: 22}
+  metrics: {balance_z: 1.01, complexity_pct: 34}
 - id: tb-18-jaeger-und-gejagte
   title: Jäger und Gejagte
   difficulty: fortgeschritten
@@ -93,10 +95,12 @@ variants:
     watch_out:
     - Der Drunk wird wie der Empath geweckt; seine Zahlen dürfen falsch sein.
     - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem; ein Drunk-Slayer scheitert immer.
-    - Die Virgin reagiert nur auf die erste Nominierung durch einen Townsfolk; der Spy darf dabei als Townsfolk
-      registrieren.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so
+      registrieren), wird er sofort hingerichtet.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
     tips:
     - Drunk-Infos in sich stimmig halten.
     - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
@@ -106,7 +110,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Setup
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Poisoner
-  metrics: {balance_z: 0.02, complexity_pct: 63}
+  metrics: {balance_z: 0.02, complexity_pct: 77}
 - id: tb-18-festsaal
   title: Der Festsaal
   difficulty: experte
@@ -122,7 +126,8 @@ variants:
     pool: *id002
     evil_max: 1
     notes: 'Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Böse Traveller
-      nur sparsam – jede böse Stimme verschiebt die Balance. Richtwert: höchstens 1 böse(r) Traveller.'
+      nur sparsam – jede böse Stimme verschiebt die Balance. Richtwert: höchstens 1 böse(r) Traveller. Ein böser
+      Gunslinger oder Thief verschiebt das Endspiel zusätzlich zu Böse.'
   bluffs:
     recommended: [washerwoman, monk, ravenkeeper]
     alternatives: [librarian]
@@ -148,9 +153,12 @@ variants:
     - Der Drunk hält sich für den Soldier und ist nicht vor dem Dämon geschützt.
     - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
-    - Die Virgin reagiert nur auf die erste Nominierung durch einen Townsfolk.
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort
+      hingerichtet.
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
     - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.
+    - Wählt ein Traveller Bureaucrat oder Thief, wacht er jede Nacht auf – auch in Nacht 1. Exil braucht die Stimmen
+      von mindestens der Hälfte aller Spieler (Tote eingeschlossen); Fähigkeiten wirken nicht auf ein Exil.
     tips:
     - Vier Outsider-Sonderregeln vor Spielbeginn allgemein erklären.
     - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
@@ -160,4 +168,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Setup
   - https://wiki.bloodontheclocktower.com/Baron
   - https://wiki.bloodontheclocktower.com/Saint
-  metrics: {balance_z: -0.98, complexity_pct: 63}
+  metrics: {balance_z: -0.98, complexity_pct: 77}
