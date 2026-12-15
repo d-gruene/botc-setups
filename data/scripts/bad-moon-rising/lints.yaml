@@ -51,7 +51,7 @@ lints:
     level: warning
     when:
       difficulty: [einsteiger]
-      count: {roles: [grandmother, chambermaid, gambler, exorcist, gossip], max: 1}
+      count: {roles: [grandmother, chambermaid, gambler, gossip], max: 1}
     message: Kaum Informationsrollen – neue Spieler in BMR wissen dann gar nicht, wo sie anfangen sollen.
 
   - id: bmr-godfather-no-outsiders
@@ -62,7 +62,7 @@ lints:
   - id: bmr-courtier-minstrel
     level: hint
     when: {all: [courtier, minstrel]}
-    shift: 0.5
+    shift: 0.25
     message: Courtier und Minstrel geben Gut gleich zwei Wege, böse Fähigkeiten auszuschalten.
 
   - id: bmr-recommended-first
@@ -74,7 +74,7 @@ lints:
   - id: bmr-low-info
     level: hint
     when:
-      count: {roles: [grandmother, chambermaid, gambler, exorcist], max: 1}
+      count: {roles: [grandmother, chambermaid, gambler, gossip], max: 1}
     shift: -1
     message: Höchstens eine echte Informationsrolle – Schutz ersetzt keine Info, Gut rät nur länger.
 
@@ -82,3 +82,15 @@ lints:
     level: hint
     when: {all: [zombuul]}
     message: Den Fool nicht als Zombuul-Bluff vergeben – der Scheintod des Zombuul wird als Tod verkündet.
+
+  # Aus der Balance-Kritik BMR 11–15
+  - id: bmr-godfather-weak
+    level: hint
+    when: {all: [godfather], outsiders_max: 1, none: [tinker]}
+    shift: 0.5
+    message: Godfather mit höchstens einem Outsider (kein Tinker) – sein Zusatzkill wird selten ausgelöst.
+
+  - id: bmr-lunatic-mismatch
+    level: hint
+    when: {all: [lunatic]}
+    message: Passt die Scheinrolle des Lunatic (lunatic_as) zum Verhalten des echten Dämons? Ein zu unterschiedliches Muster entlarvt ihn schnell.
