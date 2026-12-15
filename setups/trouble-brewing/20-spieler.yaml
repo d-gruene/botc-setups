@@ -9,12 +9,12 @@ variants:
   characters:
     townsfolk: [washerwoman, investigator, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, virgin]
     outsiders: [butler, drunk]
-    minions: &id001 [poisoner, spy, scarletwoman]
+    minions: [poisoner, spy, scarletwoman]
     demon: imp
   drunk_as: soldier
   travellers:
     count: 5
-    pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
       jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
@@ -67,12 +67,12 @@ variants:
   characters:
     townsfolk: [librarian, chef, fortuneteller, undertaker, monk, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
-    minions: *id001
+    minions: [poisoner, spy, scarletwoman]
     demon: imp
   drunk_as: empath
   travellers:
     count: 5
-    pool: *id002
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 1
     notes: 'Alle fünf empfohlenen Traveller passen. Der Storyteller legt die Gesinnung fest; eher gut, damit Böse
       keine zusätzlichen Stimmen bekommt. Richtwert: höchstens 1 böse(r) Traveller.'
@@ -129,7 +129,7 @@ variants:
   drunk_as: chef
   travellers:
     count: 5
-    pool: *id002
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 1
     notes: 'Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Böse Traveller
       nur sparsam – jede böse Stimme verschiebt die Balance. Richtwert: höchstens 1 böse(r) Traveller. Ein böser

@@ -9,11 +9,11 @@ variants:
   characters:
     townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier]
     outsiders: [butler, recluse]
-    minions: &id001 [poisoner, spy, scarletwoman]
+    minions: [poisoner, spy, scarletwoman]
     demon: imp
   travellers:
     count: 1
-    pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
       jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
@@ -64,12 +64,12 @@ variants:
   characters:
     townsfolk: [washerwoman, investigator, chef, fortuneteller, undertaker, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
-    minions: *id001
+    minions: [poisoner, spy, scarletwoman]
     demon: imp
   drunk_as: monk
   travellers:
     count: 1
-    pool: *id002
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Alle fünf empfohlenen Traveller passen. Der Storyteller legt die Gesinnung fest; eher gut, damit Böse
       keine zusätzlichen Stimmen bekommt. Bei so wenigen Travellern alle gut halten.
@@ -123,7 +123,7 @@ variants:
   drunk_as: soldier
   travellers:
     count: 1
-    pool: *id002
+    pool: [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Bei so wenigen
       Travellern alle gut halten.
