@@ -32,3 +32,20 @@ unabhängige Regelprüfung Pflicht, und jede wiederkehrende Fehlerklasse wird m�
 maschinelle Prüfung überführt.
 
 **Offen:** Saint-Risiko nach Informationsdichte skalieren; abnehmender Grenznutzen gleicher Rollentypen.
+
+## Praxistest 2 – Trouble Brewing 11–15 (2026-12-15)
+
+**Befund:** Für 14–15 Spieler fand die Kandidatensuche kaum Beutel im Profil. Ursache: Bei 13–15 Spielern
+(drei von vier Minions) enthalten 75 % der zufälligen Beutel einen Baron; die Heuristik bewertet
+Baron-Beutel rund 2 z-Punkte böser. Der Vergleichsmaßstab rutschte dadurch Richtung „böse“, und jeder
+Beutel ohne Baron wirkte stark gut-lastig.
+
+**Geprüfte Optionen:** Outsider-Grundwert (verkleinert die Lücke kaum, verschlechtert TPI-Eichung) und
+Baron-Stärke (falsche Richtung) – beide verworfen.
+
+**Änderung:** Beutel mit Setup-Modifikator gehen fest mit 25 % in den Maßstab ein (`MODIFIER_WEIGHT`).
+Bei 9 Spielern unverändert, TPI-Anker unverändert; über alle Spielerzahlen konsistent (Test
+`test_reference_is_consistent_across_player_counts`).
+
+**Offen:** Ob ein Baron-Beutel wirklich ~2 z-Punkte böser ist, lässt sich nur mit Daten aus echten Runden
+klären. Bis dahin: Baron-Beutel bewusst mit starken Townsfolk kombinieren.

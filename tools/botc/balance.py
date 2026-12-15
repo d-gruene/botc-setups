@@ -23,6 +23,11 @@ from .rules import expected_counts, lint_shift
 
 SAMPLES = 4000
 SEED = 20261215
+# Anteil, mit dem Beutel mit Setup-Modifikator (Baron, Godfather) in den Vergleichsmaßstab eingehen.
+# Uniform gezogen wären es bei 13–15 Spielern 75 % (drei von vier Minion-Kombinationen) – das verschob
+# den Maßstab stark (Praxistest 2). 25 % entspricht dem Anteil bei einem Minion-Platz und lässt die
+# TPI-Eichung (9 Spieler) unverändert.
+MODIFIER_WEIGHT = 0.25
 
 
 def raw_scores(script: Script, s: Setup, with_lints: bool = True) -> dict:
@@ -64,14 +69,22 @@ def calibrate(script: Script, samples: int = SAMPLES) -> dict:
     rng = random.Random(SEED)
     out = {"script": script.id, "samples": samples, "seed": SEED, "players": {}}
     core_max = load_counts()["max_core_players"]
+    modifiers = {r.id for r in script.roles.values() if r.outsider_mods}
     for n in range(5, core_max + 1):
         raws, comps = [], []
+        strata: dict[bool, list[float]] = {True: [], False: []}
         for _ in range(samples):
-            sc = raw_scores(script, random_setup(script, n, rng))
+            s = random_setup(script, n, rng)
+            sc = raw_scores(script, s)
             raws.append(sc["raw"])
             comps.append(sc["complexity"])
+            strata[bool(modifiers & set(s.minions))].append(sc["raw"])
+        if strata[True] and strata[False]:
+            mean = MODIFIER_WEIGHT * statistics.fmean(strata[True]) + (1 - MODIFIER_WEIGHT) * statistics.fmean(strata[False])
+        else:
+            mean = statistics.fmean(raws)
         out["players"][str(n)] = {
-            "raw_mean": round(statistics.fmean(raws), 4),
+            "raw_mean": round(mean, 4),
             "raw_sd": round(statistics.pstdev(raws), 4),
             "complexity_sorted": sorted(round(c, 2) for c in comps)[:: max(1, samples // 200)],
         }
