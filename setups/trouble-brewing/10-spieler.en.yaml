@@ -1,0 +1,127 @@
+# Englische Übersetzung von 10-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-10-einsteiger:
+    title:
+      src: 319ee5043c
+      en: Full Information
+    rationale:
+      src: 40eaa942df
+      en: |-
+        Seven Townsfolk, six of them with information plus a Monk – good has plenty to work with. In return, evil has
+        two Minions: the Poisoner makes one piece of information false each night, and the Scarlet Woman catches the
+        first Imp death as long as at least five players are alive beforehand. With 0 Outsiders the Librarian learns
+        "0", which gives newcomers certainty. Good for learning how to cross-check lots of information.
+    bluff_notes:
+      src: '8078923099'
+      en: |-
+        Ravenkeeper and Soldier are safe. Investigator is a strong bluff: the Imp can "expose" one of their Minions to
+        gain trust. Virgin only if the Imp is willing to risk a Townsfolk nomination.
+    first_night:
+      src: 939db0d4e7
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: 9d773448c8
+      en:
+      - 'Minion info: both Minions learn who the Imp is; they also learn about each other.'
+      - With 0 Outsiders the Librarian is shown 0 (unless they are poisoned).
+      - If the Imp kills themselves, the Storyteller may choose which Minion becomes the Imp; if at least five players
+        are alive, it is the Scarlet Woman.
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies.
+    tips:
+      src: 320fe05687
+      en:
+      - With a lot of information, prepare the night well – go through the Grimoire order beforehand.
+      - Use poison deliberately where good would otherwise piece things together too quickly.
+  tb-10-showdown:
+    title:
+      src: 700a81c71a
+      en: Showdown in Ravenswood
+    rationale:
+      src: c2579f254e
+      en: |-
+        Poison and espionage against a town with tools: the Slayer can shoot the Imp, the Virgin can confirm a
+        Townsfolk, and the Monk protects. Fortune Teller and Undertaker provide ongoing information, Washerwoman and
+        Chef the starting point. The Spy knows who the Slayer is. (Revised after balance review and recalibration:
+        Soldier, Ravenkeeper and Mayor replaced by Undertaker, Virgin and Monk; intermediate variant.)
+    bluff_notes:
+      src: 83df06325e
+      en: The Spy can feed the Imp consistent Empath numbers. Mayor is inconspicuous, Soldier explains nights without
+        a death. Ravenkeeper as a safe alternative.
+    first_night:
+      src: fc52bbe2a9
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 1b2404aba8
+      en:
+      - A poisoned Slayer uses up their ability even if they hit the Imp.
+      - The Spy may register as good for the Chef and as a Townsfolk for the Washerwoman.
+      - If the Spy nominates the Virgin, they may register as a Townsfolk and are then executed.
+      - The Monk protects from night 2 and cannot choose themselves.
+      - The Undertaker only wakes on nights after an execution.
+    tips:
+      src: d19e4aa837
+      en:
+      - For poisoned information (Washerwoman, Chef, Fortune Teller, Undertaker), give believable false information
+        so the game stays open until the final.
+      - Give the Spy enough time at night to read the Grimoire.
+  tb-10-baron-und-spion:
+    title:
+      src: 0c5aba9ddf
+      en: Baron and Spy
+    rationale:
+      src: 1fc03c149c
+      en: 'With 10 players there are normally no Outsiders; the Baron brings two into play – the Recluse and a Drunk
+        who believes they are the Chef. As a result, good has only five real Townsfolk. The Spy knows everything,
+        and the Recluse can register as evil. Empath, Fortune Teller and Undertaker are the ongoing sources; the
+        Librarian can give hints about real Outsiders and put pressure on an Outsider bluff by the Imp. (Revised:
+        classified as an expert variant – according to the heuristic, Baron bags clearly favour evil.)'
+    bluff_notes:
+      src: 85a3ebe529
+      en: |-
+        The Baron adds two Outsiders – a Saint bluff is believable and protects the Imp from execution. Washerwoman and
+        Monk are inconspicuous. Soldier as an alternative. The Spy knows which Outsiders are really in play.
+    first_night:
+      src: 11b98f82c0
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Drunk - believes they are the Chef; wake them as the Chef, the information may be false.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 555dc76859
+      en:
+      - 'Baron: two extra Outsiders – 5 Townsfolk, 2 Outsiders, 2 Minions, 1 Demon.'
+      - The Drunk is woken like the Chef; their number may be false.
+      - The Spy may register as an Outsider for the Librarian; the Recluse can register as the Demon for the Fortune
+        Teller.
+    tips:
+      src: d0957b8bfc
+      en:
+      - Do not pile up Recluse and Spy registrations in the same night.
+      - The number of Outsiders is a puzzle for good – Librarian claims become exciting.

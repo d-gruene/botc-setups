@@ -23,7 +23,7 @@ def test_role_has_icon_url(rid):
 def test_site_builds_with_both_languages(tmp_path):
     build(tmp_path)
     tb = (tmp_path / "trouble-brewing.html").read_text(encoding="utf-8")
-    assert "<span class='rn' lang='de'>Waschweib</span><span class='rn' lang='en'>Washerwoman</span>" in tb
+    assert "<span class='tr' lang='de'>Waschweib</span><span class='tr' lang='en'>Washerwoman</span>" in tb
     assert "data-setlang='en'" in tb
     # Token-Bilder werden nur verlinkt, nicht ausgeliefert
     assert re.search(r"<img src='https://wiki\.bloodontheclocktower\.com/images/[^']+Icon_imp\.png'", tb)
@@ -51,11 +51,16 @@ def test_initials_hidden_behind_loaded_token_image():
     assert ".disc:has(img) .ini{visibility:hidden}" in CSS
 
 
-def test_free_text_role_names_are_bilingual():
+def test_german_free_text_uses_german_role_names():
     from botc.site import localize
     out = localize("Der Poisoner und der Drunk-Fortune-Tellers; im Pool <b>")
-    assert "<span class='rn' lang='de'>Giftmischer</span><span class='rn' lang='en'>Poisoner</span>" in out
-    assert "lang='en'>Fortune-Tellers</span>" in out
-    assert "Pool" in out and "lang='en'>Po</span>" not in out  # kein Treffer mitten im Wort
-    assert "&lt;b&gt;" in out  # Freitext bleibt escaped
+    assert out == "Der Giftmischer und der Trunkenbold-Wahrsagerin; im Pool &lt;b&gt;"  # Pool ≠ Po, escaped
     assert localize("eine Minion") == "eine Minion"  # Teambegriffe bleiben unverändert
+
+
+def test_site_contains_full_english_version(tmp_path):
+    build(tmp_path)
+    bmr = (tmp_path / "bad-moon-rising.html").read_text(encoding="utf-8")
+    assert "<span class='tr' lang='de'>Aufladen</span><span class='tr' lang='en'>Charging Up</span>" in bmr
+    assert "<span class='tr' lang='en'>Rationale</span>" in bmr
+    assert "not yet translated" not in bmr  # CI erzwingt vollständige Übersetzungen

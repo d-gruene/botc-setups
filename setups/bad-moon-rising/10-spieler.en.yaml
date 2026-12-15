@@ -1,0 +1,121 @@
+# Englische Übersetzung von 10-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-10-einsteiger:
+    title:
+      src: '9475280673'
+      en: Tea Time
+    rationale:
+      src: 9099f57e6b
+      en: 'Lots of characters for a learning game: the Grandmother, Chambermaid, Gambler and Gossip provide information,
+        the Sailor and Tea Lady protect, and the Courtier can switch off an evil player. The Po charges up and then
+        strikes three times. The Devil''s Advocate saves a chosen player – usually an evil one – from dying by execution,
+        and the Assassin strikes once, unstoppably. (Revised: Mastermind replaced with Assassin – fewer execution
+        traps for beginners.)'
+    bluff_notes:
+      src: bf2389faaa
+      en: Innkeeper and Fool explain nights with no death, Professor is a one-time ability. Pacifist as a passive
+        alternative.
+    first_night:
+      src: 93df94ea67
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Sailor - have them choose a living player; one of the two (Storyteller's choice) is drunk until dusk.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: de4958dda1
+      en:
+      - If the Po chooses nobody, they choose three players the following night.
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - 'Sailor: they or their target is drunk until dusk; while sober, the Sailor cannot die.'
+      - 'Tea Lady: if both living neighbours are good, they cannot die.'
+    tips:
+      src: 6e24da6299
+      en:
+      - With two Minions, run the Minion info carefully.
+      - Announce Po nights without a choice inconspicuously.
+  bmr-10-narrenschiff:
+    title:
+      src: 4719027b59
+      en: Ship of Fools
+    rationale:
+      src: a6af2cd3a5
+      en: The Pukka poisons and kills with a delay, the Assassin strikes once, unstoppably, and the Mastermind extends
+        the game. Good relies on the Exorcist and Minstrel against evil, the Fool and Tea Lady as protection, and
+        the Professor as a second chance.
+    bluff_notes:
+      src: 6a1ac735f1
+      en: Sailor and Innkeeper explain nights with no death; Chambermaid is more demanding. Courtier as an alternative.
+    first_night:
+      src: 0ad8a67d63
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+    watch_out:
+      src: 8b09f827d1
+      en:
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - From night 2, the Exorcist chooses a different player each night than the previous one; if it is the Demon,
+        the Demon does not wake and learns who the Exorcist is.
+      - 'Minstrel: if a Minion dies by execution, all other players (except Travellers) are drunk until dusk of
+        the following day.'
+    tips:
+      src: 373e3d4802
+      en:
+      - Read up on Pukka interactions (Exorcist, Tea Lady) in the almanac beforehand.
+      - With two Minions, run the Minion info carefully.
+  bmr-10-paten-und-patienten:
+    title:
+      src: 18e6a2336c
+      en: Godfathers and Patients
+    rationale:
+      src: b0b6845e39
+      en: 'With 10 players there are normally no Outsiders; the Godfather brings a Tinker into play. Pukka poison,
+        Godfather kills after Outsider deaths and the Mastermind face a strongly protective town: the Sailor, Tea
+        Lady and Professor; the Grandmother and Chambermaid provide information. (Revised: Innkeeper replaced with
+        Chambermaid.)'
+    bluff_notes:
+      src: 90ca0b34ba
+      en: Innkeeper and Fool explain survived attacks, Gambler is hard to disprove. Exorcist as a bold alternative.
+    first_night:
+      src: 265e51e6c0
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Sailor - have them choose a living player; one of the two (Storyteller's choice) is drunk until dusk.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Godfather - show the Outsider characters that are in play.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 0f3522a8c8
+      en:
+      - 'Godfather: one more or one fewer Outsider than usual. Here: 6 Townsfolk, 1 Outsider, 2 Minions, 1 Demon.'
+      - 'Godfather: if an Outsider dies during the day, they kill a player that night – at most one per night; if
+        the Outsider survives their execution, the Godfather does not kill.'
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - 'Chambermaid: counts how many of the two chosen players woke tonight due to their own ability.'
+      - The Tinker can die at any time – a Storyteller tool to keep the game open.
+    tips:
+      src: 0fc8045cc0
+      en:
+      - Read up on Pukka interactions (Sailor, Tea Lady) in the almanac beforehand.
+      - Don't let the Tinker die during the day just to hand the Godfather a kill.

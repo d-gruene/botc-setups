@@ -1,0 +1,123 @@
+# Englische Übersetzung von 08-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-08-almanach:
+    title:
+      src: 6fe9d1afb1
+      en: The Almanac Setup
+    rationale:
+      src: f41794083d
+      en: 'The setup recommended in the BMR almanac for first-time Storytellers: Gambler, Gossip, Chambermaid, Grandmother,
+        Tinker, Moonchild, Godfather, Zombuul. Easy to run, but demanding for good – the Tinker and Moonchild can
+        cost good players, and the Godfather kills after Outsider deaths. Good for a first BMR evening.'
+    bluff_notes:
+      src: db9b2f8567
+      en: 'Courtier and Professor are one-time abilities that the Zombuul can credibly claim to have “not used yet”.
+        Tea Lady explains survived attacks on neighbours. No Fool bluff: the Zombuul''s apparent death would expose
+        them.'
+    first_night:
+      src: 16f9acbc08
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Godfather - show the Outsider characters that are in play.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 9e0725ae25
+      en:
+      - 'Godfather: one more or one fewer Outsider than usual. Here: 4 Townsfolk, 2 Outsiders, 1 Minion, 1 Demon.'
+      - 'Godfather: if an Outsider dies during the day, they kill a player that night – at most one per night; if
+        the Outsider survives their execution, the Godfather does not kill.'
+      - 'The Zombuul only kills on nights after a day with no death (only an actual death counts – if an executed
+        player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead; it lives
+        on and registers as dead.'
+      - The Tinker can die at any time – a Storyteller tool to keep the game open.
+      - 'Moonchild: when they learn they have died, they publicly choose a living player; if that player is good,
+        they die that night (protected players do not).'
+      - 'Gambler: if they guess a character wrong from night 2 on, they die.'
+    tips:
+      src: c51ece4842
+      en:
+      - Let the Tinker die sparingly – it also triggers the Godfather.
+      - The Moonchild may take their time and confer before choosing; don't rush them.
+  bmr-08-giftige-geruechte:
+    title:
+      src: 96a8b8eabc
+      en: Poisonous Rumours
+    rationale:
+      src: 7d3c58f8d2
+      en: 'The Pukka poisons and kills with a delay, and the Assassin strikes once, unstoppably. The Goon makes
+        choosing dangerous: whoever chooses them first at night is drunk, and the Goon takes on that player''s alignment.
+        Good has the Courtier against the Pukka and the Innkeeper as protection, and the Gossip can trigger a death
+        with a true statement. (Revised: Minstrel replaced with Innkeeper.)'
+    bluff_notes:
+      src: 5934cc1d1b
+      en: Sailor and Tea Lady explain survived attacks; Chambermaid is more demanding. Fool as an alternative.
+    first_night:
+      src: e011a085bb
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+      - Grandmother - show the grandchild (a good player) and their character.
+    watch_out:
+      src: dc431f0519
+      en:
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - 'Goon: the first player to choose them at night with their ability is drunk until dusk; the Goon takes on
+        that player''s alignment (so it only changes if the alignments differ).'
+      - 'Innkeeper: two chosen players cannot die that night; one of them is drunk until dusk.'
+      - 'Gossip: if their public statement is true, a player dies that night (Storyteller''s choice).'
+    tips:
+      src: 42fd7665a8
+      en:
+      - Read up on Pukka interactions (Goon, Innkeeper) in the almanac beforehand.
+      - Clearly mark the Goon's alignment in the Grimoire.
+  bmr-08-wahnsinn:
+    title:
+      src: f61c0be36c
+      en: Madness at the Inn
+    rationale:
+      src: f4bba3c1db
+      en: A Lunatic believes they are the Zombuul and “kills” to no effect, while the real Po knows exactly whom
+        the Lunatic chooses. Good sees two Demon behaviour patterns. The Sailor, Tea Lady and Fool protect, and
+        the Chambermaid can uncover waking patterns. The Mastermind extends the game after a Demon execution.
+    bluff_notes:
+      src: 61badd8432
+      en: Innkeeper explains nights with no death; Courtier and Gambler are hard to disprove. Exorcist as a bold
+        alternative.
+    first_night:
+      src: 6de8af69aa
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them as if they were the Demon: point to as many arbitrary players as there are Minions
+        in play, and show three bluffs (these may be in play).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic.'
+      - Sailor - have them choose a living player; one of the two (Storyteller's choice) is drunk until dusk.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 861bd26f73
+      en:
+      - 'Lunatic: is woken as if they were the Demon; the real Demon learns who the Lunatic is and whom they choose.
+        The Lunatic''s targets have no effect.'
+      - If the Po chooses nobody, they choose three players the following night.
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - 'Sailor: they or their target is drunk until dusk; while sober, the Sailor cannot die.'
+      - 'Tea Lady: if both living neighbours are good, they cannot die.'
+      - 'Chambermaid: counts how many of the two chosen players woke tonight due to their own ability.'
+      - 'The Lunatic believes they are the Zombuul: only wake them on nights after a day with no death.'
+    tips:
+      src: 4f6b19ff74
+      en:
+      - Track the Lunatic and the real Demon separately in the Grimoire; mark the Lunatic's targets.
+      - The Lunatic gets their own “Minions” and three bluffs on night 1 – decide these in advance.

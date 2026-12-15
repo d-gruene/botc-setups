@@ -4,6 +4,8 @@ Dieses Repository erzeugt, prüft und versioniert Setups (Rollen-Beutel) für *B
 Sprache für Inhalte, Commits und PRs: **Deutsch**. Rollennamen bleiben **englisch** (offizielle Namen),
 IDs sind die Kleinbuchstaben-IDs aus `data/scripts/<skript>/script.yaml`. Deutsche Rollennamen gibt es nur in der
 Anzeige der Webseite (`data/i18n/de.yaml`, aus dem offiziellen Übersetzungsportal abgerufen, nie von Hand pflegen).
+Die Webseite ist komplett zweisprachig (DE/EN): Englische Fassungen der Freitexte liegen in Begleitdateien
+`*.en.yaml` (siehe unten); die CI schlägt fehl, wenn eine Übersetzung fehlt oder veraltet ist.
 
 ## Grundsätze
 
@@ -32,6 +34,8 @@ python -m botc coverage                 # Was fehlt noch?
 python -m botc calibrate && python -m botc fmt ../setups ../tests/fixtures   # nach Änderung von Gewichten/Lints
 python -m botc site --out ../_site     # Webseite lokal bauen (offline)
 python -m botc fetch-assets             # nach neuen Rollen: deutsche Namen + Token-Bild-URLs abrufen (Netz)
+python -m botc i18n sync [pfad]         # englische Begleitdateien anlegen/abgleichen (veraltete Felder leeren)
+python -m botc i18n check [pfad]        # fehlende/veraltete Übersetzungen auflisten
 cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlungen
 ```
 
@@ -44,9 +48,11 @@ cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlunge
 | `data/scripts/<skript>/lints.yaml` | skriptspezifische Prüfregeln (error/warning/hint) |
 | `data/scripts/<skript>/calibration.json` | Vergleichsverteilung (generiert) |
 | `data/i18n/de.yaml` | deutsche Rollennamen (offizielles Übersetzungsportal, generiert) |
+| `data/scripts/<skript>/script.en.yaml` | englische Rollen-Zusammenfassungen (Begleitdatei) |
 | `data/icons.yaml` | Token-Bild-URLs aus dem offiziellen Wiki (generiert; Bilder liegen nicht im Repo) |
 | `knowledge/` | recherchierte Empfehlungen mit Quellen + eigene Überlegungen |
 | `setups/<skript>/<NN>-spieler.yaml` | Ergebnisse: 2–3 Varianten je Spielerzahl |
+| `setups/<skript>/<NN>-spieler.en.yaml` | englische Freitexte je Variante (Agent `uebersetzer`, Fingerabdruck `src`) |
 | `reviews/<skript>/<NN>-spieler.md` | Prüfberichte von Regel-Prüfer und Balance-Kritiker |
 | `simulations/` | Berichte der (optionalen) KI-Simulation |
 | `.claude/agents/`, `.claude/skills/` | Agenten und Arbeitsabläufe |

@@ -1,0 +1,115 @@
+# Englische Übersetzung von 07-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-07-einsteiger:
+    title:
+      src: e1959d9007
+      en: The Fool's Court
+    rationale:
+      src: 5e5e1b292b
+      en: 'An accessible introduction to BMR: the Zombuul only kills after days with no death, the Courtier and
+        Minstrel give good two ways to switch off evil abilities, and the Fool survives their first death. The Grandmother
+        and Chambermaid provide information. The Assassin is evil''s one-time shock moment.'
+    bluff_notes:
+      src: 4e5486d33c
+      en: Gambler and Professor are hard to disprove; Tea Lady explains nights with no death in the neighbourhood.
+        Pacifist as a passive alternative.
+    first_night:
+      src: efe0f8362c
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 58d2d46309
+      en:
+      - 'The Zombuul only kills on nights after a day with no death (only an actual death counts – if an executed
+        player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead; it lives
+        on and registers as dead.'
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - The Courtier makes one character drunk for three nights and three days, once per game.
+      - 'Minstrel: if a Minion dies by execution, all other players (except Travellers) are drunk until dusk of
+        the following day.'
+      - The Fool does not die the first time.
+      - If the Demon kills the Grandmother's grandchild, she dies too.
+    tips:
+      src: 5fdf2b20cc
+      en:
+      - Announce the Zombuul's apparent death like a real death.
+      - Briefly explain the Courtier and Minstrel before the game – they are good's trump cards.
+  bmr-07-patenonkel:
+    title:
+      src: f1fffb4fc8
+      en: The Godfather and the Tinker's Child
+    rationale:
+      src: 1bde9ce1ea
+      en: 'With 7 players there is normally no Outsider; the Godfather brings a Tinker into play – if the Tinker
+        dies during the day, the Godfather may kill at night. The Po can charge up and then kill three players at
+        once. The Sailor, Tea Lady and Courtier push back, and the Chambermaid provides information. (Revised: Minstrel
+        replaced with Chambermaid.)'
+    bluff_notes:
+      src: 904513b2a3
+      en: Innkeeper and Fool explain nights with no death, Gambler is hard to disprove. Minstrel as a passive alternative.
+    first_night:
+      src: e1c65ae584
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Sailor - have them choose a living player; one of the two (Storyteller's choice) is drunk until dusk.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Godfather - show the Outsider characters that are in play.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 9a01a948d0
+      en:
+      - 'Godfather: one more or one fewer Outsider than usual. Here: 4 Townsfolk, 1 Outsider, 1 Minion, 1 Demon.'
+      - 'Godfather: if an Outsider dies during the day, they kill a player that night – at most one per night; if
+        the Outsider survives their execution, the Godfather does not kill.'
+      - If the Po chooses nobody, they choose three players the following night.
+      - 'Sailor: they or their target is drunk until dusk; while sober, the Sailor cannot die.'
+      - 'Tea Lady: if both living neighbours are good, they cannot die.'
+    tips:
+      src: 1812cb573e
+      en:
+      - Don't let the Tinker die during the day just to hand the Godfather a kill.
+      - Announce nights in which the Po chooses nobody as quiet nights – no hint about charging up.
+  bmr-07-puppenspieler:
+    title:
+      src: ae2ebe71a0
+      en: The Puppeteer
+    rationale:
+      src: d5d5f74a9a
+      en: The Pukka poisons every night and kills with a delay – information is constantly unreliable. The Exorcist
+        can block them, the Innkeeper protects, and the Gambler and Gossip take risks for information. The Mastermind
+        makes the Demon's execution only an intermediate step.
+    bluff_notes:
+      src: 169a0aa5b9
+      en: Sailor, Tea Lady and Fool explain missing deaths. Chambermaid for a Pukka who wants to invent numbers
+        every night.
+    first_night:
+      src: 0ad8a67d63
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+    watch_out:
+      src: dbebfeeba0
+      en:
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - From night 2, the Exorcist chooses a different player each night than the previous one; if it is the Demon,
+        the Demon does not wake and learns who the Exorcist is.
+      - 'Innkeeper: two chosen players cannot die that night; one of them is drunk until dusk.'
+      - 'Gossip: if their public statement is true, a player dies that night (Storyteller''s choice).'
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+    tips:
+      src: c9558fdaec
+      en:
+      - Read up on Pukka interactions in the almanac beforehand.
+      - Note Gossip statements precisely – they only trigger if they are true.

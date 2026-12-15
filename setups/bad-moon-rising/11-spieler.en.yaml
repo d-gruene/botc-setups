@@ -1,0 +1,126 @@
+# Englische Übersetzung von 11-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-11-einsteiger:
+    title:
+      src: d404451e02
+      en: The Long Haul
+    rationale:
+      src: 7bfa1d92c0
+      en: The Zombuul only kills after days without a death – good has to weigh up every day whether an execution
+        is worth it. The Devil's Advocate saves a chosen player – usually an evil one – from dying by execution,
+        and the Assassin strikes once, unstoppably. Good has information (Grandmother, Chambermaid, Gossip), Courtier
+        and Minstrel against evil, and the Professor as a second chance.
+    bluff_notes:
+      src: cd49725b26
+      en: 'Sailor explains surviving attacks, Gambler is hard to disprove, Pacifist is passive. No Fool bluff: the
+        Zombuul''s apparent death would expose it.'
+    first_night:
+      src: 267be6f25e
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Courtier - may choose a character once per game; that character is drunk for three nights and three days.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 083fed788b
+      en:
+      - 'The Zombuul only kills on nights after a day on which nobody died (only an actual death counts – if an
+        executed player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead;
+        it lives on and registers as dead.'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Assassin kills once per game from night 2 onwards – even players who would otherwise be protected.
+      - 'Moonchild: when they learn that they died, they publicly choose a living player; if that player is good,
+        they die that night (protected players do not).'
+      - 'Minstrel: if a Minion dies by execution, all other players (except Travellers) are drunk until dusk the
+        next day.'
+    tips:
+      src: 86610d1076
+      en:
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'
+      - Announce the Zombuul's apparent death just like a real one.
+  bmr-11-doppelschlag:
+    title:
+      src: 7f93aeb4c9
+      en: Double Strike
+    rationale:
+      src: 9bd5f1988c
+      en: The Shabaloth kills two per night, the Assassin once, unstoppably. Good pushes back with Exorcist, Innkeeper
+        and Tea Lady; Grandmother and Chambermaid provide information, and the Professor brings a Townsfolk back.
+        The Goon makes night-time choices risky.
+    bluff_notes:
+      src: 5fc4bda93e
+      en: Sailor and Fool explain surviving attacks, Gambler is hard to disprove. Courtier as an alternative.
+    first_night:
+      src: 29eb06e4ac
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: a8384a2679
+      en:
+      - From night 2, the Shabaloth kills two players; one of the players chosen the previous night may be brought
+        back to life.
+      - The Assassin kills once per game from night 2 onwards – even players who would otherwise be protected.
+      - 'Mastermind: if the Demon is executed, there is one more day. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - From night 2, the Exorcist chooses a different player than before each night; if it is the Demon, the Demon
+        does not wake and learns who the Exorcist is.
+      - 'Goon: the first player who chooses them with their ability at night is drunk until dusk; the Goon takes
+        on that player''s alignment (so it only changes if their alignments differ).'
+    tips:
+      src: 07c2d9e593
+      en:
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'
+      - Use the Shabaloth's regurgitation sparingly.
+  bmr-11-giftmischer:
+    title:
+      src: 9f515d6ffb
+      en: Poison and Delusion
+    rationale:
+      src: 0215c9313f
+      en: A Lunatic also believes they are the Pukka, while the real Pukka poisons in the background. Devil's Advocate
+        and Assassin give evil a lot of control over deaths. Good has Exorcist and Innkeeper; Gambler and Gossip
+        take risks for information.
+    bluff_notes:
+      src: a4f39b28b4
+      en: Sailor and Tea Lady explain nights without a death, Courtier is a once-per-game ability.
+    first_night:
+      src: d985e5f171
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them as if they were the Demon: point to as many arbitrary players as there are Minions
+        in play, and show three bluffs (these may be in play). As a fake Pukka, have them choose a player and mark
+        that player (no effect).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic. Then point to the player the Lunatic chose.'
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 26f4e417fd
+      en:
+      - 'Lunatic: is woken like the Demon; the real Demon learns who the Lunatic is and whom they choose. The Lunatic''s
+        choices have no effect.'
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - The Assassin kills once per game from night 2 onwards – even players who would otherwise be protected.
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - From night 2, the Exorcist chooses a different player than before each night; if it is the Demon, the Demon
+        does not wake and learns who the Exorcist is.
+    tips:
+      src: d8fb0044d9
+      en:
+      - Track the Lunatic and the Pukka separately in the Grimoire; read up on Pukka interactions in the Almanac
+        beforehand.
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'

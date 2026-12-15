@@ -1,0 +1,134 @@
+# Englische Übersetzung von 09-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-09-einsteiger:
+    title:
+      src: 5ca8b1693a
+      en: Learning Game with a Safety Net
+    rationale:
+      src: 225d94b2b8
+      en: |-
+        Follows TPI's recommendations for new groups: Empath and Fortune Teller wake every night, the Monk from night 2,
+        and Washerwoman and Chef provide a solid starting point. No Slayer, no Saint – the game does not end because of
+        a single mistake. The Scarlet Woman gives evil a safety net in case the Imp is exposed early. The Drunk believes
+        they are the Undertaker and receives information after every execution that may be false – so good learns over
+        several days to question information, without any poison at all.
+    bluff_notes:
+      src: b0c0ad3742
+      en: |-
+        Librarian is a night-1 character whose information the Imp can invent to fit (e.g. naming the real Recluse).
+        Ravenkeeper is the classic safe bluff, because it only does something on a night death. Soldier explains why
+        the "Soldier" does not die at night – they can still be executed. Investigator only as an alternative: it would
+        force the Imp to bring their own Scarlet Woman into play.
+    first_night:
+      src: d7b9b89d7f
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: 0814b47c53
+      en:
+      - As the 'Undertaker', the Drunk only wakes on nights after an execution; their information may be false.
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies (Travellers
+        do not count).
+      - The Recluse can register as evil or as the Demon for the Empath, Fortune Teller and Chef – use sparingly.
+      - The Monk protects from night 2 and cannot choose themselves.
+      - If the Imp kills themselves, the Scarlet Woman (the only Minion) becomes the Imp – regardless of the number
+        of living players; wake her immediately and tell her.
+    tips:
+      src: 4b03d9a501
+      en:
+      - Keep the Drunk-Undertaker information plausible (e.g. a different Townsfolk character rather than a Minion)
+        so the Drunk does not stand out immediately.
+      - Put the Fortune Teller's red herring on an active player – that creates good discussions.
+  tb-09-spion:
+    title:
+      src: a96e7b64fc
+      en: The Spy in the Grimoire
+    rationale:
+      src: aea20b032d
+      en: |-
+        Lots of starting information against an evil team that knows everything: the Spy sees the Grimoire every night
+        and can register as good, as a Townsfolk or as an Outsider, while the Recluse works in the opposite direction.
+        Librarian, Investigator and Chef can therefore point at the wrong players. The Empath is the only genuine
+        recurring source of information (and Spy and Recluse can bend it through registration too) – the Spy knows this
+        and the Imp will attack the Empath early. The Virgin can confirm a real Townsfolk; if the Spy nominates her, they
+        may register as a Townsfolk, are executed and seem good in the process. A Drunk believes they are the Fortune
+        Teller and may give false yes/no answers. (Revised after balance review round 2: Butler replaced by Drunk.)
+    bluff_notes:
+      src: 041d4003a3
+      en: |-
+        The Spy knows the Grimoire and can feed the Imp consistent Washerwoman information. Ravenkeeper is safe because
+        it only does something on a night death. Soldier explains why the supposed Soldier does not die at night.
+    first_night:
+      src: f4cb87c784
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Drunk - believes they are the Fortune Teller; wake them as the Fortune Teller, the information may be false.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: ef2d5dfbe3
+      en:
+      - If the Spy nominates the Virgin, they may register as a Townsfolk and are then executed immediately.
+      - Spy and Recluse only register as a type/alignment; they do not gain another character's ability.
+      - The Drunk is woken like the Fortune Teller; their answers may be false.
+    tips:
+      src: 0e9b4dd09e
+      en:
+      - Use registrations sparingly; one confusing piece of information per night is enough.
+      - Give the Spy enough time at night to read the Grimoire.
+  tb-09-gift-und-gin:
+    title:
+      src: d689dd3025
+      en: Poison and Gin
+    rationale:
+      src: 7af0b026fb
+      en: |-
+        Two unreliable sources – the Poisoner and a Drunk who believes they are the Empath – against characters that
+        can decide the game instantly: Slayer and Saint. With Chef, Fortune Teller and Undertaker, good has three
+        genuine sources of information, plus the Mayor as an endgame character. For evil, every night is a trade-off:
+        neutralise the Slayer, poison the Fortune Teller or deceive the Undertaker? Without a Scarlet Woman, a Slayer
+        hit on the Imp decides the game. For experienced groups who love misinformation.
+    bluff_notes:
+      src: 7b333a8e1f
+      en: |-
+        Ravenkeeper and Monk are hard to disprove. Washerwoman fits because the Poisoner can corrupt night-1
+        information – a contradictory Washerwoman then looks poisoned rather than lying. The Virgin is deliberately not
+        a bluff: if a real Townsfolk nominates her, nothing happens, and the bluff comes under pressure.
+    first_night:
+      src: b796e2d0c0
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Drunk - believes they are the Empath; wake them as the Empath, the information may be false.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: 61fd63ac8b
+      en:
+      - A poisoned Slayer uses up their ability even if they hit the Imp.
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives. If only three
+        players are alive and there is no execution, good wins.
+      - The Undertaker only wakes on nights after an execution.
+    tips:
+      src: 37df0bb029
+      en:
+      - Keep the Drunk-Empath numbers internally consistent, but do not deliberately steer them towards the Saint
+        – otherwise the Storyteller decides the game.
+      - Do not artificially increase the pressure on the Saint; the players should walk into the trap or spot it
+        on their own.

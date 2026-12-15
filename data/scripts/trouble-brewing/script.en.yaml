@@ -1,0 +1,88 @@
+# Englische Übersetzung von script.yaml (Rollen-Zusammenfassungen) – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+roles:
+  washerwoman:
+    src: c914c892a8
+    en: Learns on night 1 that one of two players has a particular Townsfolk character.
+  librarian:
+    src: cefe11404e
+    en: Learns on night 1 that one of two players has a particular Outsider character (or that no Outsiders are
+      in play).
+  investigator:
+    src: 83f2e0c2cb
+    en: Learns on night 1 that one of two players has a particular Minion character.
+  chef:
+    src: 2e801f6663
+    en: Learns on night 1 how many pairs of evil players sit directly next to each other.
+  empath:
+    src: 4963b34d04
+    en: Learns each night how many of their two living neighbours are evil.
+  fortuneteller:
+    src: d27d9f9154
+    en: Picks two players each night and learns whether one of them is the Demon; one good player permanently reads
+      as the Demon (red herring).
+  undertaker:
+    src: c35b7f57c1
+    en: Learns each night except the first which character was executed today.
+  monk:
+    src: aad2e54326
+    en: Each night except the first, picks another player who is safe from the Demon.
+  ravenkeeper:
+    src: b6671ce005
+    en: If they die at night, they pick a player and learn that player's character.
+  virgin:
+    src: f50001d313
+    en: The first time they are nominated, if the nominator is a Townsfolk, the nominator is executed immediately.
+  slayer:
+    src: 7f46d32d6b
+    en: Once per game, publicly picks a player during the day – if it is the Demon, the Demon dies.
+  soldier:
+    src: 7e3156a06e
+    en: Is safe from the Demon.
+  mayor:
+    src: d144442df6
+    en: If only three players are alive and no execution happens, good wins; if they die at night, someone else
+      may die instead.
+  butler:
+    src: d746d3e6f0
+    en: Picks a master each night and may only vote if that master is voting too.
+  drunk:
+    src: 373638ca14
+    en: Does not know they are the Drunk; believes they have a Townsfolk character, but its ability does not work.
+  recluse:
+    src: 2544a3f0fa
+    en: Might register as evil, as a Minion or as a Demon – even after dying.
+  saint:
+    src: e44b02985c
+    en: If the Saint is executed, good loses.
+  poisoner:
+    src: d8f668e704
+    en: Poisons one player each night until the following dusk.
+  spy:
+    src: 4cdda5a478
+    en: Sees the Grimoire each night; might register as good, as a Townsfolk or as an Outsider.
+  scarletwoman:
+    src: 86878d77eb
+    en: If the Demon dies while at least five players are alive, she becomes the Demon.
+  baron:
+    src: c6f1ab2299
+    en: Setup – two extra Outsiders are in play.
+  imp:
+    src: 875b343106
+    en: Kills each night except the first; if it kills itself, a Minion becomes the Imp.
+  scapegoat:
+    src: f1720b970d
+    en: If a player of their alignment is executed, they may die instead.
+  gunslinger:
+    src: cfd6be2485
+    en: After the first vote of the day, may pick a player who voted – that player dies.
+  beggar:
+    src: 5d4428f4fd
+    en: Needs a vote token to vote; if a dead player gives them one, they learn that player's alignment.
+  bureaucrat:
+    src: 5983e867ce
+    en: Picks a player each night whose vote counts three times the next day.
+  thief:
+    src: e4d185bff0
+    en: Picks a player each night whose vote counts negatively the next day.

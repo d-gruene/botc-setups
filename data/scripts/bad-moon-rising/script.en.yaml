@@ -1,0 +1,102 @@
+# Englische Übersetzung von script.yaml (Rollen-Zusammenfassungen) – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+roles:
+  grandmother:
+    src: 5a7206900c
+    en: Knows a good player and their character from night 1 (the grandchild); if the Demon kills the grandchild,
+      she dies too.
+  sailor:
+    src: d176a47454
+    en: Picks a living player each night – one of the two is drunk until dusk; while sober, the Sailor cannot die.
+  chambermaid:
+    src: 957ad28ff1
+    en: Picks two other living players each night and learns how many of them woke tonight because of their own
+      ability.
+  exorcist:
+    src: bfaa49fb1f
+    en: Each night except the first, picks a player (not the same as before); if it is the Demon, the Demon does
+      not wake and learns who the Exorcist is.
+  innkeeper:
+    src: 73a38a6dc6
+    en: Each night except the first, picks two players who cannot die; one of them is drunk until dusk.
+  gambler:
+    src: eafbc2b4a2
+    en: Each night except the first, guesses a player's character – if wrong, the Gambler dies.
+  gossip:
+    src: 52a590dc84
+    en: Makes a public statement during the day; if it is true, a player dies that night.
+  courtier:
+    src: 38d897f8fd
+    en: Once per game at night, picks a character – it is drunk for three days and nights.
+  professor:
+    src: 19e5600d1c
+    en: Once per game at night (not night 1), picks a dead player – if they are a Townsfolk, they come back to life.
+  minstrel:
+    src: a650e9c888
+    en: If a Minion dies by execution, all other players (except Travellers) are drunk until the next dusk.
+  tealady:
+    src: 163454a149
+    en: If both of her living neighbours are good, they cannot die.
+  pacifist:
+    src: d3af747c8d
+    en: Executed good players might not die.
+  fool:
+    src: 0a9587b8f3
+    en: Does not die the first time they would.
+  tinker:
+    src: 8016d83864
+    en: Might die at any time (at the Storyteller's discretion).
+  moonchild:
+    src: 75ff508f0b
+    en: When the Moonchild dies, they pick a living player – if that player is good, they die.
+  goon:
+    src: 0927dcf2fe
+    en: The first player to pick the Goon with their ability at night is drunk; the Goon switches to that player's
+      alignment.
+  lunatic:
+    src: 05266ef4e1
+    en: Believes they are the Demon; the real Demon knows who the Lunatic is and whom they pick at night.
+  godfather:
+    src: 5b20c5477c
+    en: Knows which Outsiders are in play; if an Outsider dies during the day, they kill a player that night. Setup
+      – one Outsider more or fewer.
+  devilsadvocate:
+    src: cf9a697774
+    en: Picks a living player each night (not the same as before); if that player is executed the next day, they
+      do not die.
+  assassin:
+    src: d1b9fdac66
+    en: Once per game at night (not night 1), picks a player – they die even if they would be protected.
+  mastermind:
+    src: 02315cf1ae
+    en: If the Demon dies by execution, play continues for one more day; if a player is executed then, their team
+      loses.
+  zombuul:
+    src: 8bab1a0f43
+    en: Kills at night (not night 1) only if nobody died today; its first death is only apparent.
+  pukka:
+    src: dfa709f57f
+    en: Poisons one player each night; the previously poisoned player dies and becomes healthy.
+  shabaloth:
+    src: 21ddd97f99
+    en: Kills two players each night except the first; a previously chosen player might be brought back to life.
+  po:
+    src: b108f31363
+    en: May kill a player at night (not night 1); if it chose nobody last time, it kills three.
+  apprentice:
+    src: 91343414fb
+    en: On the first night gains the ability of a Townsfolk (if good) or a Minion (if evil).
+  matron:
+    src: fe9d30b0b7
+    en: During the day may have up to three pairs of players swap seats; nobody may leave their seat for private
+      chats.
+  judge:
+    src: 2d5599e932
+    en: Once per game, when someone else nominated, may force the current execution to happen or to fail.
+  bishop:
+    src: 2219bd9ce1
+    en: Only the Storyteller nominates; at least one nomination per day targets the opposing alignment.
+  voudon:
+    src: b43bc13202
+    en: Only they and the dead may vote (the dead without vote tokens); the 50% threshold does not apply.

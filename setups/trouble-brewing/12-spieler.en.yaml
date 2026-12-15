@@ -1,0 +1,120 @@
+# Englische Übersetzung von 12-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-12-einsteiger:
+    title:
+      src: d1b0401822
+      en: Following the Trail
+    rationale:
+      src: 72525ec140
+      en: 'Librarian and Investigator point at Outsiders and Minions early, Empath and Fortune Teller provide ongoing
+        info, and the Undertaker confirms executions. The Recluse can register as evil, and a Drunk thinks they
+        are the Chef and may give a wrong number. The Virgin gives good a safe anchor. (Revised after balance critique:
+        Soldier replaced by Empath, Drunk as Chef.)'
+    bluff_notes:
+      src: 378bcf24c8
+      en: Washerwoman can be shaped freely, Mayor is inconspicuous. Butler is a believable Outsider bluff because
+        two Outsiders are in play. Chef is the Drunk's fake character.
+    first_night:
+      src: ea506be9bc
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Drunk - thinks they are the Chef; wake them like the Chef, the info may be wrong.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring.
+    watch_out:
+      src: 991b311c66
+      en:
+      - The Drunk is woken like the Chef; their number may be wrong.
+      - The Recluse can register as evil or as a Minion/Demon to the Investigator, Empath, Fortune Teller, Undertaker
+        and Ravenkeeper.
+      - A poisoned player may get false info; poison never kills and ends at the next dusk.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: c477b45f34
+      en:
+      - Feel free to let the Librarian point at the Recluse – that is fair, instructive info.
+      - In large games, go through the night in the Grimoire beforehand and wake players briskly.
+  tb-12-heilige-trunkenheit:
+    title:
+      src: f37aab859c
+      en: Holy Inebriation
+    rationale:
+      src: 7c7f12d9ed
+      en: A Drunk thinks they are the Slayer – their shot always fails, even on the Demon – and can lead good down
+        a false trail. The Saint forces good to take Librarian info seriously. Mayor and Virgin give good a solid
+        endgame, and the Poisoner can bend any of the info.
+    bluff_notes:
+      src: 96de9782e2
+      en: Monk, Ravenkeeper and Soldier are hard to disprove without a night death. Slayer is the Drunk's fake character.
+    first_night:
+      src: c219fb3732
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Empath - show the number of evil living neighbours.
+    watch_out:
+      src: 53c1e33908
+      en:
+      - The Drunk Slayer has no effect; their shot is still used up.
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives. With three players
+        alive and no execution, good wins.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: 98565846f7
+      en:
+      - The Librarian can show the Saint or the Drunk – both are fair info.
+      - A poisoned Saint does not make good lose when executed.
+  tb-12-schattenspiel:
+    title:
+      src: b23f32383a
+      en: Shadow Play
+    rationale:
+      src: e9d916f687
+      en: 'Poisoner and Spy together: evil knows everything and can corrupt one piece of info every night. A Drunk
+        thinks they are the Fortune Teller, and the Recluse bends registrations. Good has hard tools in Slayer,
+        Virgin and Ravenkeeper – but the Spy knows each of them. The Spy knows the Ravenkeeper – a clever Imp avoids
+        them at night.'
+    bluff_notes:
+      src: ba35bb001c
+      en: The Spy can make Washerwoman and Chef consistent; Soldier explains nights without a death on the bluffer.
+        Fortune Teller is the Drunk's fake character.
+    first_night:
+      src: 3d16570fa0
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Drunk - thinks they are the Fortune Teller; wake them like the Fortune Teller, the info may be wrong.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 4442645c23
+      en:
+      - The Drunk is woken like the Fortune Teller; their answers may be wrong.
+      - The Spy may register as good, Townsfolk or Outsider – only to characters that are in play.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - A poisoned or drunk Slayer still uses up their ability.
+    tips:
+      src: 4ecc39f6ef
+      en:
+      - Don't stack poison and registration on the same piece of info – otherwise good has no chance.
+      - Give the Spy enough time at night to read the Grimoire.

@@ -1,0 +1,82 @@
+# Englische Übersetzung von 06-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-06-einsteiger:
+    title:
+      src: 520daeaa7a
+      en: Small Circle, Slow Death
+    rationale:
+      src: 632baa2cc9
+      en: Bad Moon Rising with 6 players is officially not recommended – this bag keeps the risk low. The Zombuul
+        only kills after days with no death, the Professor's resurrection gives good a second chance, and the Grandmother
+        and Chambermaid provide information. The Tinker gives the Storyteller a lever to keep the game open.
+    bluff_notes:
+      src: f1a6638340
+      en: 'With fewer than 7 players, the Demon gets no bluffs. A good fit for the Zombuul: a character with no
+        night-time information (e.g. Pacifist or Minstrel), so they don''t have to invent numbers; the Fool does
+        not fit, because their apparent death is announced as a death.'
+    first_night:
+      src: 7240deaf43
+      en:
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 277a61bdc6
+      en:
+      - 'Teensyville: no Minion/Demon info and no bluffs; the Minion and the Demon do not know each other.'
+      - 'The Zombuul only kills on nights after a day with no death (only an actual death counts – if an executed
+        player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead; it lives
+        on and registers as dead.'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Professor can resurrect a dead Townsfolk once per game, from night 2.
+      - If the Demon kills the Grandmother's grandchild, she dies too.
+      - The Tinker can die at any time – a Storyteller tool to keep the game open.
+    tips:
+      src: 5b3c5a04c3
+      en:
+      - Only let the Tinker die if the game would otherwise tip too quickly in good's favour.
+      - Explain the Zombuul in general terms before the game (only kills after days with no death), but never comment
+        on it during the game.
+  bmr-06-giftiger-tee:
+    title:
+      src: 156efc375a
+      en: Poisoned Tea
+    rationale:
+      src: d15d110346
+      en: 'The Pukka kills slowly and poisons along the way – good gets time, but unreliable information. The Tea
+        Lady protects, the Grandmother knows a good player, and the Chambermaid uncovers waking patterns. (Revised:
+        Pacifist replaced with Chambermaid so that good has ongoing information.) The Moonchild can take a good
+        player with them when they die. The Mastermind turns the Demon''s execution into an intermediate step rather
+        than a win.'
+    bluff_notes:
+      src: 64ff7def25
+      en: With fewer than 7 players, the Demon gets no bluffs. For the Pukka, the Fool or Innkeeper work well as
+        a self-chosen claim.
+    first_night:
+      src: 56edcbd056
+      en:
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 91a4ff2d7e
+      en:
+      - 'Teensyville: no Minion/Demon info and no bluffs; the Minion and the Demon do not know each other.'
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. Nobody dies
+        on night 1.
+      - 'Tea Lady: if both living neighbours are good, they cannot die.'
+      - 'Chambermaid: counts how many of the two chosen players woke tonight due to their own ability.'
+      - 'Moonchild: when they learn they have died, they publicly choose a living player; if that player is good,
+        they die that night (protected players do not).'
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+    tips:
+      src: db464fb30a
+      en:
+      - Read up on Pukka interactions (Tea Lady) in the almanac beforehand.
+      - After the Demon's execution with the Mastermind alive, simply keep playing – never explain why.

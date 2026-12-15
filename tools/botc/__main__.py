@@ -10,6 +10,8 @@
   coverage                 Welche Skript/Spielerzahl-Kombinationen fehlen noch?
   site --out DIR           statische Webseite (GitHub Pages) erzeugen
   fetch-assets [--lang de] Rollennamen-Übersetzung und Token-Bild-URLs aus offiziellen Quellen abrufen
+  i18n sync [pfade…]       englische Begleitdateien anlegen/abgleichen (fehlende/veraltete Felder leeren)
+  i18n check [pfade…]      fehlende oder veraltete Übersetzungen auflisten (Exit 1, falls welche fehlen)
 """
 from __future__ import annotations
 
@@ -144,6 +146,27 @@ def cmd_fetch_assets(args) -> int:
     return 0
 
 
+def cmd_i18n(args) -> int:
+    from . import i18n
+    files = all_setup_files(args.paths)
+    # Rollen-Zusammenfassungen nur ohne Pfadangabe – so kollidieren parallele Läufe auf Einzeldateien nicht
+    scripts = [] if args.paths else script_ids()
+    problems, todo = [], 0
+    for sid in scripts:
+        if args.action == "sync":
+            todo += i18n.sync_roles(sid)
+        problems += [f"{i18n.role_translation_path(sid)}: {p}" for p in i18n.check_roles(sid)]
+    for f in files:
+        _, setups = load_file(f)
+        if args.action == "sync":
+            todo += i18n.sync_setup_file(f, setups)
+        problems += [f"{i18n.translation_path(f)}: {p}" for p in i18n.check_setup_file(f, setups)]
+    for p in problems:
+        print(p)
+    print(f"\n{len(problems)} Felder ohne gültige Übersetzung")
+    return 1 if problems and args.action == "check" else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="botc")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -159,6 +182,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("calibrate"); p.add_argument("scripts", nargs="*"); p.set_defaults(f=cmd_calibrate)
     p = sub.add_parser("coverage"); p.set_defaults(f=cmd_coverage)
     p = sub.add_parser("site"); p.add_argument("--out", default="_site"); p.set_defaults(f=cmd_site)
+    p = sub.add_parser("i18n"); p.add_argument("action", choices=["sync", "check"]); p.add_argument("paths", nargs="*"); p.set_defaults(f=cmd_i18n)
     p = sub.add_parser("fetch-assets"); p.add_argument("--lang", default="de"); p.set_defaults(f=cmd_fetch_assets)
     args = ap.parse_args(argv)
     return args.f(args)

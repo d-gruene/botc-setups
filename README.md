@@ -40,12 +40,12 @@ und Erzeugen und Prüfen sind getrennt.
 | `config/generation.yaml` | Skripte, Spielerzahlen, Schwierigkeitsprofile, Simulation an/aus |
 | `data/` | Verteilungstabelle, Rollendaten, Lints, Eichung je Skript, deutsche Rollennamen, Token-Bild-URLs |
 | `knowledge/` | Recherchierte Empfehlungen (mit Quellen) und Projektgrundsätze |
-| `setups/` | **Ergebnisse** – eine YAML-Datei je Skript und Spielerzahl |
+| `setups/` | **Ergebnisse** – eine YAML-Datei je Skript und Spielerzahl, dazu `*.en.yaml` mit den englischen Texten |
 | `reviews/` | Prüfberichte der KI-Prüfer je Datei |
 | `simulations/` | Berichte der optionalen Simulation |
 | `tools/botc/` | Python-Werkzeuge (Validierung, Heuristik, Kandidaten, Webseite) |
 | `tests/` | Regeltests, Eichung an offiziellen Empfehlungen, Prüfung aller Setups |
-| `.claude/agents/` | `setup-designer`, `regel-pruefer`, `balance-kritiker`, `recherche`, `spiel-simulator` |
+| `.claude/agents/` | `setup-designer`, `regel-pruefer`, `balance-kritiker`, `uebersetzer`, `recherche`, `spiel-simulator` |
 | `.claude/skills/` | `setups-erzeugen`, `setups-pruefen`, `skript-hinzufuegen`, `recherche-aktualisieren`, `spiel-simulieren` |
 
 ## Branching-Modell

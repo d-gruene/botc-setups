@@ -1,0 +1,127 @@
+# Englische Übersetzung von 13-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-13-einsteiger:
+    title:
+      src: bb8f3e22db
+      en: The Grand Council
+    rationale:
+      src: 67d73bd4b0
+      en: 'Nine Townsfolk, no Outsiders: the Librarian usually learns 0 – though the Spy may register as an Outsider.
+        Plenty of info gives even large groups enough to talk about. Three Minions push back: the Poisoner corrupts,
+        the Spy knows everything, and the Scarlet Woman catches the first Imp death.'
+    bluff_notes:
+      src: f92ff07afd
+      en: Monk and Mayor are inconspicuous, Fortune Teller is bold – the Spy can help the Imp invent consistent
+        yes/no answers.
+    first_night:
+      src: 9ca0e22c5a
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 0fe9d89f52
+      en:
+      - With 0 Outsiders the Librarian is shown 0 – unless they are poisoned or the Spy registers as an Outsider.
+      - The Spy may register as good, Townsfolk or Outsider – only to characters that are in play.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: b4da88fc54
+      en:
+      - In large games, go through the night in the Grimoire beforehand and wake players briskly.
+      - 'With three Minions the Minion info matters: wake all Minions at the same time and show them the Imp.'
+  tb-13-ratssitzung:
+    title:
+      src: 33519c6a25
+      en: Council by Night
+    rationale:
+      src: 74c72d707b
+      en: 'Nine Townsfolk without Outsiders: the Librarian usually learns 0 – though the Spy may register as an
+        Outsider. Fortune Teller and Undertaker provide ongoing info; Slayer, Virgin, Soldier, Monk and Mayor give
+        good many tools for the endgame. Poisoner and Spy know where good is strong; the Scarlet Woman catches an
+        Imp discovered early. (Replaces, after balance critique, the Baron variant "The Baron''s Ball", because
+        Baron bags at 13 players are too complex for intermediate and the expert variant already
+        has a Baron.)'
+    bluff_notes:
+      src: e583fd2220
+      en: Investigator lets the Imp incriminate one of their own Minions. Chef and Ravenkeeper are hard to disprove.
+        Empath only with the Spy's help, who can supply consistent numbers every night.
+    first_night:
+      src: 728a434c49
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: 13de5bff3f
+      en:
+      - With 0 Outsiders the Librarian is shown 0 – unless they are poisoned or the Spy registers as an Outsider.
+      - A poisoned or drunk Slayer still uses up their ability.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: 12b3d84cee
+      en:
+      - 'With three Minions, run the Minion info carefully: wake all Minions at the same time and show them the
+        Imp.'
+      - In large games, go through the night in the Grimoire beforehand and wake players briskly.
+  tb-13-gift-und-gefolge:
+    title:
+      src: 85ce0f5164
+      en: Poison and Retinue
+    rationale:
+      src: 82381c7d74
+      en: The Baron brings a Drunk (thinks they are the Chef) and a Recluse; on top of that, the Poisoner poisons
+        every night. Good has strong ongoing info (Empath, Fortune Teller, Undertaker) but must always ask which
+        of it is corrupted. The Mayor offers an alternative path to victory.
+    bluff_notes:
+      src: 402cebd73d
+      en: Librarian fits because Outsiders are in play; the Imp doesn't know them but can guess a plausible pairing.
+        Ravenkeeper and Soldier are safe. Chef is the Drunk's fake character.
+    first_night:
+      src: 1a419c77f3
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Drunk - thinks they are the Chef; wake them like the Chef, the info may be wrong.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if either is
+        the Demon or the red herring.
+    watch_out:
+      src: bc970401a8
+      en:
+      - 'Baron: two extra Outsiders instead of Townsfolk. 7 Townsfolk, 2 Outsiders, 3 Minions, 1 Demon.'
+      - The Drunk is woken like the Chef; their number may be wrong.
+      - A poisoned player gets arbitrary info; poison never kills and ends at the next dusk.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives. With three players
+        alive and no execution, good wins.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before, the Scarlet Woman takes precedence.
+    tips:
+      src: 236df231d2
+      en:
+      - Poison and Drunk together are hard on good – keep misinformation consistent, not random.
+      - In large games, go through the night in the Grimoire beforehand and wake players briskly.

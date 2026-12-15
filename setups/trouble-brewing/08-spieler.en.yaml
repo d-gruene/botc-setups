@@ -1,0 +1,115 @@
+# Englische Übersetzung von 08-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-08-einsteiger:
+    title:
+      src: 63820b4091
+      en: The Virgin and the Butler
+    rationale:
+      src: d8cbf99620
+      en: |-
+        A calm beginner bag without characters that end the game abruptly: Investigator and Chef give clear hints, the
+        Undertaker confirms executions, and the Monk protects. The Virgin teaches how to confirm a Townsfolk. The Butler
+        shows newcomers a simple Outsider restriction. The Scarlet Woman is the safety net for evil.
+    bluff_notes:
+      src: 350ba0d827
+      en: |-
+        Washerwoman is night-1 information the Imp can shape freely; Empath is bolder because a number is needed every night; Ravenkeeper is safe.
+        The Virgin is in play – she is ruled out as a bluff.
+    first_night:
+      src: a57cfca3a5
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Investigator - show two players and a Minion character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: 3842f0de2e
+      en:
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk, they are executed immediately.
+      - The Investigator shows the Scarlet Woman (unless they are affected by something else).
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies.
+      - The Butler may only vote if their master is also voting.
+      - 'Virgin trap: if a Townsfolk nominates the Virgin, they are executed immediately – that is the day''s execution;
+        point out to newcomers that nobody else can be executed afterwards.'
+    tips:
+      src: 08b19d100f
+      en:
+      - Briefly explain the Virgin rule before day 1 – it is the best 'aha' moment for newcomers.
+      - 'Many active characters: wake players briskly at night so the game does not stall.'
+  tb-08-heilig-und-vergiftet:
+    title:
+      src: a6a1512b95
+      en: Holy and Poisoned
+    rationale:
+      src: fe14793f3d
+      en: |-
+        Solid information (Washerwoman, Chef, Empath) meets two characters that can decide the game instantly: the
+        Slayer and the Saint. The Poisoner can defuse the Slayer or corrupt information so that good executes the
+        Saint. The Ravenkeeper punishes a careless Imp.
+    bluff_notes:
+      src: e8f367e929
+      en: |-
+        Investigator can steer the Poisoner onto a good player. Monk and Undertaker are believable because they are
+        not active on night 1. Soldier as an alternative.
+    first_night:
+      src: f846bccb85
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+    watch_out:
+      src: 7956d02d82
+      en:
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned.
+      - A poisoned Slayer uses up their ability even if they hit the Imp.
+      - A poisoned Ravenkeeper learns a false character when they die.
+    tips:
+      src: f99257cee8
+      en:
+      - Use poison so that it stays plausible – e.g. shift an Empath number by one.
+      - The Saint should decide for themselves when to come out; do not help along with hints.
+  tb-08-spion-und-saeufer:
+    title:
+      src: bbf2a92250
+      en: Spy and Drunkard
+    rationale:
+      src: 249fd508a6
+      en: |-
+        A Drunk believes they are the Investigator and may point at innocent players, while the Spy sees everything and
+        can register as good. The Librarian can uncover the Drunk – but the Spy may also register as an Outsider. Monk
+        and Mayor give good a strong endgame; Empath and Undertaker are the only ongoing information. A bag full of
+        double bluffs.
+    bluff_notes:
+      src: ca43a7f5c9
+      en: |-
+        Washerwoman and Chef are night-1 information that the Spy can make consistent. Ravenkeeper is safe.
+        Investigator is the Drunk's apparent character and therefore not a bluff.
+    first_night:
+      src: 1fd9bb2810
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Drunk - believes they are the Investigator; wake them as the Investigator, the information may be false.
+      - Empath - show the number of evil living neighbours.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: e8dc581b1e
+      en:
+      - The Drunk is woken like the Investigator; their information may be false.
+      - The Spy may register as an Outsider for the Librarian.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - 'Spy and Drunk together: the Spy sees who the Drunk is and can tell the Imp.'
+    tips:
+      src: 1fa55d271b
+      en:
+      - The Drunk-Investigator information should match the Spy's bluffing behaviour so that a believable rumour
+        forms.
+      - Give the Spy enough time at night to read the Grimoire.

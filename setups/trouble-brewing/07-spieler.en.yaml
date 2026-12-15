@@ -1,0 +1,118 @@
+# Englische Übersetzung von 07-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-07-einsteiger:
+    title:
+      src: 58bd3f5391
+      en: Plenty of Light, One Shadow
+    rationale:
+      src: 4b5dfe4087
+      en: |-
+        With 7 players there are no Outsiders: the Librarian learns "0" and therefore knows for certain that nobody is
+        an Outsider – a good anchor for newcomers. Chef and Fortune Teller provide information, the Undertaker confirms
+        executions, and the Monk protects from night 2. Without poison or a Drunk, all information is true; the tension
+        comes from the question of who is lying. The Scarlet Woman makes sure that an Imp found early does not end the
+        game immediately.
+    bluff_notes:
+      src: e371efc08f
+      en: |-
+        Washerwoman can be made up freely; Ravenkeeper and Soldier are hard to disprove without a night death.
+        Empath as an alternative only if the Imp is confident they can give a consistent number every night.
+    first_night:
+      src: 309881e650
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: 149e926e95
+      en:
+      - With 0 Outsiders the Librarian is shown 0 – that is real and valuable information.
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies.
+      - If the Imp kills themselves, the Scarlet Woman (the only Minion) becomes the Imp – regardless of the number
+        of living players, as long as she is alive.
+      - The Undertaker only wakes on nights after an execution.
+    tips:
+      src: 1a44aa7bb4
+      en:
+      - With nothing but true information, good often finds the Imp quickly; the Scarlet Woman is the counterweight
+        – do not give her away prematurely.
+      - Put the Fortune Teller's red herring on a good player who talks a lot.
+  tb-07-giftige-faehrten:
+    title:
+      src: 95b7e64255
+      en: Poisoned Trails
+    rationale:
+      src: 4b2553a628
+      en: |-
+        A classic Poisoner bag without Outsiders: Washerwoman and Investigator provide strong night-1 information, the
+        Undertaker confirms executions, and the Ravenkeeper can see a character when they die. The Poisoner has to
+        decide every night which information to corrupt. The Soldier forces the Imp to choose their targets carefully.
+    bluff_notes:
+      src: 1a97746980
+      en: |-
+        Librarian is strong here: with 0 Outsiders the Imp can claim "0" and be right. Chef fits because a 0 is
+        plausible with two evil players. Monk explains nights without a death. Empath only for bold Imps who want to
+        invent a number every night.
+    first_night:
+      src: 4def83c9e5
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Investigator - show two players and a Minion character that one of them has.
+    watch_out:
+      src: 808cfd6032
+      en:
+      - The Poisoner chooses first every night; the poisoning lasts until the next dusk.
+      - A poisoned Ravenkeeper may learn a false character when they die.
+      - The Soldier is only safe from the Demon; if poisoned, the Imp can kill them.
+      - The Undertaker only wakes on nights after an execution.
+    tips:
+      src: 2ebafaa9d2
+      en:
+      - Keep false information from poison believable – a plausible lie is better than an absurd one.
+      - The Investigator (when not poisoned) necessarily shows the Poisoner, because they are the only Minion.
+  tb-07-letzter-schuss:
+    title:
+      src: 351d47d9ff
+      en: The Last Shot
+    rationale:
+      src: 34236aa9cb
+      en: |-
+        Two ways to decide the game instantly: the Slayer can shoot the Imp, and the Mayor wins in the final without an
+        execution. The Poisoner has to keep an eye on both while also disrupting the Fortune Teller and the
+        Investigator. Without a Scarlet Woman, any hit on the Imp ends the game – for experienced groups who love the
+        pressure and the bluffs around the Slayer's shot.
+    bluff_notes:
+      src: edfa57da5a
+      en: |-
+        Washerwoman, Monk and Ravenkeeper are hard to verify. Soldier as an alternative if the Imp wants to present
+        themselves as untouchable.
+    first_night:
+      src: 9369031a84
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+    watch_out:
+      src: 58b750cdf0
+      en:
+      - A poisoned Slayer uses up their ability even if they hit the Imp.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - If only three players are alive and there is no execution, good wins through the Mayor.
+      - If the Imp kills themselves, the Poisoner becomes the Imp, as long as they are alive.
+    tips:
+      src: 291bcedc9b
+      en:
+      - Use Mayor redirects deliberately to keep the game exciting – not every time.
+      - If an evil player claims to be the Slayer and shoots, simply nothing happens – do not give any hints.

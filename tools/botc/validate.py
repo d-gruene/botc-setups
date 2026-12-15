@@ -86,9 +86,12 @@ def validate_file(path: Path) -> dict[str, list[Issue]]:
 
 
 def all_setup_files(paths: list[str] | None = None) -> list[Path]:
+    """Setup-Dateien; Übersetzungs-Begleitdateien (*.en.yaml) werden ausgelassen."""
+    from .i18n import is_translation_file
     if paths:
         out = []
         for p in map(Path, paths):
             out += sorted(p.rglob("*.yaml")) if p.is_dir() else [p]
-        return out
-    return sorted(SETUPS.rglob("*.yaml"))
+    else:
+        out = sorted(SETUPS.rglob("*.yaml"))
+    return [p for p in out if not is_translation_file(p)]

@@ -1,0 +1,118 @@
+# Englische Übersetzung von 12-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-12-einsteiger:
+    title: {src: 8eb8bbbd44, en: Moonstruck}
+    rationale:
+      src: ab46ddc36f
+      en: The Po can charge up and then strike three times – good has to interpret quiet nights. Sailor, Pacifist
+        and Professor provide safety, Courtier and Minstrel shut down evil. Tinker and Moonchild add an element
+        of chance.
+    bluff_notes:
+      src: cb70cb978b
+      en: Innkeeper and Fool explain nights without a death, Gambler is hard to disprove.
+    first_night:
+      src: ee820a92b7
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Sailor - have them choose a living player; one of the two (Storyteller decides) is drunk until dusk.
+      - Courtier - may choose a character once per game; that character is drunk for three nights and three days.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 9756517f8b
+      en:
+      - If the Po chooses nobody, they choose three players the next night.
+      - The Assassin kills once per game from night 2 onwards – even players who would otherwise be protected.
+      - 'Mastermind: if the Demon is executed, there is one more day. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - 'Moonchild: when they learn that they died, they publicly choose a living player; if that player is good,
+        they die that night (protected players do not).'
+      - The Tinker can die at any time – a Storyteller tool to keep the game close.
+    tips:
+      src: 63481a4973
+      en:
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'
+      - Announce Po nights without a choice inconspicuously.
+  bmr-12-pate:
+    title:
+      src: 7a8adbe8de
+      en: The Godfather
+    rationale:
+      src: 8db382e7ae
+      en: The Godfather removes an Outsider – only the Tinker remains. If the Tinker dies during the day, the Godfather
+        may kill at night. The Zombuul only kills after days without a death, and the Mastermind extends the game.
+        Good has lots of information and protection through Pacifist and Fool.
+    bluff_notes:
+      src: 3211515f14
+      en: Sailor and Innkeeper explain surviving attacks, Courtier is a once-per-game ability.
+    first_night:
+      src: 16f9acbc08
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Godfather - show the Outsider characters that are in play.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 5c95a681d8
+      en:
+      - 'Godfather: one Outsider more or fewer than usual. Here: 8 Townsfolk, 1 Outsider, 2 Minions, 1 Demon.'
+      - 'Godfather: if an Outsider dies during the day, the Godfather kills a player that night – at most one per
+        night; if the Outsider survives their execution, the Godfather does not kill.'
+      - 'The Zombuul only kills on nights after a day on which nobody died (only an actual death counts – if an
+        executed player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead;
+        it lives on and registers as dead.'
+      - 'Mastermind: if the Demon is executed, there is one more day. If a good player is then executed, evil wins;
+        if an evil player or nobody is executed, good wins (only if the Mastermind is alive).'
+      - The Tinker can die at any time – a Storyteller tool to keep the game close.
+    tips:
+      src: 86610d1076
+      en:
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'
+      - Announce the Zombuul's apparent death just like a real one.
+  bmr-12-wahnsinnige-nacht:
+    title:
+      src: 403dd057b6
+      en: Two Maws
+    rationale:
+      src: ed4e1ca08d
+      en: A Lunatic also believes they are the Shabaloth; only the real one kills. Devil's Advocate and Assassin
+        support evil, and the Goon disrupts every choice. Good has Sailor, Pacifist, Courtier and Minstrel.
+    bluff_notes:
+      src: 85e33b8dba
+      en: Innkeeper, Tea Lady and Fool explain surviving attacks. Grandmother as an alternative.
+    first_night:
+      src: dd660c094e
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them as if they were the Demon: point to as many arbitrary players as there are Minions
+        in play, and show three bluffs (these may be in play).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic.'
+      - Sailor - have them choose a living player; one of the two (Storyteller decides) is drunk until dusk.
+      - Courtier - may choose a character once per game; that character is drunk for three nights and three days.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 5d383f9268
+      en:
+      - 'Lunatic: is woken like the Demon; the real Demon learns who the Lunatic is and whom they choose. The Lunatic''s
+        choices have no effect.'
+      - From night 2, the Shabaloth kills two players; one of the players chosen the previous night may be brought
+        back to life.
+      - The Assassin kills once per game from night 2 onwards – even players who would otherwise be protected.
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - 'Goon: the first player who chooses them with their ability at night is drunk until dusk; the Goon takes
+        on that player''s alignment (so it only changes if their alignments differ).'
+    tips:
+      src: ef40f0f6f0
+      en:
+      - Track the Lunatic and the Shabaloth separately in the Grimoire.
+      - 'With several Minions, do the Minion info carefully: wake them all at once and show them the Demon.'
