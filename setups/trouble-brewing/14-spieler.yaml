@@ -1,0 +1,146 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 14
+variants:
+- id: tb-14-einsteiger
+  title: Laternen in der Nacht
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, librarian, investigator, chef, fortuneteller, undertaker, monk, virgin, soldier]
+    outsiders: [drunk]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: ravenkeeper
+  travellers: {count: 0}
+  bluffs:
+    recommended: [empath, mayor, butler]
+    notes: Der Spy hilft dem Imp, glaubwürdige Empath-Zahlen zu erfinden. Mayor ist unauffällig, Butler ein plausibler
+      Outsider-Bluff. Ravenkeeper ist die Scheinrolle des Drunk.
+  rationale: |-
+    Neun Townsfolk mit vielen Infos, ein Drunk, der sich für den Ravenkeeper hält, und drei Minions. Gut hat
+    genug Material zum Abgleichen; Böse hält mit Gift, Spionage und dem Sicherheitsnetz der Scarlet Woman
+    dagegen. Der Drunk wacht nur auf, wenn er nachts stirbt – ein sanfter Einstieg in Fehlinformation.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk-Ravenkeeper wacht nur auf, wenn er nachts stirbt; seine Info darf falsch sein.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
+    - Die Virgin reagiert nur auf die erste Nominierung und nur, wenn ein Townsfolk sie nominiert; der Spy darf
+      dabei als Townsfolk registrieren.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+    - Bei vielen Infos die Fehlinformationen auf ein, zwei Spieler pro Nacht begrenzen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Spy
+  metrics: {balance_z: 0.38, complexity_pct: 22}
+- id: tb-14-drei-gesichter
+  title: Drei Gesichter
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [investigator, chef, empath, fortuneteller, virgin, soldier, mayor]
+    outsiders: [recluse, butler, drunk]
+    minions: [baron, spy, scarletwoman]
+    demon: imp
+  drunk_as: librarian
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, undertaker, saint]
+    alternatives: [monk]
+    notes: Der Saint-Bluff ist mit drei Outsidern im Spiel glaubwürdig und schützt vor Hinrichtung. Washerwoman
+      und Undertaker kann der Spy stimmig machen. Librarian ist die Scheinrolle des Drunk.
+  rationale: |-
+    Der Baron bringt drei Outsider: Recluse, Butler und einen Drunk, der sich für den Librarian hält und
+    womöglich falsche Outsider benennt. Gut hat mit Empath, Fortune Teller und Investigator gute Infos und mit
+    Soldier und Mayor ein starkes Endspiel. Spy und Scarlet Woman machen Böse robust.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Drunk - glaubt, Librarian zu sein; wie Librarian wecken, Info darf falsch sein.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 3 Outsider, 3 Minions, 1 Dämon.'
+    - Der Drunk wird wie der Librarian geweckt; seine Info darf falsch sein.
+    - Der Spy darf als gut, Townsfolk oder Outsider registrieren – nur gegenüber Rollen, die im Spiel sind.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    tips:
+    - Die Outsider-Zahl ist für Gut ein Rätsel – Librarian-Claims werden spannend.
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Baron
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Librarian
+  metrics: {balance_z: -0.24, complexity_pct: 62}
+- id: tb-14-schuss-im-nebel
+  title: Ein Schuss im Nebel
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, librarian, investigator, undertaker, monk, ravenkeeper, slayer, soldier, mayor]
+    outsiders: [drunk]
+    minions: [poisoner, spy, scarletwoman]
+    demon: imp
+  drunk_as: fortuneteller
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, empath, butler]
+    notes: Chef und Empath kann der Spy stimmig machen; Butler ist ein glaubwürdiger Outsider-Bluff. Fortune Teller
+      ist die Scheinrolle des Drunk.
+  rationale: |-
+    Viele harte Werkzeuge für Gut – Slayer, Mayor, Soldier, Monk, Ravenkeeper – aber nur unsichere laufende
+    Infos: Der „Fortune Teller“ ist ein Drunk. Poisoner und Spy wissen, wo Gut stark ist, und setzen gezielt an.
+    Ein Beutel für Gruppen, die gern bluffen und Druck machen. Der Spy kennt den Ravenkeeper – ein kluger Imp meidet ihn nachts.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Fortune Teller zu sein; wie Fortune Teller wecken, Info darf falsch sein.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Fortune Teller geweckt; seine Antworten dürfen falsch sein.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
+      drei Lebenden ohne Hinrichtung gewinnt Gut.
+    - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
+      greift zuerst die Scarlet Woman.
+    tips:
+    - Gift bevorzugt auf Slayer oder Mayor kann das Spiel kippen – bewusst dosieren.
+    - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Spy
+  metrics: {balance_z: -0.24, complexity_pct: 62}
