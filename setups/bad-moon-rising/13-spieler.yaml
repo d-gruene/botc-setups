@@ -5,7 +5,7 @@ variants:
 - id: bmr-13-einsteiger
   title: Volles Wirtshaus
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, innkeeper, gambler, gossip, courtier, minstrel, fool]
     outsiders: []
@@ -52,7 +52,7 @@ variants:
 - id: bmr-13-gift-und-gewalt
   title: Gift und Gewalt
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, exorcist, innkeeper, professor, minstrel, tealady]
     outsiders: [tinker]
@@ -82,7 +82,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
@@ -100,7 +100,7 @@ variants:
 - id: bmr-13-der-schlafende
   title: Der Schlafende
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chambermaid, exorcist, gambler, gossip, courtier, professor, minstrel, tealady]
     outsiders: [goon]
@@ -126,7 +126,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
       Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
       als tot.'

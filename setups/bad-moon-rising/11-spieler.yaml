@@ -5,7 +5,7 @@ variants:
 - id: bmr-11-einsteiger
   title: Der lange Atem
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, gossip, courtier, professor, minstrel, tealady]
     outsiders: [moonchild]
@@ -19,7 +19,8 @@ variants:
       Der Scheintod des Zombuul würde ihn entlarven.'
   rationale: |-
     Der Zombuul tötet nur nach Tagen ohne Tod – Gut muss jeden Tag abwägen, ob eine Hinrichtung lohnt. Der Devil's
-    Advocate rettet Böse vor der Hinrichtung, der Assassin trifft einmal unaufhaltsam. Gut hat Infos (Grandmother, Chambermaid, Gossip),
+    Advocate bewahrt einen gewählten Spieler – meist einen bösen – vor dem Hinrichtungstod, der Assassin trifft
+    einmal unaufhaltsam. Gut hat Infos (Grandmother, Chambermaid, Gossip),
     Courtier und Minstrel gegen Böse und den Professor als zweite Chance.
   storyteller_notes:
     first_night:
@@ -53,7 +54,7 @@ variants:
 - id: bmr-11-doppelschlag
   title: Doppelschlag
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, exorcist, innkeeper, professor, minstrel, tealady]
     outsiders: [goon]
@@ -96,7 +97,7 @@ variants:
 - id: bmr-11-giftmischer
   title: Gift und Wahn
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chambermaid, exorcist, innkeeper, gambler, gossip, professor, fool]
     outsiders: [lunatic]

@@ -81,3 +81,33 @@ Basisverteilung 12 Spieler: 7 Townsfolk / 2 Outsider / 2 Minions / 1 Dämon ([Se
 1. Nacht-1-Punkt Lunatic: „Lunatic - wie den Dämon (Shabaloth) wecken: beliebige Spieler als seine Minions zeigen, drei Bluffs zeigen. Kein Angriffsziel, weil der Shabaloth in Nacht 1 nicht handelt.“
 2. Dämon-Info um „und den Lunatic (Token und Spieler)“ ergänzen.
 3. Rationale: „Ein Lunatic hält sich ebenfalls für den Shabaloth; nur der echte tötet.“
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 0 Warnungen (nur Hinweise); Diff `git diff 14971e1 HEAD -- setups/`; Nacht-1-Listen mit `python3 -m botc nightorder` verglichen (alle gleich); Verteilung und Bluffs (gut, nicht im Spiel) für jede geänderte Variante von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft. Der Hinweis `bmr-zombuul-fool-bluff` erscheint bei jedem Zombuul, auch ohne Fool-Bluff (Lint-Bedingung `all: [zombuul]`). Das ist kein Befund.
+
+### bmr-12-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Assassin-Text | generisch (vorher Beispiele, die nicht im Spiel sind) ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-12-pate – BESTANDEN MIT ANMERKUNGEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Zombuul) | behoben ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Befund R1 (Godfather-Beispiel Tinker) | aufgelöst: Outsider jetzt Tinker (statt Goon). 8/1/2/1 ✓; Rationale „übrig bleibt nur der Tinker“ ✓; Goon-Reste entfernt ✓; Tinker-Hinweis korrekt ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather), [Tinker](https://wiki.bloodontheclocktower.com/Tinker) |
+| Godfather-Satz neu | **Beispiel nennt eine Rolle, die nicht im Spiel ist** | siehe unten |
+
+Anmerkung: „überlebt der Outsider (z. B. durch den Devil's Advocate), nicht.“ Minions hier sind Godfather und Mastermind; einen Devil's Advocate gibt es nicht. Das verstößt gegen `regeldetails.md` („Schutzbeispiele nur mit Rollen nennen, die im Spiel sind“). Im Spiel kann der **Pacifist** einen hingerichteten (guten) Tinker retten. Der Fool schützt nur sich selbst. [Pacifist](https://wiki.bloodontheclocktower.com/Pacifist)
+**Korrektur:** „(z. B. durch den Devil's Advocate)“ → „(z. B. durch den Pacifist)“.
+
+### bmr-12-wahnsinnige-nacht – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Lunatic-Ziel in Nacht 1) | behoben: kein Ziel mehr (Shabaloth handelt erst ab Nacht 2) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Shabaloth](https://wiki.bloodontheclocktower.com/Shabaloth) |
+| Befund R1 (Dämon-Info) | behoben ✓ | Lunatic |
+| Befund R1 (Rationale „Gut sieht zwei Shabaloths“) | behoben: „hält sich ebenfalls für den Shabaloth; nur der echte tötet“ ✓ | Lunatic |
+| Goon-Dauer, Assassin-Text | behoben ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon) |

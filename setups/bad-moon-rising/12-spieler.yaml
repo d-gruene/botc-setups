@@ -5,7 +5,7 @@ variants:
 - id: bmr-12-einsteiger
   title: Mondsüchtig
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, courtier, professor, minstrel, pacifist]
     outsiders: [tinker, moonchild]
@@ -50,7 +50,7 @@ variants:
 - id: bmr-12-pate
   title: Der Pate
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, gambler, gossip, professor, minstrel, pacifist, fool]
     outsiders: [tinker]
@@ -76,7 +76,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 2 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
       Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
       als tot.'
@@ -96,7 +96,7 @@ variants:
 - id: bmr-12-wahnsinnige-nacht
   title: Zwei Schlünde
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [sailor, chambermaid, gambler, courtier, professor, minstrel, pacifist]
     outsiders: [goon, lunatic]

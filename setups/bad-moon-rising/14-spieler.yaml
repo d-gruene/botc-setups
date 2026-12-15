@@ -5,7 +5,7 @@ variants:
 - id: bmr-14-einsteiger
   title: Sichere Mauern
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, exorcist, innkeeper, gossip, professor, minstrel, tealady]
     outsiders: [tinker]
@@ -51,7 +51,7 @@ variants:
 - id: bmr-14-schleichendes-gift
   title: Schleichendes Gift
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, exorcist, innkeeper, gambler, courtier, minstrel, fool]
     outsiders: [moonchild]
@@ -99,7 +99,7 @@ variants:
 - id: bmr-14-schattendaemon
   title: Schattendämon
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chambermaid, exorcist, innkeeper, gossip, courtier, professor, minstrel, tealady]
     outsiders: [tinker, lunatic]
@@ -130,7 +130,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
       des Lunatic haben keine Wirkung.'
     - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.

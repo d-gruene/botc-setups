@@ -85,3 +85,39 @@ Basisverteilung 15 Spieler: 9 Townsfolk / 2 Outsider / 3 Minions / 1 Dämon ([Se
 5. **Godfather + Devil's Advocate:** Überlebt ein hingerichteter Outsider durch den Devil's Advocate, tötet der Godfather nicht. Beispiele im Godfather-Satz nur mit Outsidern nennen, die im Spiel sind. [Godfather](https://wiki.bloodontheclocktower.com/Godfather)
 6. **Assassin + Goon:** Der Goon stirbt und wird böse. Ein betrunkener Assassin tötet ihn nicht, der Goon wird trotzdem böse. [Assassin](https://wiki.bloodontheclocktower.com/Assassin)
 7. **Po:** Nacht 1 und eine Exorcist-Nacht zählen nicht als „niemand gewählt“. [Po](https://wiki.bloodontheclocktower.com/Po)
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 0 Warnungen (nur Hinweise); Diff `git diff 14971e1 HEAD -- setups/`; Nacht-1-Listen mit `python3 -m botc nightorder` verglichen (alle gleich); Verteilung und Bluffs (gut, nicht im Spiel) für jede geänderte Variante von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft. Der Hinweis `bmr-zombuul-fool-bluff` erscheint bei jedem Zombuul, auch ohne Fool-Bluff (Lint-Bedingung `all: [zombuul]`). Das ist kein Befund.
+
+### bmr-15-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Zombuul) | behoben ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Befund R1 (Godfather „z. B. Tinker“) | behoben: Beispiel entfernt, Devil's-Advocate-Fall ergänzt, der Devil's Advocate ist im Spiel ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+
+### bmr-15-giftiger-mond – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Goon-Dauer (R1 optional) | ergänzt ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon) |
+| Assassin-Text | generisch ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-15-schlachtfest – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Lunatic-Ziel in Nacht 1) | behoben: kein Ziel (`lunatic_as: po`) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Po](https://wiki.bloodontheclocktower.com/Po) |
+| Befund R1 (Dämon-Info) | behoben ✓ | Lunatic |
+| Verteilung neu | Basis 9/2/3/1, Godfather +1 → 8/3/3/1; tatsächlich 8 TF, 3 OS (Goon, Lunatic, Tinker), 3 M (Godfather, Devil's Advocate, Assassin), 1 D (Shabaloth) = 15 ✓; Zählangabe „8 Townsfolk, 3 Outsider“ ✓; 0 Traveller ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather), [Setup](https://wiki.bloodontheclocktower.com/Setup) |
+| Nacht 1 neu | Minion-Info → Lunatic → Dämon-Info → Sailor → Courtier → Godfather → Devil's Advocate → Chambermaid, identisch mit `nightorder` ✓. Der Godfather sieht Goon, Lunatic und Tinker | Godfather |
+| Godfather-Sätze | korrekt; der Devil's Advocate ist im Spiel ✓. Stirbt der Lunatic oder Tinker tagsüber, löst das ebenfalls aus | Godfather, [Tinker](https://wiki.bloodontheclocktower.com/Tinker) |
+| Mastermind-Reste | nur noch im „Überarbeitet“-Vermerk ✓ | – |
+| Bluffs neu | grandmother, professor, fool + pacifist – gut, nicht im Spiel ✓ (Shabaloth, Fool-Bluff zulässig) | – |
+
+Optional: einen Tinker-Hinweis in `watch_out` aufnehmen („kann jederzeit sterben“) und Tinker im Tipp zur Buchführung ergänzen.
+
+### Vorschlag für regeldetails.md (Runde 2)
+
+- **Textbausteine an das Setup anpassen:** Der neue Godfather-Baustein „(z. B. durch den Devil's Advocate)“ wurde auch in Varianten ohne Devil's Advocate übernommen (bmr-12-pate, bmr-13-der-schlafende; in BMR 06–10 auch bmr-07-patenonkel, bmr-08-almanach, bmr-10-paten-und-patienten). Das Rettungsbeispiel muss eine Rolle nennen, die im Spiel ist: Devil's Advocate, Pacifist (nur gute Outsider) oder Tea Lady (Nachbarn gut). Gibt es keine, fällt die Klammer weg. Ein Lint `godfather-da-example` (Text enthält „Devil's Advocate“, Rolle fehlt) würde das abfangen. [Godfather](https://wiki.bloodontheclocktower.com/Godfather)

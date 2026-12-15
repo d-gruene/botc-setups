@@ -5,7 +5,7 @@ variants:
 - id: bmr-15-einsteiger
   title: Der Pate lädt ein
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, gambler, gossip, courtier, professor, minstrel, pacifist, fool]
     outsiders: [moonchild]
@@ -34,7 +34,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 10 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
       Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
       als tot.'
@@ -54,7 +54,7 @@ variants:
 - id: bmr-15-giftiger-mond
   title: Giftiger Mond
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [sailor, chambermaid, innkeeper, gambler, gossip, professor, minstrel, tealady, pacifist]
     outsiders: [goon, moonchild]
@@ -102,7 +102,7 @@ variants:
 - id: bmr-15-schlachtfest
   title: Schlachtfest
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [sailor, chambermaid, exorcist, innkeeper, gambler, courtier, minstrel, tealady]
     outsiders: [goon, lunatic, tinker]
@@ -135,7 +135,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 3 Outsider, 3 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - Der Shabaloth tötet ab Nacht 2 zwei Spieler; einer der in der Vornacht Gewählten kann wiederbelebt werden.
     - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
       des Lunatic haben keine Wirkung.'

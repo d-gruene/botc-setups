@@ -81,3 +81,35 @@ Basisverteilung 11 Spieler: 7 Townsfolk / 1 Outsider / 2 Minions / 1 Dämon ([Se
 2. Dämon-Info: „… seine Minions, drei Bluffs und den Lunatic (Token und Spieler).“
 
 Vorschläge für regeldetails.md: gesammelt in `reviews/bad-moon-rising/15-spieler.md`.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 0 Warnungen (nur Hinweise); Diff `git diff 14971e1 HEAD -- setups/`; Nacht-1-Listen mit `python3 -m botc nightorder` verglichen (alle gleich); Verteilung und Bluffs (gut, nicht im Spiel) für jede geänderte Variante von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft. Der Hinweis `bmr-zombuul-fool-bluff` erscheint bei jedem Zombuul, auch ohne Fool-Bluff (Lint-Bedingung `all: [zombuul]`). Das ist kein Befund.
+
+### bmr-11-einsteiger – BESTANDEN MIT ANMERKUNGEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Zombuul) | behoben: „nur ein tatsächlicher Tod zählt – überlebt ein Hingerichteter, darf er töten“ ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Mastermind → Assassin | 7/1/2/1 ✓; Assassin ab Nacht 2, nicht in first_night ✓; Mastermind-Reste entfernt ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+| Bluffs neu | gambler, sailor, pacifist + innkeeper – gut, nicht im Spiel ✓; „Kein Fool-Bluff“ korrekt begründet ✓ | Zombuul |
+| Rationale | ungenau: „Der Devil's Advocate rettet Böse vor der Hinrichtung“ | siehe unten |
+
+Anmerkung: Der Devil's Advocate wählt einen **beliebigen** lebenden Spieler, nicht nur böse. Das ist derselbe Befund wie in BMR 10 (Runde 2). **Korrektur:** „Der Devil's Advocate bewahrt einen gewählten Spieler – meist einen bösen – vor dem Hinrichtungstod“. [Devil's Advocate](https://wiki.bloodontheclocktower.com/Devil%27s_Advocate)
+
+### bmr-11-doppelschlag – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Goon-Dauer) | behoben ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon) |
+| Fool → Grandmother | 7/1/2/1 ✓; Grandmother in Nacht 1 vor Chambermaid ✓ | [Grandmother](https://wiki.bloodontheclocktower.com/Grandmother) |
+| Assassin-Text | generisch, keine Rollen mehr genannt, die nicht im Spiel sind ✓ | Assassin |
+| Bluffs neu | sailor, gambler, fool + courtier – gut, nicht im Spiel ✓ (Dämon Shabaloth, Fool-Bluff zulässig) | – |
+
+### bmr-11-giftmischer – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Lunatic-Ziel in Nacht 1) | anders gelöst: `lunatic_as` von po auf **pukka** geändert. Damit ist die Wahl in Nacht 1 richtig („Als Schein-Pukka einen Spieler wählen lassen … keine Wirkung“) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Pukka](https://wiki.bloodontheclocktower.com/Pukka) |
+| Befund R1 (Dämon-Info) | behoben: Lunatic-Token und -Spieler, danach das Lunatic-Ziel ✓ | Lunatic |
+| Rationale | „hält sich ebenfalls für den Pukka“ passt zu `lunatic_as` ✓ | – |

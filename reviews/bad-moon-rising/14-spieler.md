@@ -80,3 +80,31 @@ Basisverteilung 14 Spieler: 9 Townsfolk / 1 Outsider / 3 Minions / 1 Dämon ([Se
 **Urteil: DURCHGEFALLEN** – Korrektur:
 1. Nacht-1-Punkt Lunatic: „Lunatic - wie den Dämon (Po) wecken: beliebige Spieler als seine Minions zeigen, drei Bluffs zeigen. Kein Angriffsziel, weil der Po in Nacht 1 nicht handelt.“
 2. Dämon-Info um „und den Lunatic (Token und Spieler)“ ergänzen.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 0 Warnungen (nur Hinweise); Diff `git diff 14971e1 HEAD -- setups/`; Nacht-1-Listen mit `python3 -m botc nightorder` verglichen (alle gleich); Verteilung und Bluffs (gut, nicht im Spiel) für jede geänderte Variante von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft. Der Hinweis `bmr-zombuul-fool-bluff` erscheint bei jedem Zombuul, auch ohne Fool-Bluff (Lint-Bedingung `all: [zombuul]`). Das ist kein Befund.
+
+### bmr-14-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Pacifist, Fool → Grandmother, Chambermaid | 9/1/3/1 ✓; Nacht 1: Sailor → Devil's Advocate → Grandmother → Chambermaid ✓ | [Grandmother](https://wiki.bloodontheclocktower.com/Grandmother), [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Rationale | Schutzrollen (Sailor, Innkeeper, Tea Lady, Exorcist) alle im Spiel ✓ | – |
+| Bluffs neu | gambler, courtier, fool + pacifist – gut, nicht im Spiel ✓ (Shabaloth, Fool-Bluff zulässig) | – |
+| Assassin-Text | generisch ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-14-schleichendes-gift – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Pacifist → Chambermaid | 9/1/3/1 ✓; Chambermaid in Nacht 1 nach Grandmother ✓; keine Pacifist-Reste im Text ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Bluffs neu | professor, tealady, pacifist + gossip – gut, nicht im Spiel ✓ | – |
+
+### bmr-14-schattendaemon – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Lunatic-Ziel in Nacht 1) | behoben: kein Ziel (Po handelt in Nacht 1 nicht) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Po](https://wiki.bloodontheclocktower.com/Po) |
+| Befund R1 (Dämon-Info) | behoben ✓ | Lunatic |
+| Godfather-Satz | ergänzt; Devil's Advocate ist im Spiel ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |

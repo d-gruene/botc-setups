@@ -72,3 +72,35 @@ Basisverteilung 13 Spieler: 9 Townsfolk / 0 Outsider / 3 Minions / 1 Dämon ([Se
 | Bluffs | Sailor, Fool, Pacifist (+ Chambermaid) – gut, nicht im Spiel | – |
 
 **Urteil: BESTANDEN MIT ANMERKUNGEN** – Zombuul-Satz präzisieren: „Zählt nur, wenn tatsächlich jemand gestorben ist.“ Beim Godfather das Beispiel „z. B. Tinker“ durch „hier: der Goon“ ersetzen.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 0 Warnungen (nur Hinweise); Diff `git diff 14971e1 HEAD -- setups/`; Nacht-1-Listen mit `python3 -m botc nightorder` verglichen (alle gleich); Verteilung und Bluffs (gut, nicht im Spiel) für jede geänderte Variante von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft. Der Hinweis `bmr-zombuul-fool-bluff` erscheint bei jedem Zombuul, auch ohne Fool-Bluff (Lint-Bedingung `all: [zombuul]`). Das ist kein Befund.
+
+### bmr-13-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Assassin-Text | generisch ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-13-gift-und-gewalt – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Fool → Grandmother | 8/1/3/1 ✓ (Godfather +1); Grandmother in Nacht 1 nach Pukka, vor Chambermaid ✓ | [Grandmother](https://wiki.bloodontheclocktower.com/Grandmother) |
+| Godfather-Satz (R1 optional) | ergänzt; Devil's Advocate ist hier im Spiel ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+| Bluffs neu | gambler, courtier, pacifist + fool – gut, nicht im Spiel ✓ (Dämon Pukka, Fool-Bluff zulässig) | – |
+| Rationale | Schutzrollen-Aufzählung ohne Fool ✓; „Überarbeitet“-Vermerk sachlich ✓ | – |
+
+### bmr-13-der-schlafende – BESTANDEN MIT ANMERKUNGEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Zombuul) | behoben ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Befund R1 (Godfather „z. B. Tinker“) | behoben, aber neues Beispiel nicht im Spiel | siehe unten |
+| Innkeeper → Chambermaid | 8/1/3/1 ✓; Chambermaid in Nacht 1 nach Godfather ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Goon-Dauer | behoben ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon) |
+| Bluffs neu | sailor, innkeeper, pacifist + grandmother – gut, nicht im Spiel ✓; „Kein Fool-Bluff“ korrekt ✓ | – |
+
+Anmerkung: „überlebt der Outsider (z. B. durch den Devil's Advocate), nicht.“ Minions hier sind Godfather, Assassin und Mastermind; einen Devil's Advocate gibt es nicht. Im Spiel kann nur die **Tea Lady** einen hingerichteten Goon retten, und das nur, wenn beide lebenden Nachbarn gut sind. [Tea Lady](https://wiki.bloodontheclocktower.com/Tea_Lady)
+**Korrektur:** „(z. B. durch den Devil's Advocate)“ → „(z. B. durch die Tea Lady)“.
