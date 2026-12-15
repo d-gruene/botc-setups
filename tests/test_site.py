@@ -44,3 +44,8 @@ def test_scripts_sorted_by_difficulty(tmp_path):
     build(tmp_path)
     index = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert index.index("trouble-brewing.html") < index.index("bad-moon-rising.html")
+
+
+def test_initials_hidden_behind_loaded_token_image():
+    from botc.site import CSS
+    assert ".disc:has(img) .ini{visibility:hidden}" in CSS
