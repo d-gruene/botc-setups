@@ -70,3 +70,10 @@ Spy-Wirkung auf den Fortune Teller behauptet, falsch gezählte Rollen, Spielerta
   (zu Recht) blockiert. Lösung: Framework per Merge hereinholen. Regel im Skill ergänzt.
 - **Bluffs regelbasiert:** Für BMR 16–20 werden Bluffs aus einer festen Präferenzliste mit geprüften
   Kurzbegründungen gewählt – weniger Freitext, weniger Fehlerfläche.
+
+## Praxistest 4 – Merge-Ablauf (2026-12-15)
+
+Die Setup-PRs zielten auf `framework/praxistest-1` statt auf `main`. Nach dem Merge von PR #1 stellte GitHub ihr
+Ziel nicht um (das passiert nur, wenn der Ziel-Branch gelöscht wird). PR #3–#7 landeten daher nur im
+Framework-Branch, `main` bekam keinen Push, und der Pages-Workflow lief nicht. Korrektur: PR vom Framework-Branch
+nach `main`; künftig zielen alle PRs direkt auf `main`.

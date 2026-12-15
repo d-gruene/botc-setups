@@ -1,0 +1,188 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 19
+variants:
+- id: bmr-19-einsteiger
+  title: Der Pate schläft
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [innkeeper, professor, fool, chambermaid, gossip, gambler, pacifist, grandmother, minstrel, tealady]
+    outsiders: [goon]
+    minions: [devilsadvocate, godfather, assassin]
+    demon: zombuul
+  travellers:
+    count: 4
+    pool: [apprentice, matron, judge, bishop]
+    evil_max: 0
+    notes: 'Traveller wählen ihre Rolle selbst. Für Einsteiger zuerst Apprentice, Matron oder Judge anbieten; Bishop
+      und Voudon verändern das Nominieren bzw. Abstimmen grundlegend. Bewusste Einsteiger-Entscheidung: alle Traveller
+      gut halten (das Wiki nennt bei 3–5 Travellern sonst „einen, manchmal zwei“ böse). Bei 4 Travellern ist der
+      Pool zwangsläufig größer – dann auch Bishop zulassen und vorher erklären.'
+  bluffs:
+    recommended: [sailor, courtier, tinker]
+    notes: Sailor erklärt, warum er nachts nicht stirbt; Courtier ist eine einmalige Fähigkeit, die schwer zu überprüfen
+      ist; Tinker ist ein Outsider-Bluff, der einen plötzlichen Tod erklären kann.
+  rationale: |-
+    Der Godfather nimmt einen Outsider weg – nur der Goon bleibt. Der Zombuul tötet nur nach Tagen ohne Tod, der
+    Devil's Advocate bewahrt einen gewählten Spieler vor dem Hinrichtungstod. Zehn Townsfolk mit vielen Infos und Schutz.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 10 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
+      Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
+      als tot.'
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
+      der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
+    - Der Devil's Advocate kann den Zombuul nicht wählen, solange dieser als tot registriert.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
+      Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
+    tips:
+    - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Zombuul
+  - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
+  metrics: {balance_z: 0.36, complexity_pct: 16}
+- id: bmr-19-doppelter-po
+  title: Doppelter Po
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [tealady, gambler, pacifist, exorcist, gossip, courtier, professor, sailor, grandmother]
+    outsiders: [lunatic, goon]
+    minions: [mastermind, devilsadvocate, assassin]
+    demon: po
+  lunatic_as: po
+  travellers:
+    count: 4
+    pool: [apprentice, matron, judge, bishop, voudon]
+    evil_max: 1
+    notes: 'Alle fünf Traveller aus Bad Moon Rising passen; der Storyteller legt die Gesinnung fest, eher gut. Richtwert:
+      höchstens 1 böse(r) Traveller.'
+  bluffs:
+    recommended: [fool, innkeeper, chambermaid]
+    alternatives: [minstrel]
+    notes: 'Fool erklärt einen überlebten Angriff; Innkeeper erklärt Nächte ohne Tod; Chambermaid verlangt jede
+      Nacht stimmige Zahlen – anspruchsvoll. Alternative: Minstrel ist passiv und kaum zu widerlegen.'
+  rationale: |-
+    Der Lunatic glaubt, der Po zu sein; nur der echte Po tötet. Exorcist und
+    Courtier sind die Antworten von Gut, der Goon stört jede Wahl.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    watch_out:
+    - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
+      des Lunatic haben keine Wirkung.'
+    - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
+      Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
+    tips:
+    - Lunatic und echten Dämon getrennt im Grimoire führen.
+    - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Po
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  metrics: {balance_z: -0.01, complexity_pct: 63}
+- id: bmr-19-schlachthaus
+  title: Schlachthaus
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [courtier, exorcist, tealady, chambermaid, sailor, gossip, gambler, fool]
+    outsiders: [lunatic, goon, tinker]
+    minions: [assassin, godfather, devilsadvocate]
+    demon: shabaloth
+  lunatic_as: po
+  travellers:
+    count: 4
+    pool: [apprentice, matron, judge, bishop, voudon]
+    evil_max: 1
+    notes: 'Alle fünf Traveller aus Bad Moon Rising passen; Bishop und Voudon sorgen für besonders ungewöhnliche
+      Tage. Richtwert: höchstens 1 böse(r) Traveller.'
+  bluffs:
+    recommended: [innkeeper, professor, grandmother]
+    alternatives: [pacifist]
+    notes: 'Innkeeper erklärt Nächte ohne Tod; Professor ist eine einmalige Fähigkeit, die noch „aufgehoben“ sein
+      kann; Grandmother kann einen Enkel behaupten, den niemand prüfen kann. Alternative: Pacifist ist passiv und
+      kaum zu widerlegen.'
+  rationale: |-
+    Der Shabaloth tötet zwei pro Nacht, ein Lunatic hält sich für den Po. Der Godfather bringt einen dritten Outsider
+    (Tinker); Goon und drei Minions machen das Spiel unberechenbar, Gut setzt auf Schutz und den Exorcist.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
+      Bluffs zeigen (dürfen im Spiel sein).'
+    - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
+      zeigen und auf den Lunatic deuten.'
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 3 Outsider, 3 Minions, 1 Dämon.'
+    - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
+      des Lunatic haben keine Wirkung.'
+    - Der Shabaloth tötet ab Nacht 2 zwei Spieler; einer der in der Vornacht Gewählten kann wiederbelebt werden.
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
+      Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
+    tips:
+    - Lunatic und echten Dämon getrennt im Grimoire führen.
+    - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+    - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Travellers
+  - https://wiki.bloodontheclocktower.com/Shabaloth
+  - https://wiki.bloodontheclocktower.com/Assassin
+  metrics: {balance_z: -1.25, complexity_pct: 63}
