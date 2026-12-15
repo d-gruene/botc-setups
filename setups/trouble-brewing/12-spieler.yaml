@@ -143,7 +143,7 @@ variants:
 - id: tb-12-ohne-gift
   title: Der Säufer in der Bibliothek
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, fortuneteller, undertaker, monk, ravenkeeper, mayor]
     outsiders: [butler, drunk]
@@ -207,7 +207,7 @@ variants:
 - id: tb-12-armenhaus
   title: Das Armenhaus
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, empath, fortuneteller]
     outsiders: [butler, drunk, recluse, saint]
@@ -256,7 +256,8 @@ variants:
       der Fehler im Rückblick erklärbar bleibt.
     - Recluse-Registrierungen dosieren; mit nur fünf Townsfolk wiegt jede Täuschung schwer.
     - Vor Spielbeginn die Saint-Regel ausdrücklich erklären – eine Hinrichtung des Saint beendet das Spiel sofort
-      mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist; auch der Butler-Meister verrät nichts.
+      mit Sieg für Böse. Keine Hinweise geben, wer der Saint ist; auch nicht, wenn der Butler den Saint als Meister
+      wählt.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Baron
@@ -268,7 +269,7 @@ variants:
 - id: tb-12-klingen-im-dunkeln
   title: Klingen im Dunkeln
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, undertaker, monk, soldier, mayor, slayer]
     outsiders: [butler, saint]

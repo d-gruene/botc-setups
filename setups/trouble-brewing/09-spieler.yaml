@@ -157,7 +157,7 @@ variants:
 - id: tb-09-stimmen-der-toten
   title: Stimmen der Toten
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, librarian, empath, undertaker, ravenkeeper]
     outsiders: [butler, drunk]
@@ -217,7 +217,7 @@ variants:
 - id: tb-09-bollwerk
   title: Das Bollwerk
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [empath, undertaker, monk, soldier, mayor]
     outsiders: [butler, saint]
@@ -273,7 +273,7 @@ variants:
 - id: tb-09-vertauschte-masken
   title: Vertauschte Masken
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, fortuneteller, ravenkeeper, virgin, mayor]
     outsiders: [saint, recluse]

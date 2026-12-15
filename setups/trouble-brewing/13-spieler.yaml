@@ -148,7 +148,7 @@ variants:
 - id: tb-13-totenwache
   title: Totenwache
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chef, investigator, empath, fortuneteller, undertaker, monk, ravenkeeper, virgin, mayor]
     outsiders: []
@@ -222,7 +222,7 @@ variants:
 - id: tb-13-spiegelkabinett
   title: Spiegelkabinett
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, chef, empath, fortuneteller, monk]
     outsiders: [drunk, recluse]
@@ -289,7 +289,7 @@ variants:
 - id: tb-13-ohne-netz
   title: Ohne doppelten Boden
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, empath, undertaker, virgin, slayer, mayor]
     outsiders: [butler, recluse]

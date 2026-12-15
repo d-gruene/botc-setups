@@ -150,7 +150,7 @@ variants:
 - id: tb-10-minion-jagd
   title: Minion-Jagd
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, empath, fortuneteller, ravenkeeper, monk, soldier]
     outsiders: []
@@ -160,13 +160,12 @@ variants:
   bluffs:
     recommended: [librarian, undertaker, mayor]
     alternatives: [washerwoman, virgin]
-    notes: |-
-      Der Librarian ist bei 0 Outsidern ein sicherer Bluff – er „lernt“ nur die 0, was niemand widerlegen kann.
-      Der Undertaker ist eine ruhige Rolle ohne Nacht-1-Info, die man nicht sofort belegen muss; der Mayor passt
-      zu einem Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Washerwoman als Alternative für einen
-      Minion, der gezielt einen Mitspieler „bestätigen“ will. Virgin nur für mutige Bluffer: Nominiert ein
-      Townsfolk den angeblichen Virgin und niemand stirbt, ist der Bluff aufgeflogen. Slayer bewusst nicht
-      empfohlen.
+    notes: 'Der Librarian ist bei 0 Outsidern ein sicherer Bluff – er „lernt“ nur die 0, was niemand widerlegen
+      kann. Der Undertaker ist eine ruhige Rolle ohne Nacht-1-Info, die man nicht sofort belegen muss; der Mayor
+      passt zu einem Bösen, der sich bis ins Endspiel als harmlos verkaufen möchte. Washerwoman als Alternative
+      für einen Minion, der gezielt einen Mitspieler „bestätigen“ will. Virgin nur für mutige Bluffer: Nominiert
+      ein angeblicher Townsfolk den angeblichen Virgin und niemand stirbt, gerät der Bluff unter Druck; erklären
+      lässt sich das nur mit Gift oder einem bösen Nominierer. Slayer bewusst nicht empfohlen.'
   rationale: |-
     Lernrunde mit dem Fokus auf die Minions: Investigator (zeigt eine Minion-Rolle), Chef (Paare böser
     Nachbarn) und Empath zeigen in Richtung der beiden Minions, der Fortune Teller sucht den Imp. Weil die
@@ -217,7 +216,7 @@ variants:
 - id: tb-10-kopfgeld
   title: Kopfgeld auf den Imp
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, empath, undertaker, ravenkeeper, mayor, slayer]
     outsiders: []
@@ -277,7 +276,7 @@ variants:
 - id: tb-10-doppelt-benebelt
   title: Doppelt benebelt
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [empath, fortuneteller, undertaker, virgin, mayor]
     outsiders: [butler, drunk]

@@ -137,7 +137,7 @@ variants:
 - id: tb-08-gift-im-tee
   title: Gift im Tee
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, empath, fortuneteller, monk]
     outsiders: [butler]
@@ -192,7 +192,7 @@ variants:
 - id: tb-08-letzte-kugel
   title: Die letzte Kugel
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, undertaker, ravenkeeper, virgin, slayer]
     outsiders: [recluse]
@@ -247,7 +247,7 @@ variants:
 - id: tb-08-baron-und-gefolge
   title: Zählappell
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chef, undertaker, fortuneteller]
     outsiders: [butler, recluse, drunk]

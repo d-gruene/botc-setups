@@ -144,7 +144,7 @@ variants:
 - id: tb-11-nachtschicht
   title: Nachtschicht
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, chef, empath, undertaker, monk, ravenkeeper, mayor]
     outsiders: [butler]
@@ -198,7 +198,7 @@ variants:
 - id: tb-11-falsche-faehrten
   title: Falsche Fährten
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, fortuneteller, undertaker, virgin, soldier]
     outsiders: [recluse]
@@ -270,7 +270,7 @@ variants:
 - id: tb-11-heiliger-unter-verdacht
   title: Heiliger unter Verdacht
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, empath, fortuneteller, undertaker]
     outsiders: [saint, recluse, butler]

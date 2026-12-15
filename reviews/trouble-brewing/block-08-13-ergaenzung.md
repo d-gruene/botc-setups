@@ -34,3 +34,82 @@ Grundlage: Rollenzählung über alle 36 Beutel (18 geprüft + 18 neu) und paarwe
 ### Feedback zur Heuristik
 - Eine Abwechslungs-Kennzahl fehlt im Tooling. Ein `coverage`-Zusatz, der Rollenhäufigkeit je Block und den maximalen Jaccard zu Nachbarzahlen ausgibt, hätte die Cluster 1–4 automatisch gezeigt.
 - Mehrere Probetausche scheitern knapp am Profil (z = +0,82/+0,85 gegen Obergrenze 0,75 bei fortgeschritten). Das schmale Fortgeschrittenen-Band drängt Designer zu immer gleichen „sicheren“ Kombinationen.
+
+
+## Regelprüfung (Ergänzung, Runde 3 – Abschluss)
+
+Geprüft: nur der Diff `git show HEAD -- setups/` (Commit 480d54f „TB 08-13: Prüfung Runde 2 und Korrekturen“).
+Befehl: `cd tools && python -m botc validate ../setups/trouble-brewing/<NN>-spieler.yaml -v` für 09–13 →
+jeweils 0 Fehler; Warnungen nur tb-spy-saint (09 vertauschte-masken, 12 klingen-im-dunkeln) und P-COMPLEXITY
+(13 totenwache), alle quittiert.
+
+### tb-09-vertauschte-masken
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung 9 Spieler | 5 TF / 2 OS / 1 Minion / 1 Dämon, kein Modifikator – korrekt | player-counts |
+| ID-Umbenennung | konsistent im Setup; alte ID nur noch in historischen Berichten (`reviews/trouble-brewing/09-spieler.md`) | grep |
+| „Spy wird zum Imp, sofern er lebt – unabhängig von der Zahl der Lebenden“ | korrekt (lebender Minion, keine Lebenden-Bedingung) | Wiki Imp |
+| „sofort wecken; ab dann kein Grimoire mehr“ | korrekt (Wecken in derselben Nacht; Spy-Fähigkeit geht mit dem Rollenwechsel verloren) | Wiki Imp |
+| Neuer Tipp: Spy-Saint-Claim, nicht eingreifen | keine Regelbehauptung, Strategiehinweis; konsistent | – |
+
+Urteil: **BESTANDEN**
+
+### tb-10-minion-jagd
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung 10 Spieler | 7 / 0 / 2 / 1 – korrekt | player-counts |
+| Bluffs nicht im Spiel | librarian, undertaker, mayor, washerwoman, virgin – keine im Spiel, kein Outsider-Bluff | Setup |
+| Monk: ab Nacht 2, nicht selbst, vergiftet wirkungslos | korrekt | Wiki Monk, regeldetails |
+| Monk vor Imp in der Nachtreihenfolge; Schutz nur gegen Dämon, nur diese Nacht | korrekt | Wiki Monk (SAFE-Token bis Tagesanbruch) |
+| Nacht 1 ohne Monk | korrekt | Wiki Monk |
+| Rationale „Anders als Volle Information“ | kein Regelinhalt | – |
+| Bluff-Hinweis Virgin: „Nominiert ein Townsfolk den angeblichen Virgin und niemand stirbt, ist der Bluff aufgeflogen.“ | überzeichnet: Ein Poisoner ist im Spiel (vergiftete echte Virgin löst nicht aus), und die Gruppe weiß nicht sicher, ob der Nominierende Townsfolk ist | Wiki Virgin |
+
+Urteil: **BESTANDEN MIT ANMERKUNGEN**. Formulierungsvorschlag: „Nominiert ein angeblicher Townsfolk den
+angeblichen Virgin und niemand stirbt, gerät der Bluff unter Druck; erklären lässt sich das nur mit Gift
+oder einem bösen Nominierer.“
+
+### tb-11-falsche-faehrten
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung 11 Spieler | 7 / 1 / 2 / 1 – korrekt | player-counts |
+| SW nach Imp-Hinrichtung: in der folgenden Nacht wecken, „You are“ + Imp-Token | korrekt | Wiki Scarlet Woman („That night, wake the new Imp …“) |
+| Sprung durch Imp-Selbstmord: sofort wecken, handelt in dieser Nacht nicht | korrekt | Wiki Imp („does not act that same night“) |
+
+Urteil: **BESTANDEN**
+
+### tb-11-heiliger-unter-verdacht
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2: 5 / 3 / 2 / 1 – korrekt | player-counts |
+| „gesunder Saint hingerichtet → Sieg für Böse“ | korrekt; Einschränkung „gesund“ passt zum Poisoner | Wiki Saint, regeldetails |
+
+Urteil: **BESTANDEN**
+
+### tb-12-armenhaus
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Baron +2: 5 / 4 / 2 / 1 – korrekt | player-counts |
+| „Hinrichtung des Saint beendet das Spiel mit Sieg für Böse“ | korrekt; ohne Poisoner keine Vergiftung möglich, daher keine Einschränkung nötig | Wiki Saint |
+| „auch der Butler-Meister verrät nichts“ | keine Regelbehauptung, aber missverständlich (meint: Storyteller gibt keinen Hinweis, falls der Butler den Saint als Meister wählt) | – |
+
+Urteil: **BESTANDEN MIT ANMERKUNGEN** (optional: „…auch nicht, wenn der Butler den Saint als Meister wählt.“)
+
+### tb-13-totenwache
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung 13 Spieler | 9 / 0 / 3 / 1 – korrekt | player-counts |
+| Ersatzopfer vom Monk geschützt oder tot → niemand stirbt | korrekt | Wiki Mayor („that player does not die tonight“) |
+| „einen Soldier gibt es hier nicht“ | korrekt (Soldier nicht im Beutel) | Setup |
+| Ravenkeeper wacht bei umgeleitetem Tod auf | korrekt (Nachttod genügt), Mayor-Seite schweigt dazu | Wiki Ravenkeeper |
+
+Urteil: **BESTANDEN**
+
+
+Die beiden Formulierungsvorschläge (tb-10-minion-jagd bluffs.notes, tb-12-armenhaus tips) wurden wörtlich übernommen; danach status: geprueft für alle 18 neuen Varianten.
