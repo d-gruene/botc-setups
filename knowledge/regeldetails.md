@@ -10,6 +10,9 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - **Scarlet Woman:** Gezählt wird **unmittelbar vor** dem Tod des Dämons: Leben dann mindestens fünf
   Spieler (Traveller zählen nicht), wird sie zum Dämon – auch wenn danach nur noch vier leben.
   [Wiki](https://wiki.bloodontheclocktower.com/Scarlet_Woman)
+- **Virgin:** Die **erste** Nominierung verbraucht die Fähigkeit – egal, wer nominiert. Nur wenn der
+  Nominierende ein Townsfolk ist (oder der Spy als Townsfolk registriert), wird er sofort hingerichtet.
+  [Virgin](https://wiki.bloodontheclocktower.com/Virgin)
 - **Virgin + Spy:** Nominiert der Spy die Virgin, darf er als Townsfolk registrieren – dann wird **er**
   hingerichtet und wirkt dabei gut. Die Virgin „enttarnt“ ihn also nicht.
   [Wiki](https://wiki.bloodontheclocktower.com/Virgin), [Spy](https://wiki.bloodontheclocktower.com/Spy)
@@ -62,6 +65,16 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - **Mastermind:** Wird der Dämon hingerichtet, gibt es einen weiteren Tag. Wird dann ein guter Spieler
   hingerichtet, gewinnt Böse; wird ein böser oder **niemand** hingerichtet, gewinnt Gut. Nur wenn der
   Mastermind lebt. [Mastermind](https://wiki.bloodontheclocktower.com/Mastermind)
+
+## Traveller (16–20 Spieler)
+- Anzahl = Spieler − 15; die Rolle wählt der Spieler, die Gesinnung der Storyteller.
+- „Etwa ein Drittel böse“ ist eine Häufigkeit über viele Spiele, keine harte Obergrenze.
+- Exil ist keine Hinrichtung; nötig ist mindestens die Hälfte **aller** Spieler (Tote eingeschlossen);
+  Fähigkeiten wirken nicht auf ein Exil.
+- Traveller zählen bei der Scarlet-Woman-Grenze (≥5 Lebende) **nicht** mit.
+- Bureaucrat und Thief wachen jede Nacht auf, auch in Nacht 1.
+  [Travellers](https://wiki.bloodontheclocktower.com/Travellers)
+- Ein Saint-Bluff schreckt nur ab – er schützt nicht vor Hinrichtung.
 
 ## Allgemein
 - Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**; bei 5–6 Spielern kennen sich
