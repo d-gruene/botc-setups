@@ -15,8 +15,10 @@ variants:
     count: 5
     pool: [apprentice, matron, judge, bishop, voudon]
     evil_max: 0
-    notes: Traveller wählen ihre Rolle selbst. Für Einsteiger zuerst Apprentice, Matron oder Judge anbieten; Bishop
-      und Voudon verändern das Nominieren bzw. Abstimmen grundlegend. Alle Traveller gut halten.
+    notes: 'Traveller wählen ihre Rolle selbst. Für Einsteiger zuerst Apprentice, Matron oder Judge anbieten; Bishop
+      und Voudon verändern das Nominieren bzw. Abstimmen grundlegend. Bewusste Einsteiger-Entscheidung: alle Traveller
+      gut halten (das Wiki nennt bei 3–5 Travellern sonst „einen, manchmal zwei“ böse). Bei 5 Travellern ist der
+      Pool zwangsläufig größer – dann auch Bishop und Voudon zulassen und vorher erklären.'
   bluffs:
     recommended: [fool, sailor, gambler]
     alternatives: [exorcist]
@@ -46,8 +48,8 @@ variants:
       der Goon nimmt dessen Gesinnung an (wechselt also nur bei abweichender Gesinnung).'
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
-    - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
-      eine Minion-Fähigkeit (böse).
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
     tips:
     - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
     - Bei sehr großen Runden Tageszeiten begrenzen und die Nacht im Grimoire vorab durchgehen.
@@ -57,13 +59,13 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Po
   - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
-  metrics: {balance_z: 0.35, complexity_pct: 37}
+  metrics: {balance_z: 0.3, complexity_pct: 37}
 - id: bmr-20-mondfinsternis
   title: Mondfinsternis
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [pacifist, gambler, gossip, minstrel, chambermaid, sailor, fool, innkeeper, tealady]
+    townsfolk: [pacifist, gambler, gossip, minstrel, chambermaid, sailor, grandmother, innkeeper, tealady]
     outsiders: [lunatic, moonchild]
     minions: [mastermind, assassin, devilsadvocate]
     demon: zombuul
@@ -72,14 +74,14 @@ variants:
     count: 5
     pool: [apprentice, matron, judge, bishop, voudon]
     evil_max: 1
-    notes: 'Alle fünf empfohlenen Traveller passen; der Storyteller legt die Gesinnung fest, eher gut. Richtwert:
+    notes: 'Alle fünf Traveller aus Bad Moon Rising passen; der Storyteller legt die Gesinnung fest, eher gut. Richtwert:
       höchstens 1 böse(r) Traveller.'
   bluffs:
-    recommended: [professor, courtier, grandmother]
-    alternatives: [exorcist]
+    recommended: [professor, courtier, tinker]
+    alternatives: [goon]
     notes: 'Professor ist eine einmalige Fähigkeit, die noch „aufgehoben“ sein kann; Courtier ist eine einmalige
-      Fähigkeit, die schwer zu überprüfen ist; Grandmother kann einen Enkel behaupten, den niemand prüfen kann.
-      Alternative: Exorcist ist mutig, weil der echte Dämon dann scheinbar nicht blockiert wird.'
+      Fähigkeit, die schwer zu überprüfen ist; Tinker ist ein Outsider-Bluff, der einen plötzlichen Tod erklären
+      kann. Alternative: Goon ist ein Outsider-Bluff, der nächtliche Wahl abschreckt.'
   rationale: |-
     Ein Lunatic hält sich für den Pukka, der echte Zombuul tötet nur nach Tagen ohne Tod. Das Moonchild kann beim
     Tod einen Guten mitnehmen. Viel Schutz gegen viel Täuschung.
@@ -87,28 +89,31 @@ variants:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
     - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
-      Bluffs zeigen (dürfen im Spiel sein).'
+      Bluffs zeigen (dürfen im Spiel sein). Als Schein-Pukka einen Spieler wählen lassen und markieren (keine Wirkung).'
     - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
-      zeigen und auf den Lunatic deuten.'
+      zeigen und auf den Lunatic deuten. Danach auf den vom Lunatic gewählten Spieler deuten.'
     - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
       betrunken.
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
     - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
       aufgewacht sind.
     watch_out:
     - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
       des Lunatic haben keine Wirkung.'
-    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
-      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
+      Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
+      als tot.'
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
       gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - Der Devil's Advocate kann den Zombuul nicht wählen, solange dieser als tot registriert.
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
-    - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
-      eine Minion-Fähigkeit (böse).
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
     tips:
     - Lunatic und echten Dämon getrennt im Grimoire führen.
     - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
@@ -119,7 +124,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Zombuul
   - https://wiki.bloodontheclocktower.com/Mastermind
-  metrics: {balance_z: -0.03, complexity_pct: 63}
+  metrics: {balance_z: -0.01, complexity_pct: 63}
 - id: bmr-20-der-letzte-akt
   title: Der letzte Akt
   difficulty: experte
@@ -134,8 +139,8 @@ variants:
     count: 5
     pool: [apprentice, matron, judge, bishop, voudon]
     evil_max: 1
-    notes: 'Alle fünf empfohlenen Traveller passen; Bishop und Voudon sorgen für besonders ungewöhnliche Tage. Richtwert:
-      höchstens 1 böse(r) Traveller.'
+    notes: 'Alle fünf Traveller aus Bad Moon Rising passen; Bishop und Voudon sorgen für besonders ungewöhnliche
+      Tage. Richtwert: höchstens 1 böse(r) Traveller.'
   bluffs:
     recommended: [fool, gambler, grandmother]
     alternatives: [pacifist]
@@ -166,15 +171,15 @@ variants:
       des Lunatic haben keine Wirkung.'
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
-    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
-      – höchstens einen pro Nacht.'
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
     - Traveller werden verbannt (Exil), nicht hingerichtet; Exil braucht die Stimmen von mindestens der Hälfte aller
       Spieler (Tote eingeschlossen), Fähigkeiten wirken nicht darauf.
-    - Wählt ein Traveller den Apprentice, wacht er in Nacht 1 auf und erhält eine Townsfolk-Fähigkeit (gut) bzw.
-      eine Minion-Fähigkeit (böse).
+    - Wählt ein Traveller den Apprentice, wacht er in seiner ersten Nacht auf und erhält eine Townsfolk-Fähigkeit
+      (gut) bzw. eine Minion-Fähigkeit (böse).
     tips:
     - Lunatic und echten Dämon getrennt im Grimoire führen.
     - Pukka-Interaktionen vorher im Almanach nachlesen.
@@ -186,4 +191,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Travellers
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Assassin
-  metrics: {balance_z: -0.28, complexity_pct: 84}
+  metrics: {balance_z: -0.26, complexity_pct: 84}
