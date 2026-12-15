@@ -1,0 +1,121 @@
+# Englische Übersetzung von 09-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-09-einsteiger:
+    title:
+      src: dbd9b27586
+      en: Undead Times
+    rationale:
+      src: e27da34e52
+      en: 'The Zombuul only kills after days with no death and apparently survives their first death – good has
+        to find them twice. The Grandmother, Chambermaid and Gambler provide information, the Sailor provides safety,
+        and the Courtier can make the Demon drunk. The Assassin strikes once, unstoppably; the Tinker and Goon bring
+        surprises. (Revised: Mastermind replaced with Assassin, Professor replaced with Chambermaid.)'
+    bluff_notes:
+      src: 02081942fe
+      en: 'Tea Lady explains survived attacks, Professor is a one-time ability, Pacifist is passive. No Fool bluff:
+        the Zombuul''s apparent death would expose them.'
+    first_night:
+      src: ee820a92b7
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Sailor - have them choose a living player; one of the two (Storyteller's choice) is drunk until dusk.
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: 75b02c9501
+      en:
+      - 'The Zombuul only kills on nights after a day with no death (only an actual death counts – if an executed
+        player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead; it lives
+        on and registers as dead.'
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - 'Sailor: they or their target is drunk until dusk; while sober, the Sailor cannot die.'
+      - 'Goon: the first player to choose them at night with their ability is drunk until dusk; the Goon takes on
+        that player''s alignment (so it only changes if the alignments differ).'
+      - The Tinker can die at any time – a Storyteller tool to keep the game open.
+    tips:
+      src: 260ffd98b7
+      en:
+      - Announce the Zombuul's apparent death like a real one.
+      - After the Zombuul's first death, simply keep playing – never explain why the game does not end; explain
+        the Zombuul in general terms before the game.
+  bmr-09-doppelgaenger:
+    title: {src: 04e4a4caa1, en: Doppelgänger}
+    rationale:
+      src: a560d26528
+      en: A Lunatic believes they are the Shabaloth while the real Po charges up in the background. The Assassin
+        strikes once, unstoppably. Good has the Innkeeper, Professor and Courtier, and the Chambermaid can uncover
+        waking patterns. The Moonchild can take a good player with them when they die.
+    bluff_notes:
+      src: 075d9ed577
+      en: 'Sailor and Tea Lady explain nights with no death. Exorcist is bold: the claimed targets must fit the
+        nights with and without deaths. Fool as an alternative.'
+    first_night:
+      src: 1d40ba5cfd
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them as if they were the Demon: point to as many arbitrary players as there are Minions
+        in play, and show three bluffs (these may be in play).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic.'
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        own ability.
+    watch_out:
+      src: f5a14591bf
+      en:
+      - 'Lunatic: is woken as if they were the Demon; the real Demon learns who the Lunatic is and whom they choose.
+        The Lunatic''s targets have no effect.'
+      - If the Po chooses nobody, they choose three players the following night.
+      - The Assassin kills once per game from night 2 – even players who would otherwise be protected.
+      - 'Innkeeper: two chosen players cannot die that night; one of them is drunk until dusk.'
+      - 'Moonchild: when they learn they have died, they publicly choose a living player; if that player is good,
+        they die that night (protected players do not).'
+    tips:
+      src: 02c6bb7075
+      en:
+      - Track the Lunatic and the Po separately in the Grimoire.
+      - When the Po strikes three times after charging up, announce it calmly – no hint about the reason.
+  bmr-09-blutbad:
+    title: {src: 4ef859c3c7, en: Bloodbath}
+    rationale:
+      src: cdee00403a
+      en: 'The Shabaloth kills two per night, and a Lunatic believes they are the Pukka and muddies the trail. The
+        Devil''s Advocate saves evil players from execution. Good has to be quick: the Innkeeper protects, the Courtier
+        and Minstrel switch off evil, and the Fool survives once.'
+    bluff_notes:
+      src: 13898232d2
+      en: Sailor and Tea Lady explain nights with fewer deaths, Professor is a one-time ability. Gambler as a risky
+        alternative.
+    first_night:
+      src: ce6966f158
+      en:
+      - Minion info - the Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them as if they were the Demon: point to as many arbitrary players as there are Minions
+        in play, and show three bluffs (these may be in play). As the fake Pukka, have them choose a player and
+        mark them (no effect).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic. Then point to the player the Lunatic chose.'
+      - Courtier - may choose a character once per game; it is drunk for three nights and three days.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+    watch_out:
+      src: 1e5637bd8b
+      en:
+      - From night 2, the Shabaloth kills two players; one of those chosen the previous night can be resurrected.
+      - 'Lunatic: is woken as if they were the Demon; the real Demon learns who the Lunatic is and whom they choose.
+        The Lunatic''s targets have no effect.'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - 'Goon: the first player to choose them at night with their ability is drunk until dusk; the Goon takes on
+        that player''s alignment (so it only changes if the alignments differ).'
+      - 'Minstrel: if a Minion dies by execution, all other players (except Travellers) are drunk until dusk of
+        the following day.'
+    tips:
+      src: 6bd295de8b
+      en:
+      - Use Shabaloth regurgitation sparingly to keep the game open.
+      - Mark the Lunatic, Goon and Shabaloth separately – lots of bookkeeping.

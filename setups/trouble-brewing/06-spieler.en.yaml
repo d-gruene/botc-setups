@@ -1,0 +1,117 @@
+# Englische Übersetzung von 06-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-06-einsteiger:
+    title:
+      src: f0237c4576
+      en: Small Circle, Clear Signals
+    rationale:
+      src: 795fd4afa5
+      en: |-
+        At Teensyville size, every character counts. Washerwoman and Empath give hard information from night 1, and the
+        Monk protects from night 2 – so good has a fair chance without the game being over after one wrong execution.
+        The Butler is a harmless Outsider that lets newcomers learn the voting rules. The Scarlet Woman catches an Imp
+        that is exposed early: with 6 players she triggers as long as at least five players are alive just before the
+        Imp dies, which is typically on the first day.
+    bluff_notes:
+      src: 5f0d119564
+      en: With fewer than 7 players the Demon officially gets no bluffs, and the Minion and Demon do not know each
+        other. The Imp should pick a character that is hard to disprove – such as Ravenkeeper or Soldier. The Butler
+        is a poor bluff because it is in play.
+    first_night:
+      src: d7a3c46a65
+      en:
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Empath - show the number of evil living neighbours.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: d70b2b2962
+      en:
+      - 'Teensyville: no Minion/Demon info. The Scarlet Woman and the Imp do not know about each other.'
+      - The Scarlet Woman becomes the Imp if at least five players are alive immediately before the Imp dies – usually
+        no longer the case from the second day on.
+      - The Butler may only vote if their master is also voting.
+      - The Monk protects from night 2 and cannot choose themselves.
+    tips:
+      src: c8821e0839
+      en:
+      - With 6 players the game is short – explain day 1 calmly and go over the nomination rules beforehand.
+      - The Empath sits next to at most two players; a 0 or 2 is very telling in such small games.
+  tb-06-gift-und-zwielicht:
+    title:
+      src: 8a16487eb4
+      en: Poison and Twilight
+    rationale:
+      src: a54beff513
+      en: |-
+        Investigator, Empath and Undertaker give good information from three directions, but the Poisoner can corrupt
+        any of it – and the Recluse can register as evil, as a Minion or as the Demon. With only three Townsfolk, good
+        has to decide early whom to believe. (Revised: Saint replaced by Recluse – with 6 players a Saint execution
+        would decide the game too easily.) Exciting for groups who know TB and enjoy small, fast games.
+    bluff_notes:
+      src: c09a21c131
+      en: 'With fewer than 7 players the Demon officially gets no bluffs, and the Minion and Demon do not know each
+        other. Good own choices for the Imp: Washerwoman or Chef (night-1 information that the Poisoner could plausibly
+        have corrupted).'
+    first_night:
+      src: ee7a997860
+      en:
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Empath - show the number of evil living neighbours.
+    watch_out:
+      src: f27e72f946
+      en:
+      - 'Teensyville: no Minion/Demon info; the Poisoner does not know who the Imp is.'
+      - When not poisoned, the Investigator shows the Poisoner or – if the Recluse registers as a Minion – the Recluse
+        with a Minion character of the Storyteller's choice (each time plus one other player).
+      - The Undertaker only wakes on nights after an execution.
+      - The Recluse can register as evil or as a Minion/Demon for the Investigator, Empath and Undertaker – even
+        after death.
+    tips:
+      src: 1ab12b1961
+      en:
+      - The Investigator's information is the strongest here – if the Investigator is poisoned, choose believable
+        false information.
+      - With 6 players, two executions are often enough to reach the final; remind players that not executing is
+        also an option.
+  tb-06-spion-und-buergermeister:
+    title:
+      src: 93c18f1862
+      en: Spy versus Mayor
+    rationale:
+      src: f65901aaf0
+      en: |-
+        Little information, lots of psychology: only the Fortune Teller gathers information continuously, the Virgin can
+        confirm a Townsfolk, and the Mayor opens up an endgame without an execution. The Spy knows the Grimoire including
+        the red herring and can register as a Townsfolk for the Virgin; the Recluse can register as the Demon for the
+        Fortune Teller and so produce a false yes. For experienced players who want to bluff and read people with few
+        facts.
+    bluff_notes:
+      src: 11070e75ac
+      en: 'With fewer than 7 players the Demon officially gets no bluffs, and the Minion and Demon do not know each
+        other. The Spy sees the Grimoire from night 1 and therefore knows who the Imp is; they can give the Imp
+        hints during the day. Good choices for the Imp: Washerwoman or Ravenkeeper.'
+    first_night:
+      src: 9fdefac62d
+      en:
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: ab3010a741
+      en:
+      - 'Teensyville: no Minion/Demon info; the Spy only recognises the Imp in the Grimoire.'
+      - If the Spy nominates the Virgin, they may register as a Townsfolk and are then executed.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - If only three players are alive and there is no execution, good wins through the Mayor – reached quickly
+        with 6 players.
+    tips:
+      src: e4fe3ca2fd
+      en:
+      - The Fortune Teller's red herring choice is crucial here; do not put it on the Mayor, otherwise they will
+        be suspected early.
+      - Use Recluse registrations sparingly – with only one information player, every deception counts double.
+      - Use Mayor redirects according to fixed principles (e.g. only when the game would otherwise be decided) –
+        not on a whim.

@@ -1,0 +1,149 @@
+# Englische Übersetzung von 20-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  tb-20-einsteiger:
+    title:
+      src: 44efa97a29
+      en: The Whole Town
+    rationale:
+      src: 2e8ed7ed25
+      en: 'Maximum size: 15 characters plus five Travellers. Lots of info and a Drunk who thinks they are the Soldier
+        – they believe they are safe, but they aren''t. The Scarlet Woman catches an Imp exposed early, as long
+        as at least five players are alive immediately before (Travellers don''t count).'
+    bluff_notes:
+      src: 85feaf3c0d
+      en: Librarian can be shaped freely, Mayor is inconspicuous, Saint is an Outsider bluff that can deter an execution.
+        Soldier is the Drunk's fake character.
+    traveller_notes:
+      src: 2a9f531ae3
+      en: Travellers choose their own character from the Traveller sheet. All five recommended Travellers are possible;
+        each one affects votes or executions in their own way. In beginner groups, keep all Travellers good.
+    first_night:
+      src: ea15cec888
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Washerwoman - show two players and a Townsfolk character that one of them has.
+      - Investigator - show two players and a Minion character that one of them has.
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+      - Spy - show the Grimoire.
+    watch_out:
+      src: de8ea9c33f
+      en:
+      - The Drunk thinks they are the Soldier and is not protected from the Demon.
+      - The Spy may register as good, as a Townsfolk or as an Outsider (never as a Demon) – only to characters in
+        play.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - The Butler may only vote if their master also votes.
+      - If the Imp kills themselves, a living Minion becomes the Imp; if at least five players are alive immediately
+        before (Travellers don't count), the Scarlet Woman takes priority.
+      - Travellers are exiled, not executed; an exile does not count as the day's execution.
+      - If a Traveller picks Bureaucrat or Thief, they wake every night – including night 1. An exile needs votes
+        from at least half of all players (dead included); abilities do not affect an exile.
+    tips:
+      src: 2d2141aa11
+      en:
+      - In very large groups, limit day time and walk through the night in the Grimoire beforehand.
+      - With 20 players, use a time limit for daytime discussions.
+  tb-20-stadt-der-helden:
+    title:
+      src: 15044120eb
+      en: Town of Heroes
+    rationale:
+      src: 5b10ab5443
+      en: Many hero characters – Slayer, Virgin, Monk, Mayor – plus Fortune Teller and Undertaker as ongoing info.
+        The “Empath” is a Drunk, the Recluse can cause a false yes for the Fortune Teller, and the Spy knows every
+        tool good has.
+    bluff_notes:
+      src: 582abb6af5
+      en: The Spy can make Washerwoman and Investigator consistent; Soldier explains nights without a death. Empath
+        is the Drunk's fake character.
+    traveller_notes:
+      src: 3d176f3a76
+      en: 'All five recommended Travellers fit. The Storyteller decides their alignment; preferably good, so that
+        evil gets no extra votes. Guideline: at most 1 evil Traveller.'
+    first_night:
+      src: 2ff80794eb
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Chef - show the number of pairs of evil players sitting directly next to each other.
+      - Drunk - thinks they are the Empath; wake them as the Empath, the info may be false.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Spy - show the Grimoire.
+    watch_out:
+      src: c26b2200ba
+      en:
+      - The Drunk is woken as the Empath; their numbers may be false.
+      - A poisoned or drunk Slayer still uses up their ability; a Drunk Slayer always fails.
+      - The first nomination uses up the Virgin's ability; if the nominator is a Townsfolk (the Spy may register
+        as one), they are executed immediately.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - The Recluse may register as evil, as a Minion or as a Demon – including to the Fortune Teller (false yes).
+      - Travellers are exiled, not executed; an exile does not count as the day's execution.
+      - If a Traveller picks Bureaucrat or Thief, they wake every night – including night 1. An exile needs votes
+        from at least half of all players (dead included); abilities do not affect an exile.
+      - The Undertaker only wakes on nights following an execution.
+    tips:
+      src: c534a7dcf1
+      en:
+      - In very large groups, limit day time and walk through the night in the Grimoire beforehand.
+  tb-20-grosses-fest:
+    title:
+      src: 3a6f20ae90
+      en: The Grand Feast
+    rationale:
+      src: e3168add74
+      en: 'With the Baron (+2), all four Outsiders are in play: Butler, Recluse, Saint and a Drunk. Good has only
+        seven Townsfolk and must protect the Saint; Poisoner and Scarlet Woman make evil resilient. The Travellers
+        add extra votes and unrest to the endgame.'
+    bluff_notes:
+      src: 04bc429f9d
+      en: Washerwoman can be shaped freely; Monk and Soldier explain nights without a death. Chef is the Drunk's
+        fake character.
+    traveller_notes:
+      src: 910e85322c
+      en: 'All five recommended Travellers fit; Gunslinger and Thief make the endgame sharper. Use evil Travellers
+        sparingly – every evil vote shifts the balance. Guideline: at most 1 evil Traveller. An evil Gunslinger
+        or Thief shifts the endgame further towards evil.'
+    first_night:
+      src: 2f4f42124c
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Poisoner - have them choose a target and mark it as poisoned (until the next dusk).
+      - Librarian - show two players and an Outsider character that one of them has (or 0 if no Outsiders are in
+        play).
+      - Investigator - show two players and a Minion character that one of them has.
+      - Drunk - thinks they are the Chef; wake them as the Chef, the info may be false.
+      - Empath - show the number of evil living neighbours.
+      - Fortune Teller - set the red herring (a good player), then have them choose two players; yes if one of them
+        is the Demon or the red herring.
+      - Butler - have them choose a master (another player).
+    watch_out:
+      src: e95ccfe04e
+      en:
+      - 'Baron: two extra Outsiders – the 15-player core has 7 Townsfolk, 4 Outsiders, 3 Minions, 1 Demon.'
+      - The Drunk is woken as the Chef; their number may be false.
+      - If the Saint is executed, evil wins immediately – unless the Saint is poisoned.
+      - If the Mayor would die at night, another player may die instead; the Mayor then survives.
+      - The Butler may only vote if their master also votes.
+      - Travellers are exiled, not executed; an exile does not count as the day's execution.
+      - If a Traveller picks Bureaucrat or Thief, they wake every night – including night 1. An exile needs votes
+        from at least half of all players (dead included); abilities do not affect an exile.
+    tips:
+      src: 14b342a28d
+      en:
+      - Explain the special rules of the four Outsiders in general terms before the game starts.
+      - In very large groups, limit day time and walk through the night in the Grimoire beforehand.

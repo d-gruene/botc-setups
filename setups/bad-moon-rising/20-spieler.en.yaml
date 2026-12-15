@@ -1,0 +1,164 @@
+# Englische Übersetzung von 20-spieler.yaml – Quelle ist der deutsche Text.
+# Pflege: `python -m botc i18n sync` legt fehlende Felder an und leert veraltete (src = Fingerabdruck
+# des deutschen Originals). Danach `en` ausfüllen und `previous` löschen. Nicht `src` von Hand ändern.
+variants:
+  bmr-20-einsteiger:
+    title:
+      src: 44efa97a29
+      en: The Whole Town
+    rationale:
+      src: dee17fd9e5
+      en: 'Maximum size: 15 characters plus five Travellers. The Po charges up; good has lots of information, protection
+        and Courtier/Minstrel. Goon and Tinker add randomness to the game.'
+    bluff_notes:
+      src: fea9359fc4
+      en: 'Fool explains surviving an attack; Sailor explains why they don''t die at night; Gambler guesses are
+        hard to disprove. Alternative: Exorcist is a bold claim, because the real Demon then apparently isn''t being
+        blocked.'
+    traveller_notes:
+      src: a8cca37da1
+      en: 'Travellers choose their own character. For beginners, offer Apprentice, Matron or Judge first; Bishop
+        and Voudon fundamentally change nominating and voting, respectively. Deliberate choice for beginners: keep
+        all Travellers good (otherwise, for 3–5 Travellers, the wiki suggests "one, sometimes two" evil). With 5
+        Travellers the pool is necessarily larger – then also allow Bishop and Voudon and explain them beforehand.'
+    first_night:
+      src: 267be6f25e
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - Demon info - the Demon learns their Minions and three bluffs.
+      - Courtier - may choose a character once per game; that character is drunk for three nights and three days.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 1aa8604300
+      en:
+      - If the Po chooses no one, they choose three players the next night.
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or no one is executed, good wins (only if the Mastermind is alive).'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Assassin kills once per game from night 2 onward – even players who would otherwise be protected.
+      - 'Goon: the first player to choose them with their ability each night is drunk until dusk; the Goon takes
+        on that player''s alignment (so it only changes if the alignments differ).'
+      - Travellers are exiled, not executed; an exile needs votes from at least half of all players (dead players
+        included), and abilities do not affect it.
+      - If a Traveller picks the Apprentice, they wake on their first night and gain a Townsfolk ability (if good)
+        or a Minion ability (if evil).
+    tips:
+      src: 48cac1b6ac
+      en:
+      - 'With three Minions, run the Minion info carefully: wake them all at once and show them the Demon.'
+      - In very large games, limit the length of days and walk through the night in the Grimoire in advance.
+  bmr-20-mondfinsternis:
+    title:
+      src: b3ea292f66
+      en: Lunar Eclipse
+    rationale:
+      src: 9ac77ff0f1
+      en: A Lunatic believes they are the Pukka; the real Zombuul only kills after days without a death. The Moonchild
+        can take a good player with them when they die. Lots of protection against lots of deception.
+    bluff_notes:
+      src: df323eb8ae
+      en: 'Professor is a once-per-game ability that can still be "saved"; Courtier is a once-per-game ability that
+        is hard to verify; Tinker is an Outsider bluff that can explain a sudden death. Alternative: Goon is an
+        Outsider bluff that deters night-time choices.'
+    traveller_notes:
+      src: 197e5b4ce5
+      en: 'All five Bad Moon Rising Travellers fit; the Storyteller sets their alignment, leaning good. Guideline:
+        at most 1 evil Traveller.'
+    first_night:
+      src: de6769cf23
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them like the Demon: point to as many arbitrary players as there are Minions in play and
+        show three bluffs (these may be in play). As the fake Pukka, have them choose a player and mark it (no effect).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic. Then point to the player the Lunatic chose.'
+      - Sailor - have them choose a living player; one of the two (Storyteller decides) is drunk until dusk.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Grandmother - show the grandchild (a good player) and their character.
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: e4514adbe1
+      en:
+      - 'Lunatic: is woken like the Demon; the real Demon learns who the Lunatic is and whom they choose. The Lunatic''s
+        targets have no effect.'
+      - 'The Zombuul only kills on nights after a day with no death (only an actual death counts – if an executed
+        player survives, the Zombuul may kill). Its first death is only apparent: announce it as dead; it keeps
+        living and registers as dead.'
+      - 'Mastermind: if the Demon is executed, another day follows. If a good player is then executed, evil wins;
+        if an evil player or no one is executed, good wins (only if the Mastermind is alive).'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Assassin kills once per game from night 2 onward – even players who would otherwise be protected.
+      - The Devil's Advocate cannot choose the Zombuul while it registers as dead.
+      - Travellers are exiled, not executed; an exile needs votes from at least half of all players (dead players
+        included), and abilities do not affect it.
+      - If a Traveller picks the Apprentice, they wake on their first night and gain a Townsfolk ability (if good)
+        or a Minion ability (if evil).
+    tips:
+      src: 3f02d32e9f
+      en:
+      - Track the Lunatic and the real Demon separately in the Grimoire.
+      - 'With three Minions, run the Minion info carefully: wake them all at once and show them the Demon.'
+      - In very large games, limit the length of days and walk through the night in the Grimoire in advance.
+  bmr-20-der-letzte-akt:
+    title:
+      src: 872b1bac6b
+      en: The Final Act
+    rationale:
+      src: 7ec4fff4fb
+      en: 'The Godfather adds a third Outsider: Moonchild, Tinker and a Lunatic who believes they are the Zombuul.
+        Pukka poison, Godfather kills after Outsider deaths and the Assassin face a protective town. Maximum Storyteller
+        workload.'
+    bluff_notes:
+      src: cc89da8132
+      en: 'Fool explains surviving an attack; Gambler guesses are hard to disprove; Grandmother can claim a grandchild
+        whom no one can check. Alternative: Pacifist is passive and hard to disprove.'
+    traveller_notes:
+      src: 1c957db974
+      en: 'All five Bad Moon Rising Travellers fit; Bishop and Voudon make for especially unusual days. Guideline:
+        at most 1 evil Traveller.'
+    first_night:
+      src: 7b02f13578
+      en:
+      - Minion info - Minions learn who the Demon is (and each other).
+      - 'Lunatic - wake them like the Demon: point to as many arbitrary players as there are Minions in play and
+        show three bluffs (these may be in play).'
+      - 'Demon info - the Demon learns their Minions and three bluffs. If a Lunatic is in play: show the Demon the
+        Lunatic token and point to the Lunatic.'
+      - Sailor - have them choose a living player; one of the two (Storyteller decides) is drunk until dusk.
+      - Courtier - may choose a character once per game; that character is drunk for three nights and three days.
+      - Godfather - show the Outsider characters that are in play.
+      - Devil's Advocate - have them choose a living player; if that player is executed tomorrow, they do not die.
+      - Pukka - have them choose a player; that player is poisoned (and dies the following night).
+      - Chambermaid - have them choose two other living players; show how many of them woke tonight due to their
+        ability.
+    watch_out:
+      src: 6d3fa5523e
+      en:
+      - 'Godfather: one more or one fewer Outsider than usual. Here: 8 Townsfolk, 3 Outsiders, 3 Minions, 1 Demon.'
+      - 'Lunatic: is woken like the Demon; the real Demon learns who the Lunatic is and whom they choose. The Lunatic''s
+        targets have no effect.'
+      - The Pukka already poisons on night 1; the previously poisoned player dies the following night. No one dies
+        on night 1.
+      - 'Godfather: if an Outsider dies during the day, the Godfather kills a player that night – at most one per
+        night; if the Outsider survives their execution, the Godfather does not kill.'
+      - The Devil's Advocate chooses a living player each night (not the same one as before); if that player is
+        executed the next day, they do not die.
+      - The Assassin kills once per game from night 2 onward – even players who would otherwise be protected.
+      - 'The Lunatic thinks they are the Zombuul: only wake them on nights after a day with no death.'
+      - Travellers are exiled, not executed; an exile needs votes from at least half of all players (dead players
+        included), and abilities do not affect it.
+      - If a Traveller picks the Apprentice, they wake on their first night and gain a Townsfolk ability (if good)
+        or a Minion ability (if evil).
+    tips:
+      src: f41636d007
+      en:
+      - Track the Lunatic and the real Demon separately in the Grimoire.
+      - Look up Pukka interactions in the almanac beforehand.
+      - 'With three Minions, run the Minion info carefully: wake them all at once and show them the Demon.'
+      - In very large games, limit the length of days and walk through the night in the Grimoire in advance.
