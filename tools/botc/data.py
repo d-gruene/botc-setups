@@ -29,6 +29,7 @@ class Role:
     wakes_other: bool = False
     night_first: int = 0  # Position in Nacht 1 (0 = wacht nicht)
     night_other: int = 0
+    night1_text: str = ""
     outsider_mods: tuple = ()  # z. B. (2,) für Baron, (-1, 1) für Godfather
     requires: str | None = None
     tags: tuple = ()
@@ -112,6 +113,7 @@ def load_script(script_id: str) -> Script:
             wakes_other=bool(wakes.get("other")),
             night_first=int(r.get("night", {}).get("first", 0)),
             night_other=int(r.get("night", {}).get("other", 0)),
+            night1_text=r.get("night1_text", ""),
             outsider_mods=tuple(r.get("setup", {}).get("outsiders", ())),
             requires=r.get("requires"),
             tags=tuple(r.get("tags", ())),

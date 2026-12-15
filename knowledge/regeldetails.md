@@ -30,6 +30,7 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   Chef → Empath → Fortune Teller → Butler → Spy. Gerüst immer mit `python -m botc nightorder` erzeugen.
 
 ## Allgemein
-- Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**.
+- Minion- und Dämon-Info (inkl. drei Bluffs) erst ab **7 Spielern**; bei 5–6 Spielern kennen sich
+  Böse nicht und der Dämon bekommt keine Bluffs. [Wiki – Setup](https://wiki.bloodontheclocktower.com/Setup)
 - Bluffs: nur gute Rollen, nicht im Spiel, nicht Drunk/Lunatic; die Scheinrolle des Drunk nicht als Bluff.
 - Storyteller-Notizen beschreiben Regeln und Leitung – Spielertaktik gehört in `bluffs.notes` oder `rationale`.

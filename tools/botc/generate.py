@@ -74,7 +74,7 @@ def candidates(script_id: str, players: int, difficulty: str, existing: list[Set
     for score, s, m, lints in pool:
         if any(variant_distance(s, c["setup"]) < 0.5 for c in chosen):
             continue
-        s.bluffs = {"recommended": suggest_bluffs(script, s, rng)}
+        s.bluffs = {"recommended": suggest_bluffs(script, s, rng) if players >= 7 else []}
         chosen.append({"setup": s, "metrics": m, "lints": lints, "score": round(score, 3)})
         if len(chosen) >= k:
             break

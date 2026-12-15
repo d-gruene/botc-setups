@@ -184,3 +184,12 @@ def test_drunk_strength_depends_on_fake_role():
     weak = mk(TB, 9, **base, drunk_as="chef")
     strong = mk(TB, 9, **base, drunk_as="empath")
     assert metrics(TB, strong)["balance_z"] < metrics(TB, weak)["balance_z"]
+
+
+def test_no_bluffs_and_no_evil_info_below_seven():
+    s = mk(TB, 6, ["washerwoman", "empath", "monk"], ["butler"], ["scarletwoman"], "imp", bluffs={"recommended": [], "notes": "n"})
+    assert errors(TB, s) == []
+    s.bluffs = {"recommended": ["chef", "librarian", "investigator"], "notes": "n"}
+    assert "E-BLUFFS" in errors(TB, s)
+    s.storyteller_notes["first_night"] = ["Minion-Info - x", "Washerwoman - x"]
+    assert "E-NIGHT1-INFO" in [i.code for i in check_first_night(TB, s)]

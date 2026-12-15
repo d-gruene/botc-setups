@@ -18,6 +18,7 @@ roles:
     summary: Kennt ab Nacht 1 einen guten Spieler samt Rolle (Enkel); tötet der Dämon den Enkel, stirbt sie mit.
     wakes: {first: true, other: false}
     night: {first: 40, other: 51}
+    night1_text: "Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen."
     weights: {info: 2, risk: 1, complexity: 1}
   - id: sailor
     name: Sailor
@@ -25,6 +26,7 @@ roles:
     summary: Wählt jede Nacht einen lebenden Spieler – einer von beiden ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.
     wakes: {first: true, other: true}
     night: {first: 11, other: 4}
+    night1_text: "Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung betrunken."
     weights: {protection: 2, utility: 1, complexity: 2}
   - id: chambermaid
     name: Chambermaid
@@ -32,6 +34,7 @@ roles:
     summary: Wählt jede Nacht zwei andere lebende Spieler und erfährt, wie viele davon heute Nacht durch ihre Fähigkeit geweckt wurden.
     wakes: {first: true, other: true}
     night: {first: 51, other: 70}
+    night1_text: "Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit aufgewacht sind."
     weights: {info: 2, complexity: 2}
   - id: exorcist
     name: Exorcist
@@ -67,6 +70,7 @@ roles:
     summary: Einmal pro Spiel nachts eine Rolle wählen – diese ist drei Tage und Nächte betrunken.
     wakes: {first: true, other: true}
     night: {first: 19, other: 8}
+    night1_text: "Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken."
     weights: {utility: 3, complexity: 2}
   - id: professor
     name: Professor
@@ -133,6 +137,7 @@ roles:
     summary: Glaubt, der Dämon zu sein; der echte Dämon weiß, wer der Lunatic ist und wen er nachts wählt.
     wakes: {first: true, other: true}
     night: {first: 8, other: 20}
+    night1_text: "Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein Angriffsziel merken."
     weights: {misinfo: 2, complexity: 3}
     requires: lunatic_as
     tags: [not_bluffable]
@@ -144,6 +149,7 @@ roles:
     summary: Kennt die Outsider im Spiel; stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler. Setup – ein Outsider mehr oder weniger.
     wakes: {first: true, other: true}
     night: {first: 21, other: 37}
+    night1_text: "Godfather - die Outsider-Rollen zeigen, die im Spiel sind."
     setup: {outsiders: [-1, 1]}
     weights: {power: 3, complexity: 2}
   - id: devilsadvocate
@@ -152,6 +158,7 @@ roles:
     summary: Wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten Tag hingerichtet, stirbt er nicht.
     wakes: {first: true, other: true}
     night: {first: 22, other: 13}
+    night1_text: "Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht."
     weights: {power: 2, complexity: 1}
   - id: assassin
     name: Assassin
@@ -182,6 +189,7 @@ roles:
     summary: Vergiftet jede Nacht einen Spieler; der zuvor Vergiftete stirbt und wird gesund.
     wakes: {first: true, other: true}
     night: {first: 28, other: 26}
+    night1_text: "Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht)."
     weights: {power: 2, misinfo: 1, complexity: 3}
   - id: shabaloth
     name: Shabaloth

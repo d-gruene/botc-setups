@@ -105,8 +105,10 @@ def check_rules(script: Script, s: Setup) -> list[Issue]:
 
     # Demon-Bluffs
     rec = list((s.bluffs or {}).get("recommended") or [])
-    if len(rec) != 3:
+    if s.players >= 7 and len(rec) != 3:
         E("E-BLUFFS", f"Genau 3 empfohlene Demon-Bluffs nötig (gefunden: {len(rec)})")
+    if s.players < 7 and rec:
+        E("E-BLUFFS", "Unter 7 Spielern bekommt der Dämon offiziell keine Bluffs – recommended muss leer sein (Tipps in bluffs.notes)")
     for b in rec + list((s.bluffs or {}).get("alternatives") or []):
         if b not in script.roles or script.roles[b].team not in GOOD_TEAMS:
             E("E-BLUFFS", f"Bluff '{b}' ist keine gute Rolle des Skripts")
@@ -191,6 +193,8 @@ def check_first_night(script: Script, s: Setup) -> list[Issue]:
         if pos < last:
             issues.append(Issue("error", "E-NIGHT1-ORDER", f"'{name}' muss in Nacht 1 vor '{last_name}' kommen"))
         last, last_name = pos, name
+    if s.players < 7 and any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
+        issues.append(Issue("error", "E-NIGHT1-INFO", "Unter 7 Spielern gibt es keine Minion-/Dämon-Info"))
     if s.players >= 7 and not any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
         issues.append(Issue("error", "E-NIGHT1-INFO", "Ab 7 Spielern gehören Minion-Info und Dämon-Info (inkl. Bluffs) in first_night"))
     return issues
@@ -208,7 +212,7 @@ def night1_skeleton(script: Script, s: Setup) -> list[str]:
             if f.night_first:
                 steps.append((f.night_first, f"Drunk - glaubt, {f.name} zu sein; wie {f.name} wecken, Info darf falsch sein."))
         elif r.night_first:
-            steps.append((r.night_first, f"{r.name} - "))
+            steps.append((r.night_first, r.night1_text or f"{r.name} - "))
     return [t for _, t in sorted(steps)]
 
 

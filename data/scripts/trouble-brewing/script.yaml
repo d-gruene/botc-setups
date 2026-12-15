@@ -29,6 +29,7 @@ roles:
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Townsfolk-Rolle hat.
     wakes: {first: true, other: false}
     night: {first: 33, other: 0}
+    night1_text: "Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat."
     weights: {info: 2, complexity: 1}
   - id: librarian
     name: Librarian
@@ -36,6 +37,7 @@ roles:
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat (oder dass keine Outsider im Spiel sind).
     wakes: {first: true, other: false}
     night: {first: 34, other: 0}
+    night1_text: "Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider im Spiel sind)."
     weights: {info: 2, complexity: 1}
   - id: investigator
     name: Investigator
@@ -43,6 +45,7 @@ roles:
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Minion-Rolle hat.
     wakes: {first: true, other: false}
     night: {first: 35, other: 0}
+    night1_text: "Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat."
     weights: {info: 2, complexity: 1}
   - id: chef
     name: Chef
@@ -50,6 +53,7 @@ roles:
     summary: Erfährt in Nacht 1, wie viele Paare böser Spieler direkt nebeneinander sitzen.
     wakes: {first: true, other: false}
     night: {first: 36, other: 0}
+    night1_text: "Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen."
     weights: {info: 2, complexity: 1}
   - id: empath
     name: Empath
@@ -57,6 +61,7 @@ roles:
     summary: Erfährt jede Nacht, wie viele der beiden lebenden Nachbarn böse sind.
     wakes: {first: true, other: true}
     night: {first: 37, other: 53}
+    night1_text: "Empath - Anzahl der bösen lebenden Nachbarn zeigen."
     weights: {info: 3, complexity: 1}
   - id: fortuneteller
     name: Fortune Teller
@@ -64,6 +69,7 @@ roles:
     summary: Wählt jede Nacht zwei Spieler und erfährt, ob einer davon der Dämon ist; ein guter Spieler gilt dabei dauerhaft als Dämon (Red Herring).
     wakes: {first: true, other: true}
     night: {first: 38, other: 54}
+    night1_text: "Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer davon der Dämon oder der Red Herring ist."
     weights: {info: 3, complexity: 1}
   - id: undertaker
     name: Undertaker
@@ -123,6 +129,7 @@ roles:
     summary: Wählt jede Nacht einen Meister und darf nur abstimmen, wenn dieser auch abstimmt.
     wakes: {first: true, other: true}
     night: {first: 39, other: 67}
+    night1_text: "Butler - einen Meister (anderer Spieler) wählen lassen."
     weights: {risk: 1, complexity: 1}
   - id: drunk
     name: Drunk
@@ -156,6 +163,7 @@ roles:
     summary: Vergiftet jede Nacht einen Spieler bis zur nächsten Abenddämmerung.
     wakes: {first: true, other: true}
     night: {first: 17, other: 7}
+    night1_text: "Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung)."
     weights: {power: 3, misinfo: 1, complexity: 2}
   - id: spy
     name: Spy
@@ -163,6 +171,7 @@ roles:
     summary: Sieht jede Nacht das Grimoire; kann als gut, Townsfolk oder Outsider registrieren.
     wakes: {first: true, other: true}
     night: {first: 49, other: 68}
+    night1_text: "Spy - das Grimoire zeigen."
     weights: {power: 2, misinfo: 1, complexity: 2}
   - id: scarletwoman
     name: Scarlet Woman
