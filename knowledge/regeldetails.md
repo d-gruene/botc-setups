@@ -84,8 +84,10 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   [Tea Lady](https://wiki.bloodontheclocktower.com/Tea_Lady)
 - **Storyteller verrät nichts:** Nie erklären, warum ein Spiel weitergeht oder jemand überlebt (Mastermind,
   Zombuul, Sailor, Devil's Advocate, Pacifist, Fool).
+- **Lunatic als Schein-Zombuul:** nur in Nächten wecken, in denen ein Zombuul angreifen dürfte (nach Tagen ohne Tod).
 - **Bluffs gegen den eigenen Dämon:** Ein Zombuul darf nicht den Fool bluffen – sein Scheintod wird als Tod
-  verkündet und entlarvt den Claim.
+  verkündet und entlarvt den Claim. Auch ein Moonchild-Bluff passt nicht (die öffentliche Wahl nach dem
+  Scheintod hätte keine Wirkung).
 - Schutzbeispiele (z. B. beim Assassin) nur mit Rollen nennen, die im Spiel sind.
 
 ## Traveller (16–20 Spieler)
