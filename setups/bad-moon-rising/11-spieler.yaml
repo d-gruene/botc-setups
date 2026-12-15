@@ -116,9 +116,9 @@ variants:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
     - 'Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im Spiel sind, und drei
-      Bluffs zeigen (dürfen im Spiel sein).'
+      Bluffs zeigen (dürfen im Spiel sein). Als Schein-Pukka einen Spieler wählen lassen und markieren (keine Wirkung).'
     - 'Dämon-Info - Dämon erfährt seine Minions und drei Bluffs. Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token
-      zeigen und auf den Lunatic deuten.'
+      zeigen und auf den Lunatic deuten. Danach auf den vom Lunatic gewählten Spieler deuten.'
     - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
     - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
     - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
