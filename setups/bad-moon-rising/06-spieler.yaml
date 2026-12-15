@@ -29,8 +29,9 @@ variants:
       aufgewacht sind.
     watch_out:
     - 'Teensyville: keine Minion-/Dämon-Info und keine Bluffs; Minion und Dämon kennen sich nicht.'
-    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
-      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
+      Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
+      als tot.'
     - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
       Tag hingerichtet, stirbt er nicht.
     - Der Professor kann einmal pro Spiel ab Nacht 2 einen toten Townsfolk wiederbeleben.
@@ -47,7 +48,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
   - https://wiki.bloodontheclocktower.com/Zombuul
   - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
-  metrics: {balance_z: 0.72, complexity_pct: 4}
+  metrics: {balance_z: 0.69, complexity_pct: 4}
 - id: bmr-06-giftiger-tee
   title: Giftiger Tee
   difficulty: fortgeschritten
@@ -95,4 +96,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Pukka
   - https://wiki.bloodontheclocktower.com/Mastermind
   - https://wiki.bloodontheclocktower.com/Moonchild
-  metrics: {balance_z: -0.03, complexity_pct: 42}
+  metrics: {balance_z: -0.05, complexity_pct: 42}
