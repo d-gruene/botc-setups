@@ -8,6 +8,7 @@ fehlt ein Bild oder lädt es nicht, bleibt ein Plättchen mit Initialen stehen.
 from __future__ import annotations
 
 import html
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -195,6 +196,45 @@ def rn(names: dict) -> str:
     return "".join(f"<span class='rn' lang='{lang}'>{e(names[lang])}</span>" for lang in LANGS)
 
 
+@lru_cache(maxsize=None)
+def _name_pattern():
+    """Alle englischen Rollennamen aller Skripte → Muster für Freitexte (längste zuerst)."""
+    by_name = {}
+    for sid in script_ids():
+        for r in load_script(sid).roles.values():
+            by_name[r.name] = r.id
+    alts = []
+    for name in sorted(by_name, key=len, reverse=True):
+        # Mehrteilige Namen auch mit Bindestrich ("Drunk-Fortune-Tellers")
+        alts.append(r"[ -]".join(re.escape(part) for part in name.split(" ")))
+    return re.compile(r"\b(" + "|".join(alts) + r")(s?)\b"), {n.replace(" ", "-"): i for n, i in by_name.items()} | by_name
+
+
+def localize(text) -> str:
+    """Freitext HTML-escapen und englische Rollennamen zweisprachig auszeichnen.
+
+    Nur Rollennamen (Eigennamen) werden ersetzt; Teambegriffe wie "Minion" bleiben stehen,
+    weil eine mechanische Übersetzung im Satz falsche Artikel/Fälle erzeugen würde.
+    Ein angehängtes Genitiv-/Plural-s bleibt erhalten, außer bei deutschen Namen auf -in.
+    """
+    pattern, ids = _name_pattern()
+    text = str(text or "")
+    out, pos = [], 0
+    for m in pattern.finditer(text):
+        rid = ids.get(m.group(1)) or ids.get(m.group(1).replace("-", " "))
+        if not rid:
+            continue
+        en = m.group(1) + m.group(2)
+        de = translations("de").get(rid, m.group(1))
+        if m.group(2) and not de.endswith(("in", "s")):
+            de += m.group(2)
+        out.append(e(text[pos:m.start()]))
+        out.append(rn({"de": de, "en": en}))
+        pos = m.end()
+    out.append(e(text[pos:]))
+    return "".join(out)
+
+
 def both(labels: dict) -> str:
     return rn(labels)
 
@@ -216,13 +256,13 @@ def token(script, rid: str, *, small: bool = False, believes: str | None = None,
     team = r.team if r else "traveller"
     names = role_names(script, rid)
     wiki = r.wiki if r else "https://wiki.bloodontheclocktower.com/" + rid
-    tip = e(r.summary) if r else ""
+    tip = localize(r.summary) if r else ""
     extra = ""
     if believes:
         bn = role_names(script, believes)
         extra = f"<span class='as' title='glaubt: {e(bn['en'])}'>{disc(script, believes)}</span>"
         sub = "glaubt " + rn(bn)
-        tip += f"<br><br><b>Glaubt, {e(bn['de'])} ({e(bn['en'])}) zu sein.</b>"
+        tip += f"<br><br><b>Glaubt, {rn(bn)} zu sein.</b>"
     subhtml = f"<span class='sub'>{sub}</span>" if sub else ""
     tiphtml = f"<span class='tip' role='tooltip'>{tip}</span>" if tip else ""
     cls = "tok small" if small else "tok"
@@ -242,7 +282,7 @@ def meters(m: dict) -> str:
 
 
 def ul(items) -> str:
-    return "<ul>" + "".join(f"<li>{e(i)}</li>" for i in items or []) + "</ul>"
+    return "<ul>" + "".join(f"<li>{localize(i)}</li>" for i in items or []) + "</ul>"
 
 
 def card(script, s) -> str:
@@ -268,16 +308,16 @@ def card(script, s) -> str:
     if t.get("count"):
         pool = "".join(token(script, x, small=True) for x in t.get("pool", []))
         trav = (f"<details><summary>{both(TEAM_LABEL['traveller'])} ({t['count']}, höchstens {t.get('evil_max', 0)} böse)</summary>"
-                f"<div class='tokens' style='margin-top:.5rem'>{pool}</div><p>{e(t.get('notes', ''))}</p></details>")
+                f"<div class='tokens' style='margin-top:.5rem'>{pool}</div><p>{localize(t.get('notes', ''))}</p></details>")
     diff = s.difficulty
     return (f"<article class='card' id='{e(s.id)}' data-diff='{e(diff)}'>"
             f"<header><span class='badge {e(diff)}'>{e(DIFF_LABEL.get(diff, diff))}</span>"
             f"<span class='st {e(s.status)}'>{e(STATUS_LABEL.get(s.status, s.status))}</span></header>"
-            f"<h3>{e(s.title)}</h3>{meters(m)}<div class='teams'>{''.join(teams)}</div>"
+            f"<h3>{localize(s.title)}</h3>{meters(m)}<div class='teams'>{''.join(teams)}</div>"
             f"<div class='bluffs'><div class='team' style='margin:0'><h4>Demon-Bluffs</h4>{bl}</div></div>"
             f"<span class='spacer'></span>"
-            f"<details><summary>Begründung</summary><p>{e(s.rationale)}</p></details>"
-            f"<details><summary>Bluff-Hinweise</summary><p>{e(s.bluffs.get('notes', ''))}</p></details>"
+            f"<details><summary>Begründung</summary><p>{localize(s.rationale)}</p></details>"
+            f"<details><summary>Bluff-Hinweise</summary><p>{localize(s.bluffs.get('notes', ''))}</p></details>"
             f"<details><summary>Storyteller-Notizen</summary><b>Erste Nacht</b>{ul(notes.get('first_night'))}"
             f"<b>Aufpassen</b>{ul(notes.get('watch_out'))}<b>Tipps</b>{ul(notes.get('tips'))}</details>{trav}</article>")
 
