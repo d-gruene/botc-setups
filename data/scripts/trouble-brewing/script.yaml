@@ -187,7 +187,8 @@ roles:
     wakes: {first: false, other: false}
     night: {first: 0, other: 0}
     setup: {outsiders: [2]}
-    weights: {power: 1, complexity: 1}
+    # Komplexität 2: Setup-Modifikator, bis zu vier Outsider-Sonderregeln gleichzeitig (Praxistest 2)
+    weights: {power: 1, complexity: 2}
 
   # ---------------- Demon ----------------
   - id: imp
