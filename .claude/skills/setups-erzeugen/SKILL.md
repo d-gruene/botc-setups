@@ -28,6 +28,9 @@ Eingabe: Skript-ID (z. B. `trouble-brewing`) und Block (`06-10`, `11-15`, `16-20
    im PR als offen markieren.
 5. Wenn beide Prüfer bestanden haben: `status: geprueft` setzen. Commit mit Prüfberichten:
    `<KÜRZEL> <von>-<bis>: Prüfung und Korrekturen`.
+6. **Übersetzung** (erst nach der letzten inhaltlichen Änderung, sonst doppelte Arbeit):
+   `cd tools && python -m botc i18n sync <dateien des blocks>`, dann Agent `uebersetzer` mit den Dateipfaden.
+   `python -m botc i18n check <dateien>` muss 0 melden. Commit: `<KÜRZEL> <von>-<bis>: englische Texte`.
 
 3. **Abschluss**
    - `python -m botc validate` (alles) und `python -m pytest -q`.

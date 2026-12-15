@@ -16,6 +16,9 @@ jobs:
       - name: Setups validieren
         working-directory: tools
         run: python -m botc validate
+      - name: Englische Übersetzungen vollständig
+        working-directory: tools
+        run: python -m botc i18n check
       - name: Abdeckung
         working-directory: tools
         run: python -m botc coverage

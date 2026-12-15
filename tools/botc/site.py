@@ -1,7 +1,9 @@
 """Statische Webseite für GitHub Pages (nur Inhalte aus main werden veröffentlicht).
 
-Rollennamen werden zweisprachig ausgegeben (Englisch = offizielle Namen aus data/scripts,
-Deutsch = data/i18n/de.yaml); ein Umschalter blendet per CSS eine Sprache aus.
+Die ganze Seite ist zweisprachig: Jeder sichtbare Text steht als Deutsch und Englisch im HTML
+(Elemente mit class="tr" und lang="de"/"en"); ein Umschalter blendet per CSS eine Sprache aus.
+Rollennamen: Englisch = offizielle Namen aus data/scripts, Deutsch = data/i18n/de.yaml.
+Freitexte: Deutsch = Setup-Dateien, Englisch = Begleitdateien *.en.yaml (siehe botc/i18n.py).
 Token-Bilder werden nur per URL aus dem offiziellen Wiki eingebunden (data/icons.yaml);
 fehlt ein Bild oder lädt es nicht, bleibt ein Plättchen mit Initialen stehen.
 """
@@ -16,6 +18,7 @@ import yaml
 
 from .balance import lean_label, metrics
 from .data import DATA, SETUPS, load_config, load_script, script_ids
+from . import i18n
 from .validate import load_file
 
 LANGS = ("de", "en")
@@ -31,7 +34,12 @@ TEAM_LABEL = {
     "traveller": {"de": "Reisende", "en": "Travellers"},
 }
 DIFF_LABEL = {"einsteiger": "Einsteiger", "fortgeschritten": "Fortgeschritten", "experte": "Experte"}
-STATUS_LABEL = {"entwurf": "Entwurf", "geprueft": "geprüft", "freigegeben": "freigegeben"}
+DIFF_LABEL_EN = {"einsteiger": "Beginner", "fortgeschritten": "Intermediate", "experte": "Expert"}
+STATUS_LABEL = {"entwurf": ("Entwurf", "draft"), "geprueft": ("geprüft", "reviewed"),
+                "freigegeben": ("freigegeben", "approved")}
+LEAN_EN = {"deutlich gut-lastig": "clearly favours good", "leicht gut-lastig": "slightly favours good",
+           "ausgeglichen": "balanced", "leicht böse-lastig": "slightly favours evil",
+           "deutlich böse-lastig": "clearly favours evil"}
 
 CSS = """
 :root{
@@ -138,7 +146,8 @@ details ul{padding-left:1.1rem;margin:.2rem 0}
 .script .meta{color:var(--mute);font-size:.88rem}
 footer{color:var(--mute);font-size:.78rem;text-align:center;padding:3rem 1rem 2rem;max-width:46rem;margin:auto}
 /* Sprache */
-html[data-lang=de] [lang=en].rn,html[data-lang=en] [lang=de].rn{display:none}
+html[data-lang=de] .tr[lang=en],html[data-lang=en] .tr[lang=de]{display:none}
+.untranslated{font-size:.75rem;color:var(--mute);font-style:italic}
 @media (max-width:640px){.bar{position:static}.bar .home{flex:1}.lang{order:1}.controls{order:2;flex-basis:100%}.controls .seg{width:100%}.controls .seg button{flex:1}.counts{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;order:3;padding-bottom:.2rem}.seg button{padding:.2rem .5rem;font-size:.75rem}.card{padding:.9rem .8rem}.teams .tok{width:70px}.disc{width:54px;height:54px}.tok .as{top:30px}}
 @media (hover:none){.tip{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -147,7 +156,7 @@ html[data-lang=de] [lang=en].rn,html[data-lang=en] [lang=de].rn{display:none}
 JS = """
 (function(){
   var root=document.documentElement,KEY='botc-lang';
-  function setLang(l){root.dataset.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
+  function setLang(l){root.dataset.lang=l;root.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}
     document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setlang===l)});}
   var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
   setLang(saved||root.dataset.lang);
@@ -191,9 +200,19 @@ def role_names(script, rid: str) -> dict:
     return {"en": en, "de": translations("de").get(rid, en)}
 
 
+def L(de, en, tag: str = "span") -> str:
+    """Text in beiden Sprachen (bereits fertiges HTML); CSS blendet die nicht gewählte aus."""
+    return f"<{tag} class='tr' lang='de'>{de}</{tag}><{tag} class='tr' lang='en'>{en}</{tag}>"
+
+
+def T(de: str, en: str, tag: str = "span") -> str:
+    """Wie L, aber für reinen Text (wird escaped)."""
+    return L(e(de), e(en), tag)
+
+
 def rn(names: dict) -> str:
-    """Rollenname in beiden Sprachen; CSS blendet die nicht gewählte aus."""
-    return "".join(f"<span class='rn' lang='{lang}'>{e(names[lang])}</span>" for lang in LANGS)
+    """Rollenname in beiden Sprachen."""
+    return T(names["de"], names["en"])
 
 
 @lru_cache(maxsize=None)
@@ -211,7 +230,7 @@ def _name_pattern():
 
 
 def localize(text) -> str:
-    """Freitext HTML-escapen und englische Rollennamen zweisprachig auszeichnen.
+    """Deutschen Freitext HTML-escapen und englische Rollennamen durch die deutschen ersetzen.
 
     Nur Rollennamen (Eigennamen) werden ersetzt; Teambegriffe wie "Minion" bleiben stehen,
     weil eine mechanische Übersetzung im Satz falsche Artikel/Fälle erzeugen würde.
@@ -224,19 +243,33 @@ def localize(text) -> str:
         rid = ids.get(m.group(1)) or ids.get(m.group(1).replace("-", " "))
         if not rid:
             continue
-        en = m.group(1) + m.group(2)
         de = translations("de").get(rid, m.group(1))
         if m.group(2) and not de.endswith(("in", "s")):
             de += m.group(2)
         out.append(e(text[pos:m.start()]))
-        out.append(rn({"de": de, "en": en}))
+        out.append(e(de))
         pos = m.end()
     out.append(e(text[pos:]))
     return "".join(out)
 
 
-def both(labels: dict) -> str:
-    return rn(labels)
+UNTRANSLATED = "<span class='untranslated'>(not yet translated – German original)</span> "
+
+
+def free(de, en, tag: str = "span") -> str:
+    """Freitext: Deutsch mit deutschen Rollennamen, Englisch aus der Übersetzung (Rückfall: Deutsch + Hinweis)."""
+    en_html = e(en) if en else UNTRANSLATED + e(de or "")
+    return L(localize(de), en_html, tag)
+
+
+def free_list(de_items, en_items) -> str:
+    de_items = list(de_items or [])
+    if en_items and len(en_items) == len(de_items):
+        en_html = "".join(f"<li>{e(i)}</li>" for i in en_items)
+    else:
+        en_html = "".join(f"<li>{UNTRANSLATED}{e(i)}</li>" for i in de_items)
+    de_html = "".join(f"<li>{localize(i)}</li>" for i in de_items)
+    return L(de_html, en_html, "ul")
 
 
 def initials(name: str) -> str:
@@ -251,18 +284,18 @@ def disc(script, rid: str) -> str:
     return f"<span class='disc'><span class='ini' aria-hidden='true'>{e(initials(names['en']))}</span>{img}</span>"
 
 
-def token(script, rid: str, *, small: bool = False, believes: str | None = None, sub: str = "") -> str:
+def token(script, rid: str, *, small: bool = False, believes: str | None = None) -> str:
     r = script.roles.get(rid)
     team = r.team if r else "traveller"
     names = role_names(script, rid)
     wiki = r.wiki if r else "https://wiki.bloodontheclocktower.com/" + rid
-    tip = localize(r.summary) if r else ""
-    extra = ""
+    tip = free(r.summary, i18n.role_texts(script.id).get(rid)) if r else ""
+    extra = sub = ""
     if believes:
         bn = role_names(script, believes)
-        extra = f"<span class='as' title='glaubt: {e(bn['en'])}'>{disc(script, believes)}</span>"
-        sub = "glaubt " + rn(bn)
-        tip += f"<br><br><b>Glaubt, {rn(bn)} zu sein.</b>"
+        extra = f"<span class='as' title='{e(bn['de'])} / {e(bn['en'])}'>{disc(script, believes)}</span>"
+        sub = L("glaubt " + e(bn["de"]), "thinks: " + e(bn["en"]))
+        tip += "<br><br><b>" + L(f"Glaubt, {e(bn['de'])} zu sein.", f"Thinks they are the {e(bn['en'])}.") + "</b>"
     subhtml = f"<span class='sub'>{sub}</span>" if sub else ""
     tiphtml = f"<span class='tip' role='tooltip'>{tip}</span>" if tip else ""
     cls = "tok small" if small else "tok"
@@ -273,19 +306,16 @@ def token(script, rid: str, *, small: bool = False, believes: str | None = None,
 def meters(m: dict) -> str:
     z = max(-3.0, min(3.0, m["balance_z"]))
     pos = (z + 3) / 6 * 100
-    return (f"<div class='meters'><span title='Balance-Index (z-Wert gegenüber zufälligen legalen Setups)'>Balance</span>"
+    lean = lean_label(m["balance_z"])
+    return (f"<div class='meters'><span title='Balance-Index (z-Wert) / balance index (z-score) vs. random legal setups'>Balance</span>"
             f"<span><span class='meter bal'><span class='pin' style='left:{pos:.1f}%'></span></span></span>"
-            f"<span></span><span>{m['balance_z']:+.2f} · {e(lean_label(m['balance_z']))}</span>"
-            f"<span title='Perzentil der Komplexität gegenüber zufälligen legalen Setups'>Komplexität</span>"
+            f"<span></span><span>{m['balance_z']:+.2f} · {T(lean, LEAN_EN.get(lean, lean))}</span>"
+            f"<span>{T('Komplexität', 'Complexity')}</span>"
             f"<span><span class='meter'><span class='fill' style='width:{m['complexity_pct']}%;display:block'></span></span></span>"
-            f"<span></span><span>Perzentil {m['complexity_pct']}</span></div>")
+            f"<span></span><span>{T('Perzentil', 'Percentile')} {m['complexity_pct']}</span></div>")
 
 
-def ul(items) -> str:
-    return "<ul>" + "".join(f"<li>{localize(i)}</li>" for i in items or []) + "</ul>"
-
-
-def card(script, s) -> str:
+def card(script, s, en: dict) -> str:
     m = metrics(script, s)
     groups = {"townsfolk": s.townsfolk, "outsider": s.outsiders, "minion": s.minions, "demon": [s.demon] if s.demon else []}
     teams = []
@@ -297,54 +327,71 @@ def card(script, s) -> str:
         for rid in ids:
             believes = s.drunk_as if rid == "drunk" else s.lunatic_as if rid == "lunatic" else None
             toks.append(token(script, rid, believes=believes))
-        teams.append(f"<div class='team'><h4 class='t-{team}'>{both(TEAM_LABEL[team])} · {len(ids)}</h4>"
+        teams.append(f"<div class='team'><h4 class='t-{team}'>{rn(TEAM_LABEL[team])} · {len(ids)}</h4>"
                      f"<div class='tokens'>{''.join(toks)}</div></div>")
     rec = s.bluffs.get("recommended") or []
     bl = (f"<div class='tokens'>{''.join(token(script, b, small=True) for b in rec)}</div>" if rec
-          else "<p class='none'>Keine Bluffs – unter 7 Spielern offiziell nicht vorgesehen (siehe Bluff-Hinweise).</p>")
-    notes = s.storyteller_notes
+          else "<p class='none'>" + T("Keine Bluffs – unter 7 Spielern offiziell nicht vorgesehen (siehe Bluff-Hinweise).",
+                                      "No bluffs – not officially used below 7 players (see bluff notes).") + "</p>")
+    notes = s.storyteller_notes or {}
     trav = ""
     t = s.travellers or {}
     if t.get("count"):
         pool = "".join(token(script, x, small=True) for x in t.get("pool", []))
-        trav = (f"<details><summary>{both(TEAM_LABEL['traveller'])} ({t['count']}, höchstens {t.get('evil_max', 0)} böse)</summary>"
-                f"<div class='tokens' style='margin-top:.5rem'>{pool}</div><p>{localize(t.get('notes', ''))}</p></details>")
+        evil = t.get("evil_max", 0)
+        trav = (f"<details><summary>{rn(TEAM_LABEL['traveller'])} "
+                f"({t['count']}, {T(f'höchstens {evil} böse', f'at most {evil} evil')})</summary>"
+                f"<div class='tokens' style='margin-top:.5rem'>{pool}</div>"
+                f"{free(t.get('notes', ''), en.get('traveller_notes'), 'p')}</details>")
     diff = s.difficulty
+    st_de, st_en = STATUS_LABEL.get(s.status, (s.status, s.status))
+    lists = "".join(f"<b>{T(de, en_)}</b>{free_list(notes.get(key), en.get(key))}"
+                    for key, de, en_ in (("first_night", "Erste Nacht", "First night"),
+                                         ("watch_out", "Aufpassen", "Watch out"), ("tips", "Tipps", "Tips"))
+                    if notes.get(key))
     return (f"<article class='card' id='{e(s.id)}' data-diff='{e(diff)}'>"
-            f"<header><span class='badge {e(diff)}'>{e(DIFF_LABEL.get(diff, diff))}</span>"
-            f"<span class='st {e(s.status)}'>{e(STATUS_LABEL.get(s.status, s.status))}</span></header>"
-            f"<h3>{localize(s.title)}</h3>{meters(m)}<div class='teams'>{''.join(teams)}</div>"
-            f"<div class='bluffs'><div class='team' style='margin:0'><h4>Demon-Bluffs</h4>{bl}</div></div>"
+            f"<header><span class='badge {e(diff)}'>{T(DIFF_LABEL.get(diff, diff), DIFF_LABEL_EN.get(diff, diff))}</span>"
+            f"<span class='st {e(s.status)}'>{T(st_de, st_en)}</span></header>"
+            f"<h3>{free(s.title, en.get('title'))}</h3>{meters(m)}<div class='teams'>{''.join(teams)}</div>"
+            f"<div class='bluffs'><div class='team' style='margin:0'><h4>{T('Dämon-Bluffs', 'Demon bluffs')}</h4>{bl}</div></div>"
             f"<span class='spacer'></span>"
-            f"<details><summary>Begründung</summary><p>{localize(s.rationale)}</p></details>"
-            f"<details><summary>Bluff-Hinweise</summary><p>{localize(s.bluffs.get('notes', ''))}</p></details>"
-            f"<details><summary>Storyteller-Notizen</summary><b>Erste Nacht</b>{ul(notes.get('first_night'))}"
-            f"<b>Aufpassen</b>{ul(notes.get('watch_out'))}<b>Tipps</b>{ul(notes.get('tips'))}</details>{trav}</article>")
+            f"<details><summary>{T('Begründung', 'Rationale')}</summary>{free(s.rationale, en.get('rationale'), 'p')}</details>"
+            f"<details><summary>{T('Bluff-Hinweise', 'Bluff notes')}</summary>"
+            f"{free(s.bluffs.get('notes', ''), en.get('bluff_notes'), 'p')}</details>"
+            f"<details><summary>{T('Storyteller-Notizen', 'Storyteller notes')}</summary>{lists}</details>{trav}</article>")
 
 
 def lang_switch() -> str:
-    return ("<div class='seg' role='group' aria-label='Sprache der Rollennamen'>"
+    return ("<div class='seg' role='group' aria-label='Sprache / Language'>"
             + "".join(f"<button type='button' data-setlang='{l}' aria-pressed='{str(l == DEFAULT_LANG).lower()}'>{l.upper()}</button>"
                       for l in LANGS) + "</div>")
 
 
 def diff_filter() -> str:
-    opts = [("alle", "Alle"), *DIFF_LABEL.items()]
-    return ("<div class='seg' role='group' aria-label='Schwierigkeit filtern'>"
-            + "".join(f"<button type='button' data-filter='{k}' aria-pressed='{str(k == 'alle').lower()}'>{e(v)}</button>"
-                      for k, v in opts) + "</div>")
+    opts = [("alle", "Alle", "All"), *((k, v, DIFF_LABEL_EN[k]) for k, v in DIFF_LABEL.items())]
+    return ("<div class='seg' role='group' aria-label='Schwierigkeit / Difficulty'>"
+            + "".join(f"<button type='button' data-filter='{k}' aria-pressed='{str(k == 'alle').lower()}'>{T(de, en)}</button>"
+                      for k, de, en in opts) + "</div>")
+
+
+FOOTER = L(
+    "Inoffizielles Community-Projekt, nicht mit The Pandemonium Institute verbunden. "
+    "Blood on the Clocktower, Rollennamen und Token-Grafiken © The Pandemonium Institute; die Grafiken werden aus dem "
+    "<a href='https://wiki.bloodontheclocktower.com'>offiziellen Wiki</a> eingebunden, die deutschen Namen stammen aus dem "
+    "<a href='https://translation.botc.app/projects/botc-app/game-content/de/'>offiziellen Übersetzungsportal</a>. "
+    "Rollentexte bitte im Almanach bzw. Wiki nachlesen.",
+    "Unofficial community project, not affiliated with The Pandemonium Institute. "
+    "Blood on the Clocktower, character names and token art © The Pandemonium Institute; the art is embedded from the "
+    "<a href='https://wiki.bloodontheclocktower.com'>official wiki</a>, the German names come from the "
+    "<a href='https://translation.botc.app/projects/botc-app/game-content/de/'>official translation portal</a>. "
+    "For exact ability texts see the official almanac or wiki.")
 
 
 def page(title: str, body: str) -> str:
-    return (f"<!DOCTYPE html><html lang='de' data-lang='{DEFAULT_LANG}'><head><meta charset='utf-8'>"
+    return (f"<!DOCTYPE html><html lang='{DEFAULT_LANG}' data-lang='{DEFAULT_LANG}'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'><meta name='color-scheme' content='dark'>"
             f"<title>{e(title)}</title><style>{CSS}</style></head><body>{body}"
-            "<footer>Inoffizielles Community-Projekt, nicht mit The Pandemonium Institute verbunden. "
-            "Blood on the Clocktower, Rollennamen und Token-Grafiken © The Pandemonium Institute; die Grafiken werden aus dem "
-            "<a href='https://wiki.bloodontheclocktower.com'>offiziellen Wiki</a> eingebunden, die deutschen Namen stammen aus dem "
-            "<a href='https://translation.botc.app/projects/botc-app/game-content/de/'>offiziellen Übersetzungsportal</a>. "
-            "Rollentexte bitte im Almanach bzw. Wiki nachlesen.</footer>"
-            f"<script>{JS}</script></body></html>")
+            f"<footer>{FOOTER}</footer><script>{JS}</script></body></html>")
 
 
 def sorted_script_ids() -> list[str]:
@@ -360,12 +407,15 @@ def sorted_script_ids() -> list[str]:
     return sorted(script_ids(), key=key)
 
 
+def setup_files(folder: Path) -> list[Path]:
+    return [f for f in sorted(folder.glob("*-spieler.yaml")) if not i18n.is_translation_file(f)] if folder.exists() else []
+
+
 def build(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     tiles = []
     for sid in sorted_script_ids():
-        folder = SETUPS / sid
-        files = sorted(folder.glob("*-spieler.yaml")) if folder.exists() else []
+        files = setup_files(SETUPS / sid)
         if not files:
             continue
         script = load_script(sid)
@@ -376,24 +426,36 @@ def build(out: Path) -> None:
             players.append(n)
             variants += len(setups)
             nav.append(f"<a href='#p{n}'>{n}</a>")
-            sections.append(f"<section class='count' id='p{n}'><h2>{n} Spieler</h2><div class='grid'>"
-                            + "".join(card(script, s) for s in setups) + "</div></section>")
-        bar = (f"<div class='bar'><div class='wrap'><a class='home' href='index.html'>← Übersicht</a>"
-               f"<nav class='counts' aria-label='Spielerzahl'>{''.join(nav)}</nav>"
+            sections.append(f"<section class='count' id='p{n}'><h2>{T(f'{n} Spieler', f'{n} players')}</h2><div class='grid'>"
+                            + "".join(card(script, s, i18n.setup_texts(f, s)) for s in setups) + "</div></section>")
+        bar = (f"<div class='bar'><div class='wrap'><a class='home' href='index.html'>← {T('Übersicht', 'Overview')}</a>"
+               f"<nav class='counts' aria-label='Spielerzahl / Player count'>{''.join(nav)}</nav>"
                f"<div class='controls'>{diff_filter()}</div><div class='lang'>{lang_switch()}</div></div></div>")
+        intro = T(f"{len(files)} Spielerzahlen · {variants} Varianten. Fahre über ein Plättchen für eine Kurzbeschreibung; "
+                  "ein Klick öffnet die Rolle im offiziellen Wiki.",
+                  f"{len(files)} player counts · {variants} variants. Hover over a token for a short description; "
+                  "click it to open the character in the official wiki.")
         hero = (f"<div class='wrap hero'><div class='kicker'>Setups</div><h1>{e(script.name)}</h1>"
-                f"<p>{len(files)} Spielerzahlen · {variants} Varianten. Fahre über ein Plättchen für eine Kurzbeschreibung; "
-                f"ein Klick öffnet die Rolle im offiziellen Wiki.</p><div class='ornament'>✦</div></div>")
+                f"<p>{intro}</p><div class='ornament'>✦</div></div>")
         body = f"{bar}{hero}<main class='wrap'>{''.join(sections)}</main>"
         (out / f"{sid}.html").write_text(page(f"{script.name} – Setups", body), encoding="utf-8")
         demons = [r.id for r in script.by_team("demon")][:5]
         row = "".join(f"<span class='t-demon' style='--tc:var(--dem)'>{disc(script, d)}</span>" for d in demons)
+        lo, hi = min(players), max(players)
         tiles.append(f"<a class='script' href='{sid}.html'><div class='kicker' style='color:var(--gold);font-size:.7rem;"
-                     f"letter-spacing:.2em;text-transform:uppercase'>{e(DIFF_LABEL.get(script.level, script.level))}</div><h2>{e(script.name)}</h2>"
-                     f"<div class='row'>{row}</div><div class='meta'>{min(players)}–{max(players)} Spieler · {variants} Varianten</div></a>")
-    hero = ("<div class='wrap hero'><div class='kicker'>Blood on the Clocktower</div><h1>Setups für jede Runde</h1>"
-            "<p>KI-gestützt erzeugte, regelgeprüfte und von Menschen reviewte Rollen-Beutel – mit Bluffs, "
-            "Storyteller-Notizen und einer Einschätzung von Balance und Komplexität.</p><div class='ornament'>✦</div></div>")
-    body = (f"{hero}<main class='wrap'><div class='scripts'>{''.join(tiles) or '<p>Noch keine Setups.</p>'}</div></main>")
+                     f"letter-spacing:.2em;text-transform:uppercase'>"
+                     f"{T(DIFF_LABEL.get(script.level, script.level), DIFF_LABEL_EN.get(script.level, script.level))}</div>"
+                     f"<h2>{e(script.name)}</h2><div class='row'>{row}</div>"
+                     f"<div class='meta'>{T(f'{lo}–{hi} Spieler · {variants} Varianten', f'{lo}–{hi} players · {variants} variants')}</div></a>")
+    hero = ("<div class='wrap hero'><div class='kicker'>Blood on the Clocktower</div>"
+            f"<h1>{T('Setups für jede Runde', 'Setups for every game')}</h1><p>"
+            + T("KI-gestützt erzeugte, regelgeprüfte und von Menschen reviewte Rollen-Beutel – mit Bluffs, "
+                "Storyteller-Notizen und einer Einschätzung von Balance und Komplexität.",
+                "AI-assisted, rule-checked and human-reviewed character bags – with bluffs, storyteller notes "
+                "and an estimate of balance and complexity.")
+            + "</p><div class='ornament'>✦</div></div>")
+    lang = f"<div class='bar'><div class='wrap' style='justify-content:flex-end'><div class='lang'>{lang_switch()}</div></div></div>"
+    body = (f"{lang}{hero}<main class='wrap'><div class='scripts'>"
+            f"{''.join(tiles) or T('Noch keine Setups.', 'No setups yet.', 'p')}</div></main>")
     (out / "index.html").write_text(page("BotC Setups", body), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")

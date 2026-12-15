@@ -11,3 +11,5 @@ description: Prüft vorhandene Setup-Dateien erneut (Validierung, Regelprüfung,
 4. PR-Kommentare des Nutzers: jeden Kommentar als Auftrag an `setup-designer` geben, danach Schritt 2–3.
    Im PR auf jeden Kommentar antworten, was geändert wurde.
 5. Status nur zwischen `entwurf` und `geprueft` ändern – nie `freigegeben`.
+6. Wurden Freitexte geändert: `python -m botc i18n sync <pfade>` und Agent `uebersetzer` für die veralteten
+   Felder (`previous`); danach `python -m botc i18n check <pfade>`.
