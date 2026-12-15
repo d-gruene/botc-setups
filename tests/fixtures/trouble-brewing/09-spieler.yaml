@@ -1,0 +1,45 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 9
+variants:
+- id: tb-09-fixture-a
+  title: TPI-Einsteiger-Beutel (Referenz)
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [chef, empath, fortuneteller, undertaker, monk]
+    outsiders: [recluse, drunk]
+    minions: [scarletwoman]
+    demon: imp
+  drunk_as: virgin
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, librarian, ravenkeeper]
+    notes: Testdaten.
+  rationale: Referenz-Setup nach Ben Burns (TPI), dient als Test für die Validierung.
+  storyteller_notes:
+    first_night: [Testdaten]
+    watch_out: [Testdaten]
+    tips: [Testdaten]
+  acknowledged_lints: []
+  metrics: {balance_z: 1.14, complexity_pct: 30}
+- id: tb-09-fixture-b
+  title: Gegenprobe
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, investigator, slayer, mayor, ravenkeeper]
+    outsiders: [saint, butler]
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chef, empath, virgin]
+    notes: Testdaten.
+  rationale: Zweite Variante für den Abstandstest.
+  storyteller_notes:
+    first_night: [Testdaten]
+    watch_out: [Testdaten]
+    tips: [Testdaten]
+  acknowledged_lints: []
+  metrics: {balance_z: 0.05, complexity_pct: 71}

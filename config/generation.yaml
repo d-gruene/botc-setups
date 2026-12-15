@@ -1,0 +1,35 @@
+# Steuerung der Setup-Erzeugung.
+scripts: [trouble-brewing, bad-moon-rising]
+players: {min: 6, max: 20}
+
+# Varianten pro Skript und Spielerzahl (2–3). Jede Variante bekommt ein Schwierigkeitsprofil.
+variants:
+  min: 2
+  max: 3
+
+# Schwierigkeitsprofile. Grenzen beziehen sich auf die Verteilung aller zulässigen
+# Zufalls-Setups derselben Spielerzahl (siehe `python -m botc calibrate`).
+#   balance_z: erlaubter Bereich des Balance-Index (z-Wert, 0 = Durchschnitt aller legalen Setups,
+#              positiv = gut-lastig). Einsteiger dürfen leicht gut-lastig sein: Die von TPI empfohlenen
+#              Einsteiger-Beutel liegen bei ca. +1.1 (siehe tests/test_calibration.py).
+#   complexity_pct: erlaubter Perzentilbereich der Komplexität (0–100)
+profiles:
+  einsteiger:
+    balance_z: [-0.75, 1.5]
+    complexity_pct: [0, 55]
+  fortgeschritten:
+    balance_z: [-0.75, 0.75]
+    complexity_pct: [25, 80]
+  experte:
+    balance_z: [-1.5, 1.0]
+    complexity_pct: [55, 100]
+
+# Mindestabstand zwischen Varianten derselben Spielerzahl (Anteil unterschiedlicher Rollen).
+min_variant_distance: 0.3
+
+# KI-Spielsimulation: vorerst AUS, damit keine Tokens verbraucht werden.
+# Manuell starten: Skill "simulate-game" in Claude Code oder Workflow "Simulation" (workflow_dispatch).
+simulation:
+  enabled: false
+  games_per_setup: 1
+  max_setups_per_run: 3

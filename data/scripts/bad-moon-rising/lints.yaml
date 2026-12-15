@@ -1,0 +1,71 @@
+# Skriptspezifische Prüfregeln – Format siehe data/scripts/trouble-brewing/lints.yaml
+lints:
+  - id: bmr-small-count
+    level: warning
+    when: {players_max: 6}
+    message: Bad Moon Rising wird offiziell erst ab 7 Spielern empfohlen.
+    source: https://wiki.bloodontheclocktower.com/Setup
+
+  - id: bmr-small-shabaloth-goon
+    level: warning
+    when: {any: [shabaloth, goon], players_max: 6}
+    message: Shabaloth und Goon können in 5–6er-Runden einem Team einen unfairen Vorteil geben.
+    source: https://wiki.bloodontheclocktower.com/Setup
+
+  - id: bmr-shabaloth-small
+    level: warning
+    when: {all: [shabaloth], players_max: 8}
+    shift: -1
+    message: Zwei Tote pro Nacht sind in kleinen Runden brutal – das Spiel kann nach zwei Nächten entschieden sein.
+
+  - id: bmr-pukka-beginner
+    level: warning
+    when: {all: [pukka], difficulty: [einsteiger]}
+    message: Der Pukka hat viele knifflige Interaktionen und gilt als schwer zu leiten.
+    source: https://sites.google.com/view/bakerybytheclocktower/rules-resources/tpi-canon-interpretations
+
+  - id: bmr-lunatic-beginner
+    level: warning
+    when: {all: [lunatic], difficulty: [einsteiger]}
+    message: Der Lunatic verlangt vom Storyteller doppelte Buchführung (Schein-Dämon + echter Dämon).
+
+  - id: bmr-lunatic-pukka
+    level: hint
+    when: {all: [lunatic, pukka]}
+    message: Lunatic + Pukka ist sehr verwaltungsintensiv – Nacht-Reihenfolge vorher durchspielen.
+
+  - id: bmr-death-chain
+    level: warning
+    when: {all: [moonchild, godfather], any: [po, shabaloth]}
+    shift: -1
+    message: Moonchild + Godfather + Mehrfach-Killer-Dämon kann Kettenreaktionen von Toden auslösen.
+
+  - id: bmr-zombuul-stall
+    level: hint
+    when:
+      all: [zombuul]
+      count: {roles: [innkeeper, tealady, sailor, fool, pacifist, devilsadvocate], min: 3}
+    message: Viele Verhinderer von Toden mit Zombuul – Tage ohne Tod häufen sich, das Spiel kann sich ziehen.
+
+  - id: bmr-low-info-beginner
+    level: warning
+    when:
+      difficulty: [einsteiger]
+      count: {roles: [grandmother, chambermaid, gambler, exorcist, gossip], max: 1}
+    message: Kaum Informationsrollen – neue Spieler in BMR wissen dann gar nicht, wo sie anfangen sollen.
+
+  - id: bmr-godfather-no-outsiders
+    level: hint
+    when: {all: [godfather], outsiders_max: 0}
+    message: Godfather ohne Outsider – seine Zusatztötung kann nie ausgelöst werden.
+
+  - id: bmr-courtier-minstrel
+    level: hint
+    when: {all: [courtier, minstrel]}
+    shift: 0.5
+    message: Courtier und Minstrel geben Gut gleich zwei Wege, böse Fähigkeiten auszuschalten.
+
+  - id: bmr-recommended-first
+    level: hint
+    when: {all: [gambler, gossip, chambermaid, grandmother, tinker, moonchild, godfather, zombuul]}
+    message: Entspricht dem im BMR-Almanach empfohlenen Setup für erstmalige Storyteller.

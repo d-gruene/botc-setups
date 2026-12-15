@@ -1,0 +1,215 @@
+"""Harte Regelprüfung (Spielregeln) und Auswertung der Skript-Lints."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+
+from .data import EVIL_TEAMS, GOOD_TEAMS, Script, base_distribution, load_config, load_counts
+from .model import DIFFICULTIES, STATUSES, Setup
+
+
+@dataclass
+class Issue:
+    level: str  # error | warning | hint
+    code: str
+    message: str
+    shift: float = 0.0
+    source: str | None = None
+
+    def __str__(self) -> str:
+        return f"[{self.level.upper():7}] {self.code}: {self.message}"
+
+
+def allowed_outsider_counts(script: Script, players: int, in_play_ids: list[str]) -> set[int]:
+    """Alle zulässigen Outsider-Anzahlen nach Setup-Modifikatoren (Baron, Godfather …)."""
+    base = base_distribution(players)["outsiders"]
+    mods = [script.roles[r].outsider_mods for r in in_play_ids if r in script.roles and script.roles[r].outsider_mods]
+    results = set()
+    for combo in product(*mods) if mods else [()]:
+        n = base + sum(combo)
+        if 0 <= n <= len(script.by_team("outsider")):
+            results.add(n)
+    if mods and not results:
+        # z. B. Godfather bei 0 Basis-Outsidern: -1 unmöglich → nur +1 bleibt (bereits oben enthalten)
+        pass
+    return results
+
+
+def expected_counts(script: Script, players: int, minions: list[str], demon: str) -> list[dict]:
+    """Liste möglicher Verteilungen (mehrere bei Godfather)."""
+    dist = base_distribution(players)
+    core = min(players, load_counts()["max_core_players"])
+    out = []
+    for o in sorted(allowed_outsider_counts(script, players, [*minions, demon])):
+        out.append({
+            "townsfolk": core - dist["minions"] - dist["demons"] - o,
+            "outsiders": o,
+            "minions": dist["minions"],
+            "demons": dist["demons"],
+            "travellers": dist["travellers"],
+        })
+    return out
+
+
+def check_rules(script: Script, s: Setup) -> list[Issue]:
+    issues: list[Issue] = []
+    E = lambda code, msg: issues.append(Issue("error", code, msg))  # noqa: E731
+    W = lambda code, msg: issues.append(Issue("warning", code, msg))  # noqa: E731
+
+    counts = load_counts()
+    if not (5 <= s.players <= counts["max_players"]):
+        E("E-PLAYERS", f"Spielerzahl {s.players} außerhalb 5–{counts['max_players']}")
+        return issues
+
+    # Rollen existieren, passen zum Team, keine Duplikate
+    team_map = {"townsfolk": s.townsfolk, "outsider": s.outsiders, "minion": s.minions, "demon": [s.demon] if s.demon else []}
+    for team, ids in team_map.items():
+        for rid in ids:
+            if rid not in script.roles:
+                E("E-UNKNOWN", f"'{rid}' gehört nicht zu {script.name}")
+            elif script.roles[rid].team != team:
+                E("E-TEAM", f"'{rid}' ist {script.roles[rid].team}, steht aber bei {team}")
+    dupes = {r for r in s.in_play if s.in_play.count(r) > 1}
+    if dupes:
+        E("E-DUPLICATE", f"Doppelte Rollen: {', '.join(sorted(dupes))}")
+    if not s.demon:
+        E("E-DEMON", "Kein Dämon angegeben")
+
+    if any(i.level == "error" for i in issues):
+        return issues
+
+    # Verteilung
+    options = expected_counts(script, s.players, s.minions, s.demon)
+    actual = {"townsfolk": len(s.townsfolk), "outsiders": len(s.outsiders), "minions": len(s.minions), "demons": 1}
+    if not any(all(o[k] == actual[k] for k in actual) for o in options):
+        exp = " oder ".join(f"{o['townsfolk']}/{o['outsiders']}/{o['minions']}/{o['demons']}" for o in options) or "keine gültige"
+        E("E-COUNTS", f"Verteilung {actual['townsfolk']}/{actual['outsiders']}/{actual['minions']}/1 (TF/OS/Min/Dem), erwartet {exp}")
+
+    # Drunk / Lunatic
+    for rid in s.in_play:
+        req = script.roles[rid].requires
+        if req == "drunk_as":
+            fake = s.drunk_as
+            if not fake or fake not in script.roles or script.roles[fake].team != "townsfolk":
+                E("E-DRUNK", "Drunk im Spiel: 'drunk_as' muss eine Townsfolk-Rolle des Skripts sein")
+            elif fake in s.in_play:
+                E("E-DRUNK", f"'drunk_as' ({fake}) darf nicht tatsächlich im Spiel sein")
+        if req == "lunatic_as":
+            fake = s.lunatic_as
+            if not fake or fake not in script.roles or script.roles[fake].team != "demon":
+                E("E-LUNATIC", "Lunatic im Spiel: 'lunatic_as' muss ein Dämon des Skripts sein")
+    if s.drunk_as and "drunk" not in s.in_play:
+        E("E-DRUNK", "'drunk_as' gesetzt, aber kein Drunk im Spiel")
+    if s.lunatic_as and "lunatic" not in s.in_play:
+        E("E-LUNATIC", "'lunatic_as' gesetzt, aber kein Lunatic im Spiel")
+
+    # Demon-Bluffs
+    rec = list((s.bluffs or {}).get("recommended") or [])
+    if len(rec) != 3:
+        E("E-BLUFFS", f"Genau 3 empfohlene Demon-Bluffs nötig (gefunden: {len(rec)})")
+    for b in rec + list((s.bluffs or {}).get("alternatives") or []):
+        if b not in script.roles or script.roles[b].team not in GOOD_TEAMS:
+            E("E-BLUFFS", f"Bluff '{b}' ist keine gute Rolle des Skripts")
+        elif b in s.in_play:
+            E("E-BLUFFS", f"Bluff '{b}' ist im Spiel – Bluffs müssen außerhalb des Spiels sein")
+        elif "not_bluffable" in script.roles[b].tags:
+            E("E-BLUFFS", f"'{b}' kann nicht geblufft werden (niemand weiß, dass er diese Rolle hat)")
+    if len(set(rec)) != len(rec):
+        E("E-BLUFFS", "Doppelte Demon-Bluffs")
+    if s.drunk_as and s.drunk_as in rec:
+        W("W-BLUFF-DRUNK", f"Bluff '{s.drunk_as}' ist zugleich die Scheinrolle des Drunk – führt zu einer Doppel-Behauptung")
+
+    # Traveller
+    need = base_distribution(s.players)["travellers"]
+    t = s.travellers or {}
+    if int(t.get("count", 0)) != need:
+        E("E-TRAVELLERS", f"{need} Traveller nötig (angegeben: {t.get('count', 0)})")
+    for tr in t.get("pool") or []:
+        if tr not in script.roles or script.roles[tr].team != "traveller":
+            W("W-TRAVELLER-FOREIGN", f"Traveller '{tr}' ist nicht für {script.name} empfohlen")
+    if need:
+        if len(t.get("pool") or []) < need:
+            E("E-TRAVELLERS", "Traveller-Pool muss mindestens so groß sein wie die Traveller-Anzahl")
+        max_evil = int(t.get("evil_max", 0))
+        limit = max(1, round(need * counts["traveller_evil_share"] + 0.49))
+        if max_evil > limit:
+            W("W-TRAVELLER-EVIL", f"Bis zu {max_evil} böse Traveller – Richtwert ist etwa ein Drittel ({limit})")
+
+    # Pflichtfelder
+    if s.difficulty not in DIFFICULTIES:
+        E("E-FIELD", f"difficulty muss eines von {DIFFICULTIES} sein")
+    if s.status not in STATUSES:
+        E("E-FIELD", f"status muss eines von {STATUSES} sein")
+    for fld in ("id", "title", "rationale"):
+        if not getattr(s, fld).strip():
+            E("E-FIELD", f"Feld '{fld}' fehlt")
+    notes = s.storyteller_notes or {}
+    for fld in ("first_night", "watch_out", "tips"):
+        if not notes.get(fld):
+            E("E-FIELD", f"storyteller_notes.{fld} fehlt")
+    if not (s.bluffs or {}).get("notes"):
+        E("E-FIELD", "bluffs.notes fehlt")
+
+    if s.players < script.min_recommended_players:
+        issues.append(Issue("hint", "H-BELOW-RECOMMENDED", f"{script.name} ist offiziell erst ab {script.min_recommended_players} Spielern empfohlen"))
+    return issues
+
+
+def _cond(script: Script, s: Setup, when: dict) -> bool:
+    ip = set(s.in_play)
+    if "all" in when and not all(r in ip for r in when["all"]):
+        return False
+    if "any" in when and not any(r in ip for r in when["any"]):
+        return False
+    if "none" in when and any(r in ip for r in when["none"]):
+        return False
+    if "players_min" in when and s.players < when["players_min"]:
+        return False
+    if "players_max" in when and s.players > when["players_max"]:
+        return False
+    if "difficulty" in when and s.difficulty not in when["difficulty"]:
+        return False
+    if "outsiders_min" in when and len(s.outsiders) < when["outsiders_min"]:
+        return False
+    if "outsiders_max" in when and len(s.outsiders) > when["outsiders_max"]:
+        return False
+    if "count" in when:
+        c = sum(1 for r in when["count"]["roles"] if r in ip)
+        if "min" in when["count"] and c < when["count"]["min"]:
+            return False
+        if "max" in when["count"] and c > when["count"]["max"]:
+            return False
+    return True
+
+
+def check_lints(script: Script, s: Setup) -> list[Issue]:
+    out = []
+    for lint in script.lints:
+        if _cond(script, s, lint.get("when", {})):
+            out.append(Issue(lint["level"], lint["id"], lint["message"], float(lint.get("shift", 0)), lint.get("source")))
+    return out
+
+
+def lint_shift(script: Script, s: Setup) -> float:
+    return sum(i.shift for i in check_lints(script, s))
+
+
+def team_of(script: Script, rid: str) -> str:
+    return script.roles[rid].team
+
+
+def is_good(script: Script, rid: str) -> bool:
+    return team_of(script, rid) in GOOD_TEAMS
+
+
+def is_evil(script: Script, rid: str) -> bool:
+    return team_of(script, rid) in EVIL_TEAMS
+
+
+def variant_distance(a: Setup, b: Setup) -> float:
+    sa, sb = set(a.in_play), set(b.in_play)
+    return 1 - len(sa & sb) / len(sa | sb)
+
+
+def profile(difficulty: str) -> dict:
+    return load_config()["profiles"][difficulty]

@@ -1,0 +1,38 @@
+# KI-Spielsimulation – nur manuell startbar (verbraucht API-Tokens).
+# Voraussetzung: Repository-Secret ANTHROPIC_API_KEY.
+name: Simulation (manuell)
+on:
+  workflow_dispatch:
+    inputs:
+      datei:
+        description: "Setup-Datei, z. B. setups/trouble-brewing/09-spieler.yaml"
+        required: true
+      variante:
+        description: "Varianten-ID, z. B. tb-09-einsteiger"
+        required: true
+      partien:
+        description: "Anzahl Partien"
+        required: true
+        default: "1"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  simulieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Der Nutzer hat die Simulation ausdrücklich manuell gestartet.
+            Nutze den Skill "spiel-simulieren" für die Datei ${{ inputs.datei }},
+            Variante ${{ inputs.variante }}, Anzahl Partien ${{ inputs.partien }}.
+            Lege den Branch simulation/${{ inputs.variante }}-${{ github.run_id }} an,
+            committe die Berichte und öffne einen PR gegen main.
+          claude_args: "--max-turns 80"

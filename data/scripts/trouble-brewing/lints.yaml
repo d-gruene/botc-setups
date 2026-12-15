@@ -1,0 +1,60 @@
+# Skriptspezifische Prüfregeln. Stufen:
+#   error   – Setup ist unzulässig (blockiert CI)
+#   warning – zulässig, aber begründungspflichtig: das Setup muss den Lint-Code in
+#             "acknowledged_lints" aufführen und im Text begründen
+#   hint    – Hinweis für Storyteller-Notizen
+# Bedingungen (alle angegebenen müssen zutreffen):
+#   all / any / none     Rollen-IDs im Spiel
+#   count: {roles: [...], min: n | max: n}
+#   players_min / players_max
+#   difficulty: [einsteiger, fortgeschritten, experte]
+#   outsiders_min / outsiders_max   tatsächliche Outsider-Anzahl
+# shift: Verschiebung des Balance-Index (positiv = gut, negativ = böse), in Rohpunkten.
+lints:
+  - id: tb-early-end-beginner
+    level: warning
+    when: {any: [slayer, saint], difficulty: [einsteiger]}
+    message: Slayer/Saint können ein Einsteigerspiel sehr früh beenden; für neue Gruppen wird davon abgeraten.
+    source: https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+
+  - id: tb-drunk-poisoner
+    level: hint
+    when: {all: [drunk, poisoner]}
+    shift: -1
+    message: Drunk und Poisoner zusammen bedeuten zwei unzuverlässige Infoquellen – für Gut deutlich härter als z. B. Spy + Butler.
+    source: https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
+
+  - id: tb-low-info
+    level: warning
+    when:
+      count: {roles: [washerwoman, librarian, investigator, chef, empath, fortuneteller, undertaker, ravenkeeper, virgin], max: 1}
+    message: Höchstens eine echte Informationsrolle – Gut tappt praktisch im Dunkeln.
+
+  - id: tb-baron-tiny
+    level: warning
+    when: {all: [baron], players_max: 6}
+    message: Baron bei 6 Spielern lässt nur einen Townsfolk übrig; Gut hat kaum Fähigkeiten.
+
+  - id: tb-baron-beginner-small
+    level: hint
+    when: {all: [baron], players_max: 8, difficulty: [einsteiger]}
+    message: Baron in kleinen Einsteigerrunden – viele Outsider verwirren neue Spieler; Librarian hilft beim Erkennen.
+
+  - id: tb-scarletwoman-small
+    level: hint
+    when: {all: [scarletwoman], players_max: 6}
+    message: Die Scarlet Woman greift nur bei mindestens fünf Lebenden – in kleinen Runden selten relevant.
+
+  - id: tb-few-wakers-beginner
+    level: hint
+    when:
+      difficulty: [einsteiger]
+      count: {roles: [empath, fortuneteller, undertaker, monk, butler], max: 1}
+    message: Wenig Rollen, die jede Nacht aufwachen – neue Spieler fühlen sich weniger eingebunden.
+    source: https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+
+  - id: tb-spy-no-misdirect
+    level: hint
+    when: {all: [spy], none: [recluse, drunk, poisoner]}
+    message: Spy ohne weitere Fehlinformationsquelle – der Spy muss selbst sehr gut bluffen, sonst kippt das Spiel zu Gut.
+    shift: 0.5

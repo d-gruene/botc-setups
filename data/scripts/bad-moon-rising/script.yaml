@@ -1,0 +1,196 @@
+# Bad Moon Rising – Rollendaten für den Setup-Generator.
+# Format und Bedeutung der Gewichte: siehe data/scripts/trouble-brewing/script.yaml
+script:
+  id: bad-moon-rising
+  name: Bad Moon Rising
+  short: bmr
+  level: fortgeschritten
+  # Offiziell erst ab 7 Spielern empfohlen; 5–6 sind möglich, aber nicht empfohlen.
+  min_recommended_players: 7
+  wiki: https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  recommended_travellers: [apprentice, matron, judge, bishop, voudon]
+
+roles:
+  # ---------------- Townsfolk ----------------
+  - id: grandmother
+    name: Grandmother
+    team: townsfolk
+    summary: Kennt ab Nacht 1 einen guten Spieler samt Rolle (Enkel); tötet der Dämon den Enkel, stirbt sie mit.
+    wakes: {first: true, other: false}
+    weights: {info: 2, risk: 1, complexity: 1}
+  - id: sailor
+    name: Sailor
+    team: townsfolk
+    summary: Wählt jede Nacht einen lebenden Spieler – einer von beiden ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.
+    wakes: {first: true, other: true}
+    weights: {protection: 2, utility: 1, complexity: 2}
+  - id: chambermaid
+    name: Chambermaid
+    team: townsfolk
+    summary: Wählt jede Nacht zwei andere lebende Spieler und erfährt, wie viele davon heute Nacht durch ihre Fähigkeit geweckt wurden.
+    wakes: {first: true, other: true}
+    weights: {info: 2, complexity: 2}
+  - id: exorcist
+    name: Exorcist
+    team: townsfolk
+    summary: Wählt jede Nacht außer der ersten einen Spieler (nicht denselben wie zuvor); ist es der Dämon, wacht dieser nicht auf und erfährt, wer der Exorcist ist.
+    wakes: {first: false, other: true}
+    weights: {protection: 2, info: 1, complexity: 2}
+  - id: innkeeper
+    name: Innkeeper
+    team: townsfolk
+    summary: Wählt jede Nacht außer der ersten zwei Spieler, die nicht sterben können; einer davon ist betrunken bis zur Abenddämmerung.
+    wakes: {first: false, other: true}
+    weights: {protection: 3, complexity: 2}
+  - id: gambler
+    name: Gambler
+    team: townsfolk
+    summary: Rät jede Nacht außer der ersten die Rolle eines Spielers – liegt er falsch, stirbt er.
+    wakes: {first: false, other: true}
+    weights: {info: 2, risk: 1, complexity: 1}
+  - id: gossip
+    name: Gossip
+    team: townsfolk
+    summary: Macht tagsüber eine öffentliche Aussage; ist sie wahr, stirbt in der Nacht ein Spieler.
+    wakes: {first: false, other: true}
+    weights: {info: 1, utility: 1, complexity: 2}
+  - id: courtier
+    name: Courtier
+    team: townsfolk
+    summary: Einmal pro Spiel nachts eine Rolle wählen – diese ist drei Tage und Nächte betrunken.
+    wakes: {first: true, other: true}
+    weights: {utility: 3, complexity: 2}
+  - id: professor
+    name: Professor
+    team: townsfolk
+    summary: Einmal pro Spiel nachts (nicht in Nacht 1) einen toten Spieler wählen – ist er Townsfolk, lebt er wieder.
+    wakes: {first: false, other: true}
+    weights: {utility: 2, complexity: 1}
+  - id: minstrel
+    name: Minstrel
+    team: townsfolk
+    summary: Stirbt ein Minion durch Hinrichtung, sind alle anderen Spieler (außer Travellern) bis zur nächsten Abenddämmerung betrunken.
+    wakes: {first: false, other: false}
+    weights: {utility: 2, complexity: 2}
+  - id: tealady
+    name: Tea Lady
+    team: townsfolk
+    summary: Sind ihre beiden lebenden Nachbarn gut, können diese nicht sterben.
+    wakes: {first: false, other: false}
+    weights: {protection: 2, info: 1, complexity: 1}
+  - id: pacifist
+    name: Pacifist
+    team: townsfolk
+    summary: Hingerichtete gute Spieler sterben möglicherweise nicht.
+    wakes: {first: false, other: false}
+    weights: {protection: 1, utility: 1, complexity: 2}
+  - id: fool
+    name: Fool
+    team: townsfolk
+    summary: Stirbt beim ersten Mal nicht.
+    wakes: {first: false, other: false}
+    weights: {protection: 1, complexity: 1}
+
+  # ---------------- Outsider ----------------
+  - id: tinker
+    name: Tinker
+    team: outsider
+    summary: Kann jederzeit sterben (nach Ermessen des Storytellers).
+    wakes: {first: false, other: true}
+    # Risiko nur 1: Der Storyteller nutzt den Tinker auch zum Ausbalancieren.
+    weights: {risk: 1, complexity: 1}
+  - id: moonchild
+    name: Moonchild
+    team: outsider
+    summary: Stirbt das Moonchild, wählt es einen lebenden Spieler – ist dieser gut, stirbt er.
+    wakes: {first: false, other: true}
+    weights: {risk: 2, complexity: 1}
+  - id: goon
+    name: Goon
+    team: outsider
+    summary: Der erste Spieler, der den Goon nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon wechselt zu dessen Gesinnung.
+    wakes: {first: false, other: false}
+    weights: {misinfo: 1, risk: 1, complexity: 2}
+  - id: lunatic
+    name: Lunatic
+    team: outsider
+    summary: Glaubt, der Dämon zu sein; der echte Dämon weiß, wer der Lunatic ist und wen er nachts wählt.
+    wakes: {first: true, other: true}
+    weights: {misinfo: 2, complexity: 3}
+    requires: lunatic_as
+    tags: [not_bluffable]
+
+  # ---------------- Minions ----------------
+  - id: godfather
+    name: Godfather
+    team: minion
+    summary: Kennt die Outsider im Spiel; stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler. Setup – ein Outsider mehr oder weniger.
+    wakes: {first: true, other: true}
+    setup: {outsiders: [-1, 1]}
+    weights: {power: 3, complexity: 2}
+  - id: devilsadvocate
+    name: Devil's Advocate
+    team: minion
+    summary: Wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten Tag hingerichtet, stirbt er nicht.
+    wakes: {first: true, other: true}
+    weights: {power: 2, complexity: 1}
+  - id: assassin
+    name: Assassin
+    team: minion
+    summary: Einmal pro Spiel nachts (nicht in Nacht 1) einen Spieler wählen – er stirbt, auch wenn er geschützt wäre.
+    wakes: {first: false, other: true}
+    weights: {power: 2, complexity: 1}
+  - id: mastermind
+    name: Mastermind
+    team: minion
+    summary: Stirbt der Dämon durch Hinrichtung, gibt es noch einen Tag; wird dann ein Spieler hingerichtet, verliert dessen Team.
+    wakes: {first: false, other: false}
+    weights: {power: 2, complexity: 2}
+
+  # ---------------- Demons ----------------
+  - id: zombuul
+    name: Zombuul
+    team: demon
+    summary: Tötet nachts (nicht in Nacht 1) nur, wenn heute niemand gestorben ist; der erste Tod ist nur scheinbar.
+    wakes: {first: false, other: true}
+    weights: {power: 2, complexity: 2}
+  - id: pukka
+    name: Pukka
+    team: demon
+    summary: Vergiftet jede Nacht einen Spieler; der zuvor Vergiftete stirbt und wird gesund.
+    wakes: {first: true, other: true}
+    weights: {power: 2, misinfo: 1, complexity: 3}
+  - id: shabaloth
+    name: Shabaloth
+    team: demon
+    summary: Tötet jede Nacht außer der ersten zwei Spieler; ein zuvor Gewählter kann wiederbelebt werden.
+    wakes: {first: false, other: true}
+    weights: {power: 4, complexity: 2}
+  - id: po
+    name: Po
+    team: demon
+    summary: Kann nachts (nicht in Nacht 1) einen Spieler töten; hat er zuletzt niemanden gewählt, tötet er drei.
+    wakes: {first: false, other: true}
+    weights: {power: 3, complexity: 2}
+
+  # ---------------- Traveller (empfohlen) ----------------
+  - id: apprentice
+    name: Apprentice
+    team: traveller
+    summary: Erhält in der ersten Nacht die Fähigkeit eines Townsfolk (gut) bzw. Minions (böse).
+  - id: matron
+    name: Matron
+    team: traveller
+    summary: Darf tagsüber bis zu drei Spielerpaare die Plätze tauschen lassen; niemand darf seinen Platz für private Gespräche verlassen.
+  - id: judge
+    name: Judge
+    team: traveller
+    summary: Darf einmal pro Spiel, wenn ein anderer nominiert hat, die laufende Hinrichtung erzwingen oder scheitern lassen.
+  - id: bishop
+    name: Bishop
+    team: traveller
+    summary: Nur der Storyteller nominiert; mindestens eine Nominierung pro Tag gilt der gegnerischen Gesinnung.
+  - id: voudon
+    name: Voudon
+    team: traveller
+    summary: Nur er und die Toten dürfen abstimmen (Tote ohne Stimmmarker); die 50-%-Hürde entfällt.

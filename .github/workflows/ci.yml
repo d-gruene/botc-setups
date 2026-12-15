@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Tests (Regel-Engine + Eichung)
+        run: python -m pytest -q
+      - name: Setups validieren
+        working-directory: tools
+        run: python -m botc validate
+      - name: Abdeckung
+        working-directory: tools
+        run: python -m botc coverage
+      - name: Seite bauen (Probe)
+        working-directory: tools
+        run: python -m botc site --out ../_site
