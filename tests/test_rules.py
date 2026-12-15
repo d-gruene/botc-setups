@@ -201,3 +201,20 @@ def test_night1_requires_all_waking_roles():
     assert "E-NIGHT1-MISSING" in [i.code for i in check_first_night(TB, s)]
     s.storyteller_notes["first_night"] = night1_skeleton(TB, s)
     assert check_first_night(TB, s) == []
+
+
+def test_formatter_writes_no_aliases():
+    from botc import io as sio
+    shared = ["scapegoat", "beggar"]
+    out = sio.dump({"a": {"pool": shared}, "b": {"pool": shared}})
+    assert "&id" not in out and "*id" not in out
+
+
+def test_lunatic_as_pukka_chooses_on_night_one():
+    s = mk(BMR, 9, ["minstrel", "courtier", "gossip", "fool", "innkeeper"], ["goon", "lunatic"], ["devilsadvocate"], "shabaloth", lunatic_as="pukka")
+    lines = night1_skeleton(BMR, s)
+    assert any(l.startswith("Lunatic") and "Schein-Pukka" in l for l in lines)
+    assert any(l.startswith("Dämon-Info") and "vom Lunatic gewählten" in l for l in lines)
+    s.lunatic_as = "po"
+    lines = night1_skeleton(BMR, s)
+    assert not any("Schein-" in l for l in lines)
