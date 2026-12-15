@@ -7,21 +7,22 @@ variants:
   difficulty: einsteiger
   status: entwurf
   characters:
-    townsfolk: [librarian, investigator, fortuneteller, undertaker, ravenkeeper, virgin, soldier]
+    townsfolk: [librarian, investigator, empath, fortuneteller, undertaker, ravenkeeper, virgin]
     outsiders: [drunk, recluse]
     minions: [poisoner, scarletwoman]
     demon: imp
-  drunk_as: monk
+  drunk_as: chef
   travellers: {count: 0}
   bluffs:
-    recommended: [washerwoman, chef, butler]
-    alternatives: [mayor]
-    notes: Washerwoman und Chef sind frei gestaltbar. Butler ist ein glaubwürdiger Outsider-Bluff, weil zwei Outsider
-      im Spiel sind. Monk ist die Scheinrolle des Drunk.
+    recommended: [washerwoman, mayor, butler]
+    alternatives: [soldier]
+    notes: Washerwoman ist frei gestaltbar, Mayor unauffällig. Butler ist ein glaubwürdiger Outsider-Bluff, weil
+      zwei Outsider im Spiel sind. Chef ist die Scheinrolle des Drunk.
   rationale: |-
-    Librarian und Investigator zeigen früh auf Outsider und Minions, der Fortune Teller sucht den Dämon, der
-    Undertaker bestätigt Hinrichtungen. Der Recluse kann als böse registrieren, ein Drunk hält sich für den
-    Monk. Die Virgin und der Soldier geben Gut sichere Anker.
+    Librarian und Investigator zeigen früh auf Outsider und Minions, Empath und Fortune Teller liefern laufende
+    Infos, der Undertaker bestätigt Hinrichtungen. Der Recluse kann als böse registrieren, ein Drunk hält sich
+    für den Chef und nennt womöglich eine falsche Zahl. Die Virgin gibt Gut einen sicheren Anker. (Überarbeitet
+    nach Balance-Kritik: Soldier durch Empath ersetzt, Drunk als Chef.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -30,12 +31,15 @@ variants:
     - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
       im Spiel sind).
     - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Chef zu sein; wie Chef wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
     - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
       davon der Dämon oder der Red Herring ist.
     watch_out:
-    - Der Drunk-Monk wacht ab Nacht 2 auf; sein Schutz wirkt nicht.
-    - Der Recluse kann für Investigator, Fortune Teller, Undertaker und Ravenkeeper als böse bzw. Minion/Dämon registrieren.
-    - Ein vergifteter Spieler bekommt beliebige Infos; Gift tötet nie und endet in der nächsten Abenddämmerung.
+    - Der Drunk wird wie der Chef geweckt; seine Zahl darf falsch sein.
+    - Der Recluse kann für Investigator, Empath, Fortune Teller, Undertaker und Ravenkeeper als böse bzw. Minion/Dämon
+      registrieren.
+    - Ein vergifteter Spieler darf falsche Infos bekommen; Gift tötet nie und endet in der nächsten Abenddämmerung.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
@@ -45,7 +49,7 @@ variants:
   sources:
   - https://wiki.bloodontheclocktower.com/Recluse
   - https://wiki.bloodontheclocktower.com/Librarian
-  metrics: {balance_z: 0.33, complexity_pct: 42}
+  metrics: {balance_z: 0.69, complexity_pct: 28}
 - id: tb-12-heilige-trunkenheit
   title: Heilige Trunkenheit
   difficulty: fortgeschritten
@@ -62,8 +66,8 @@ variants:
     alternatives: [chef]
     notes: Monk, Ravenkeeper und Soldier sind ohne Nachttod kaum zu widerlegen. Slayer ist die Scheinrolle des Drunk.
   rationale: |-
-    Ein Drunk hält sich für den Slayer – sein Schuss geht ins Leere, verrät aber womöglich, wer nicht der Dämon
-    ist. Der Saint zwingt Gut, Librarian-Infos ernst zu nehmen. Mayor und Virgin geben Gut ein solides
+    Ein Drunk hält sich für den Slayer – sein Schuss scheitert immer – auch auf den Dämon – und
+    kann Gut auf eine falsche Fährte führen. Der Saint zwingt Gut, Librarian-Infos ernst zu nehmen. Mayor und Virgin geben Gut ein solides
     Endspiel, der Poisoner kann jede der Infos verbiegen.
   storyteller_notes:
     first_night:
@@ -84,13 +88,13 @@ variants:
       greift zuerst die Scarlet Woman.
     tips:
     - Der Librarian kann den Saint oder den Drunk zeigen – beides ist eine faire Info.
-    - Gift auf den Saint ist ein starkes Mittel; nur einsetzen, wenn es das Spiel spannend hält.
+    - Ein vergifteter Saint lässt Gut bei seiner Hinrichtung nicht verlieren.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Saint
   - https://wiki.bloodontheclocktower.com/Drunk
   - https://wiki.bloodontheclocktower.com/Mayor
-  metrics: {balance_z: 0.02, complexity_pct: 42}
+  metrics: {balance_z: 0.07, complexity_pct: 28}
 - id: tb-12-schattenspiel
   title: Schattenspiel
   difficulty: experte
@@ -135,4 +139,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Recluse
-  metrics: {balance_z: -0.28, complexity_pct: 80}
+  metrics: {balance_z: -0.24, complexity_pct: 67}

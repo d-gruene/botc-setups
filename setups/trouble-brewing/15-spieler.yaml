@@ -50,37 +50,38 @@ variants:
   - https://wiki.bloodontheclocktower.com/Drunk
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
-  metrics: {balance_z: 1.07, complexity_pct: 14}
+  metrics: {balance_z: 1.01, complexity_pct: 6}
 - id: tb-15-wachsame-stadt
   title: Wachsame Stadt
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [washerwoman, librarian, chef, undertaker, monk, ravenkeeper, virgin, slayer, soldier]
+    townsfolk: [empath, librarian, chef, undertaker, monk, ravenkeeper, virgin, slayer, soldier]
     outsiders: [drunk, recluse]
     minions: [poisoner, spy, scarletwoman]
     demon: imp
   drunk_as: investigator
   travellers: {count: 0}
   bluffs:
-    recommended: [empath, fortuneteller, mayor]
+    recommended: [washerwoman, fortuneteller, mayor]
     alternatives: [butler]
-    notes: Empath und Fortune Teller sind anspruchsvolle Bluffs, die der Spy stimmig machen kann. Mayor ist unauffällig.
-      Investigator ist die Scheinrolle des Drunk.
+    notes: Washerwoman ist frei gestaltbar, Fortune Teller ein anspruchsvoller Bluff (der Spy kennt den Red Herring).
+      Mayor ist unauffällig. Investigator ist die Scheinrolle des Drunk.
   rationale: |-
-    Keine laufenden Dämon-Infos wie Empath oder Fortune Teller – Gut muss mit Washerwoman, Librarian, Chef und
+    Der Empath ist die einzige Rolle mit laufender Dämon-Information – Gut muss dazu mit Librarian, Chef und
     Undertaker arbeiten und mit Slayer, Virgin und Soldier Druck machen. Ein Drunk hält sich für den Investigator,
-    der Recluse verbiegt Registrierungen. Der Spy kennt den Ravenkeeper – ein kluger Imp meidet ihn nachts.
+    der Recluse verbiegt Registrierungen. (Überarbeitet nach Balance-Kritik: Washerwoman durch Empath ersetzt.)
+    Der Spy kennt den Ravenkeeper – ein kluger Imp meidet ihn nachts.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
     - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
     - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
-    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
     - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
       im Spiel sind).
     - Drunk - glaubt, Investigator zu sein; wie Investigator wecken, Info darf falsch sein.
     - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
     - Spy - das Grimoire zeigen.
     watch_out:
     - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
@@ -97,7 +98,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Slayer
   - https://wiki.bloodontheclocktower.com/Virgin
   - https://wiki.bloodontheclocktower.com/Recluse
-  metrics: {balance_z: 0.08, complexity_pct: 53}
+  metrics: {balance_z: 0.35, complexity_pct: 34}
 - id: tb-15-baron-gala
   title: Gala des Barons
   difficulty: experte
@@ -115,7 +116,7 @@ variants:
     notes: Librarian ist bei vier Outsidern ein naheliegender Bluff, Monk und Ravenkeeper sind sicher. Washerwoman
       ist die Scheinrolle des Drunk.
   rationale: |-
-    Der Baron bringt alle vier Outsider ins Spiel: Butler, Recluse, Saint und einen Drunk, der sich für die
+    Mit dem Baron (+2) sind alle vier Outsider im Spiel: Butler, Recluse, Saint und einen Drunk, der sich für die
     Washerwoman hält. Gut hat sieben Townsfolk mit starken Infos, muss aber den Saint finden, bevor es ihn
     hinrichtet. Der Poisoner verfälscht, die Scarlet Woman fängt auf.
   storyteller_notes:
@@ -140,13 +141,9 @@ variants:
     tips:
     - Vier Outsider bedeuten viele Sonderregeln – vor Spielbeginn Butler- und Saint-Regeln allgemein erklären.
     - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
-  acknowledged_lints:
-  - id: P-COMPLEXITY
-    reason: Die Heuristik wertet Outsider als einfach; ein Beutel mit allen vier Outsidern (Butler, Recluse, Saint,
-      Drunk) plus Poisoner verlangt vom Storyteller aber deutlich mehr als P53 vermuten lässt. Als Experten-Variante
-      bewusst gewählt.
+  acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Baron
   - https://wiki.bloodontheclocktower.com/Saint
   - https://wiki.bloodontheclocktower.com/Butler
-  metrics: {balance_z: -1.06, complexity_pct: 53}
+  metrics: {balance_z: -0.98, complexity_pct: 77}

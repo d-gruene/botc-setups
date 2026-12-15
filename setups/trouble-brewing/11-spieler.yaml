@@ -41,15 +41,14 @@ variants:
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
-    - Den Drunk-Monk gelegentlich „erfolgreich“ wirken lassen ist nicht nötig – Nächte, in denen sein Ziel stirbt,
-      sind die Lernmomente.
+    - Der Drunk-Monk schützt nie – Nächte, in denen sein Ziel stirbt, sind die Lernmomente.
     - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Drunk
   - https://wiki.bloodontheclocktower.com/Virgin
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
-  metrics: {balance_z: 0.49, complexity_pct: 16}
+  metrics: {balance_z: 0.54, complexity_pct: 10}
 - id: tb-11-buergermeisterwahl
   title: Die Bürgermeisterwahl
   difficulty: fortgeschritten
@@ -95,7 +94,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Mayor
   - https://wiki.bloodontheclocktower.com/Slayer
   - https://wiki.bloodontheclocktower.com/Drunk
-  metrics: {balance_z: 0.05, complexity_pct: 52}
+  metrics: {balance_z: 0.09, complexity_pct: 40}
 - id: tb-11-barons-gefolge
   title: Des Barons Gefolge
   difficulty: experte
@@ -115,7 +114,8 @@ variants:
   rationale: |-
     Der Baron bringt drei Outsider ins Spiel: einen Recluse, einen Butler und einen Drunk, der sich für den
     Slayer hält – sein Schuss geht ins Leere. Gut hat nur fünf echte Townsfolk, der Spy kennt sie alle.
-    Empath und Fortune Teller müssen Recluse- und Spy-Registrierungen durchschauen.
+    Der Empath muss Recluse- und Spy-Registrierungen durchschauen, der Fortune Teller den Recluse und seinen
+    Red Herring.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -139,4 +139,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Baron
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Recluse
-  metrics: {balance_z: -0.39, complexity_pct: 87}
+  metrics: {balance_z: -0.5, complexity_pct: 96}

@@ -47,54 +47,57 @@ variants:
   - https://wiki.bloodontheclocktower.com/Librarian
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
-  metrics: {balance_z: 0.34, complexity_pct: 31}
-- id: tb-13-barons-ball
-  title: Der Ball des Barons
+  metrics: {balance_z: 0.28, complexity_pct: 14}
+- id: tb-13-ratssitzung
+  title: Ratssitzung bei Nacht
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [chef, empath, fortuneteller, monk, slayer, soldier, mayor]
-    outsiders: [butler, recluse]
-    minions: [baron, spy, scarletwoman]
+    townsfolk: [washerwoman, librarian, fortuneteller, undertaker, monk, virgin, slayer, soldier, mayor]
+    outsiders: []
+    minions: [poisoner, spy, scarletwoman]
     demon: imp
   travellers: {count: 0}
   bluffs:
-    recommended: [washerwoman, undertaker, saint]
-    alternatives: [ravenkeeper]
-    notes: Mit dem Baron sind Outsider zu erwarten – ein Saint-Bluff ist glaubwürdig. Washerwoman und Undertaker
-      kann der Spy stimmig machen.
+    recommended: [investigator, chef, ravenkeeper]
+    alternatives: [empath]
+    notes: Investigator erlaubt dem Imp, einen eigenen Minion zu belasten. Chef und Ravenkeeper sind schwer zu widerlegen.
+      Empath nur mit Hilfe des Spy, der jede Nacht stimmige Zahlen liefern kann.
   rationale: |-
-    Bei 13 Spielern gibt es normalerweise keine Outsider; der Baron bringt Butler und Recluse ins Spiel. Gut
-    hat sieben Townsfolk mit Empath und Fortune Teller als laufenden Infos und mit Slayer, Soldier und Mayor
-    viele Endspiel-Optionen. Spy und Scarlet Woman machen Böse widerstandsfähig.
+    Neun Townsfolk ohne Outsider: Der Librarian lernt in der Regel die 0 – der Spy darf allerdings als Outsider
+    registrieren. Fortune Teller und Undertaker liefern laufende Infos, Slayer, Virgin, Soldier, Monk und Mayor
+    geben Gut viele Werkzeuge für das Endspiel. Poisoner und Spy wissen, wo Gut stark ist; die Scarlet Woman
+    fängt einen früh entdeckten Imp auf. (Ersetzt nach Balance-Kritik die Baron-Variante „Der Ball des Barons“,
+    weil Baron-Beutel bei 13 Spielern für „fortgeschritten“ zu komplex sind und schon die Experten-Variante einen
+    Baron hat.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
     - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
-    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
-    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
     - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
       davon der Dämon oder der Red Herring ist.
-    - Butler - einen Meister (anderer Spieler) wählen lassen.
     - Spy - das Grimoire zeigen.
     watch_out:
-    - 'Baron: zwei zusätzliche Outsider statt Townsfolk. 7 Townsfolk, 2 Outsider, 3 Minions, 1 Dämon.'
-    - Der Recluse kann für Empath, Fortune Teller, Chef und Slayer als böse bzw. Dämon registrieren.
-    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann. Bei
-      drei Lebenden ohne Hinrichtung gewinnt Gut.
-    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Bei 0 Outsidern zeigt der Librarian die 0 – außer er ist vergiftet oder der Spy registriert als Outsider.
+    - Ein vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem.
+    - Die Virgin reagiert nur auf die erste Nominierung durch einen Townsfolk; der Spy darf dabei als Townsfolk
+      registrieren.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Tötet sich der Imp selbst, wird ein lebender Minion zum Imp; leben unmittelbar vorher mindestens fünf Spieler,
       greift zuerst die Scarlet Woman.
     tips:
-    - Einen Slayer-Schuss auf den Recluse kann der Storyteller als Dämon-Treffer werten lassen – dann stirbt der
-      Recluse; sparsam einsetzen.
+    - 'Mit drei Minions die Minion-Info sorgfältig durchführen: alle Minions gleichzeitig wecken und den Imp zeigen.'
     - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
   acknowledged_lints: []
   sources:
-  - https://wiki.bloodontheclocktower.com/Baron
-  - https://wiki.bloodontheclocktower.com/Recluse
-  - https://wiki.bloodontheclocktower.com/Slayer
-  metrics: {balance_z: -0.43, complexity_pct: 72}
+  - https://wiki.bloodontheclocktower.com/Librarian
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Mayor
+  metrics: {balance_z: 0.44, complexity_pct: 59}
 - id: tb-13-gift-und-gefolge
   title: Gift und Gefolge
   difficulty: experte
@@ -109,8 +112,8 @@ variants:
   bluffs:
     recommended: [librarian, ravenkeeper, soldier]
     alternatives: [butler]
-    notes: Librarian passt, weil Outsider im Spiel sind und der Imp einen davon (oder den Recluse) benennen kann.
-      Ravenkeeper und Soldier sind sicher. Chef ist die Scheinrolle des Drunk.
+    notes: Librarian passt, weil Outsider im Spiel sind; der Imp kennt sie nicht, kann aber eine plausible Paarung
+      raten. Ravenkeeper und Soldier sind sicher. Chef ist die Scheinrolle des Drunk.
   rationale: |-
     Der Baron bringt einen Drunk (glaubt, Chef zu sein) und einen Recluse; dazu vergiftet der Poisoner jede
     Nacht. Gut hat starke laufende Infos (Empath, Fortune Teller, Undertaker), muss aber stets fragen, welche
@@ -141,4 +144,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Baron
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Drunk
-  metrics: {balance_z: -1.35, complexity_pct: 72}
+  metrics: {balance_z: -1.27, complexity_pct: 94}
