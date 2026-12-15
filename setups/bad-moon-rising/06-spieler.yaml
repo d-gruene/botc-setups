@@ -1,0 +1,91 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 6
+variants:
+- id: bmr-06-einsteiger
+  title: Kleine Runde, langsamer Tod
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [chambermaid, grandmother, professor]
+    outsiders: [tinker]
+    minions: [devilsadvocate]
+    demon: zombuul
+  travellers: {count: 0}
+  bluffs:
+    recommended: []
+    notes: 'Unter 7 Spielern bekommt der Dämon keine Bluffs. Gut geeignet für den Zombuul: eine Rolle ohne nächtliche
+      Info (z. B. Fool oder Pacifist), damit er keine Zahlen erfinden muss.'
+  rationale: |-
+    Bad Moon Rising mit 6 Spielern ist offiziell nicht empfohlen – dieser Beutel hält das Risiko klein. Der Zombuul
+    tötet nur nach Tagen ohne Tod, die Professor-Wiederbelebung gibt Gut eine zweite Chance, Grandmother und
+    Chambermaid liefern Infos. Der Tinker gibt dem Storyteller einen Hebel, um das Spiel offen zu halten.
+  storyteller_notes:
+    first_night:
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Teensyville: keine Minion-/Dämon-Info und keine Bluffs; Minion und Dämon kennen sich nicht.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
+      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Professor kann einmal pro Spiel ab Nacht 2 einen toten Townsfolk wiederbeleben.
+    - Tötet der Dämon den Enkel der Grandmother, stirbt sie mit.
+    - Der Tinker kann jederzeit sterben – ein Werkzeug des Storytellers, um das Spiel offen zu halten.
+    tips:
+    - Den Tinker nur sterben lassen, wenn das Spiel sonst zu schnell zugunsten von Gut kippt.
+    - Tage ohne Hinrichtung sind gegen den Zombuul gefährlich – das ruhig vorher erklären.
+  acknowledged_lints: &id001
+  - id: bmr-small-count
+    reason: Bad Moon Rising ist offiziell erst ab 7 Spielern empfohlen; das Projekt deckt auf Wunsch 6–20 Spieler
+      ab. Deshalb nur zwei Varianten ohne Shabaloth und Goon und mit vielen Schutz- bzw. Wiederbelebungsrollen.
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Zombuul
+  - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
+  metrics: {balance_z: 0.34, complexity_pct: 4}
+- id: bmr-06-giftiger-tee
+  title: Giftiger Tee
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [grandmother, tealady, pacifist]
+    outsiders: [moonchild]
+    minions: [mastermind]
+    demon: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: []
+    notes: Unter 7 Spielern bekommt der Dämon keine Bluffs. Für den Pukka eignen sich Fool oder Innkeeper als eigene
+      Wahl.
+  rationale: |-
+    Der Pukka tötet langsam und vergiftet dabei – Gut bekommt Zeit, aber unsichere Infos. Tea Lady und Pacifist
+    schützen, die Grandmother kennt einen guten Spieler. Das Moonchild kann beim Tod einen Guten mitnehmen. Der
+    Mastermind macht die Hinrichtung des Dämons zum Zwischenschritt statt zum Sieg.
+  storyteller_notes:
+    first_night:
+    - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    watch_out:
+    - 'Teensyville: keine Minion-/Dämon-Info und keine Bluffs; Minion und Dämon kennen sich nicht.'
+    - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
+      niemand.
+    - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
+    - 'Pacifist: Hingerichtete gute Spieler sterben möglicherweise nicht (Storyteller entscheidet).'
+    - 'Moonchild: Erfährt es seinen Tod, wählt es öffentlich einen lebenden Spieler; ist dieser gut, stirbt er in
+      der Nacht (Geschützte nicht).'
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    tips:
+    - Pukka-Interaktionen (Tea Lady, Pacifist) vorher im Almanach nachlesen.
+    - Pacifist-Entscheidungen so treffen, dass das Spiel spannend bleibt – nicht jede Hinrichtung verhindern.
+  acknowledged_lints: *id001
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Pukka
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  - https://wiki.bloodontheclocktower.com/Moonchild
+  metrics: {balance_z: -0.04, complexity_pct: 42}
