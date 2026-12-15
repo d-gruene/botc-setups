@@ -14,16 +14,18 @@ from pathlib import Path
 import yaml
 
 from .balance import lean_label, metrics
-from .data import DATA, SETUPS, load_script, script_ids
+from .data import DATA, SETUPS, load_config, load_script, script_ids
 from .validate import load_file
 
 LANGS = ("de", "en")
 DEFAULT_LANG = "de"
 TEAM_ORDER = ("townsfolk", "outsider", "minion", "demon")
+# Deutsche Teamnamen laut Glossar des offiziellen Übersetzungsportals
+# (https://translation.botc.app/projects/botc-app/glossary/de/): Bürger, Außenseiter, Scherge, Dämon, Reisender.
 TEAM_LABEL = {
-    "townsfolk": {"de": "Dorfbewohner", "en": "Townsfolk"},
+    "townsfolk": {"de": "Bürger", "en": "Townsfolk"},
     "outsider": {"de": "Außenseiter", "en": "Outsiders"},
-    "minion": {"de": "Günstlinge", "en": "Minions"},
+    "minion": {"de": "Schergen", "en": "Minions"},
     "demon": {"de": "Dämon", "en": "Demon"},
     "traveller": {"de": "Reisende", "en": "Travellers"},
 }
@@ -303,10 +305,23 @@ def page(title: str, body: str) -> str:
             f"<script>{JS}</script></body></html>")
 
 
+def sorted_script_ids() -> list[str]:
+    """Skripte nach Schwierigkeit (level), bei Gleichstand nach Reihenfolge in config/generation.yaml."""
+    configured = list(load_config().get("scripts", []))
+    levels = list(DIFF_LABEL)
+
+    def key(sid: str):
+        level = load_script(sid).level
+        return (levels.index(level) if level in levels else len(levels),
+                configured.index(sid) if sid in configured else len(configured), sid)
+
+    return sorted(script_ids(), key=key)
+
+
 def build(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     tiles = []
-    for sid in script_ids():
+    for sid in sorted_script_ids():
         folder = SETUPS / sid
         files = sorted(folder.glob("*-spieler.yaml")) if folder.exists() else []
         if not files:
@@ -332,7 +347,7 @@ def build(out: Path) -> None:
         demons = [r.id for r in script.by_team("demon")][:5]
         row = "".join(f"<span class='t-demon' style='--tc:var(--dem)'>{disc(script, d)}</span>" for d in demons)
         tiles.append(f"<a class='script' href='{sid}.html'><div class='kicker' style='color:var(--gold);font-size:.7rem;"
-                     f"letter-spacing:.2em;text-transform:uppercase'>{e(script.level)}</div><h2>{e(script.name)}</h2>"
+                     f"letter-spacing:.2em;text-transform:uppercase'>{e(DIFF_LABEL.get(script.level, script.level))}</div><h2>{e(script.name)}</h2>"
                      f"<div class='row'>{row}</div><div class='meta'>{min(players)}–{max(players)} Spieler · {variants} Varianten</div></a>")
     hero = ("<div class='wrap hero'><div class='kicker'>Blood on the Clocktower</div><h1>Setups für jede Runde</h1>"
             "<p>KI-gestützt erzeugte, regelgeprüfte und von Menschen reviewte Rollen-Beutel – mit Bluffs, "
