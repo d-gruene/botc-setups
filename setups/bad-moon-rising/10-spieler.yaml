@@ -1,0 +1,148 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 10
+variants:
+- id: bmr-10-einsteiger
+  title: Teestunde
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [grandmother, sailor, chambermaid, gambler, gossip, courtier, tealady]
+    outsiders: []
+    minions: [devilsadvocate, assassin]
+    demon: po
+  travellers: {count: 0}
+  bluffs:
+    recommended: [innkeeper, professor, fool]
+    alternatives: [pacifist]
+    notes: Innkeeper und Fool erklären Nächte ohne Tod, Professor ist eine einmalige Fähigkeit. Pacifist als passive
+      Alternative.
+  rationale: |-
+    Viele Rollen für eine Lernrunde: Grandmother, Chambermaid, Gambler und Gossip liefern Infos, Sailor und Tea
+    Lady schützen, der Courtier kann einen bösen Spieler ausschalten. Der Po lädt auf und schlägt dann dreifach zu.
+    Der Devil's Advocate bewahrt einen gewählten Spieler – meist einen bösen – vor dem Hinrichtungstod, der Assassin
+    trifft einmal unaufhaltsam. (Überarbeitet:
+    Mastermind durch Assassin ersetzt – weniger Hinrichtungsfallen für Einsteiger.)
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
+    - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
+    tips:
+    - Mit zwei Minions die Minion-Info sorgfältig durchführen.
+    - Po-Nächte ohne Wahl unauffällig verkünden.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Po
+  - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
+  - https://wiki.bloodontheclocktower.com/Assassin
+  metrics: {balance_z: 0.28, complexity_pct: 14}
+- id: bmr-10-narrenschiff
+  title: Das Narrenschiff
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [exorcist, gambler, gossip, professor, minstrel, tealady, fool]
+    outsiders: []
+    minions: [assassin, mastermind]
+    demon: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: [sailor, innkeeper, chambermaid]
+    alternatives: [courtier]
+    notes: Sailor und Innkeeper erklären Nächte ohne Tod; Chambermaid ist anspruchsvoller. Courtier als Alternative.
+  rationale: |-
+    Der Pukka vergiftet und tötet verzögert, der Assassin trifft einmal unaufhaltsam, der Mastermind verlängert das
+    Spiel. Gut setzt auf Exorcist und Minstrel gegen Böse, Fool und Tea Lady als Schutz und den Professor als
+    zweite Chance.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
+    watch_out:
+    - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
+      niemand.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch Spieler, die sonst geschützt wären.
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - Der Exorcist wählt ab Nacht 2 jede Nacht einen anderen Spieler als zuvor; ist es der Dämon, wacht dieser nicht
+      auf und erfährt, wer der Exorcist ist.
+    - 'Minstrel: Stirbt ein Minion durch Hinrichtung, sind alle anderen Spieler (außer Travellern) bis zur Abenddämmerung
+      des nächsten Tages betrunken.'
+    tips:
+    - Pukka-Interaktionen (Exorcist, Tea Lady) vorher im Almanach nachlesen.
+    - Mit zwei Minions die Minion-Info sorgfältig durchführen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Pukka
+  - https://wiki.bloodontheclocktower.com/Exorcist
+  - https://wiki.bloodontheclocktower.com/Assassin
+  metrics: {balance_z: -0.08, complexity_pct: 39}
+- id: bmr-10-paten-und-patienten
+  title: Paten und Patienten
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [grandmother, sailor, chambermaid, courtier, professor, tealady]
+    outsiders: [tinker]
+    minions: [godfather, mastermind]
+    demon: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: [innkeeper, gambler, fool]
+    alternatives: [exorcist]
+    notes: Innkeeper und Fool erklären überlebte Angriffe, Gambler ist schwer zu widerlegen. Exorcist als mutige
+      Alternative.
+  rationale: |-
+    Bei 10 Spielern gibt es normalerweise keine Outsider; der Godfather bringt einen Tinker ins Spiel. Pukka-Gift,
+    Godfather-Kills nach Outsider-Toden und der Mastermind treffen auf eine stark schützende Stadt: Sailor,
+    Tea Lady und Professor; Grandmother und Chambermaid liefern Infos. (Überarbeitet: Innkeeper durch Chambermaid
+    ersetzt.)
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 6 Townsfolk, 1 Outsider, 2 Minions, 1 Dämon.'
+    - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
+    - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
+      niemand.
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - 'Chambermaid: zählt, wie viele der zwei Gewählten heute Nacht durch ihre eigene Fähigkeit aufgewacht sind.'
+    - Der Tinker kann jederzeit sterben – ein Werkzeug des Storytellers, um das Spiel offen zu halten.
+    tips:
+    - Pukka-Interaktionen (Sailor, Tea Lady) vorher im Almanach nachlesen.
+    - Den Tinker nicht tagsüber sterben lassen, nur um dem Godfather einen Kill zu schenken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Godfather
+  - https://wiki.bloodontheclocktower.com/Pukka
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  metrics: {balance_z: -0.79, complexity_pct: 69}
