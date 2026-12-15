@@ -34,7 +34,10 @@ Eingabe: Skript-ID (z. B. `trouble-brewing`) und Block (`06-10`, `11-15`, `16-20
    - Push: `git push -u origin setups/<skript>/<block>`.
    - Nach dem ersten Push **nie mehr rebasen oder force-pushen**: neue Framework-Stände per
      `git merge framework/...` bzw. `git merge main` hereinholen, damit die PR-Historie erhalten bleibt.
-   - PR gegen `main` mit der Vorlage `.github/pull_request_template.md`; in der Beschreibung eine Tabelle
+   - PR **immer gegen `main`** (keine gestapelten PRs auf einen anderen Feature-Branch: GitHub stellt deren
+     Ziel nach dem Merge nicht auf `main` um, und Pages läuft nie – Praxistest 4). Hängt der Block von einem
+     offenen Framework-PR ab, im PR-Text darauf hinweisen und erst nach dessen Merge öffnen bzw. `main` mergen.
+   - PR mit der Vorlage `.github/pull_request_template.md`; in der Beschreibung eine Tabelle
      Spielerzahl × Variante × Schwierigkeit × Balance × Urteil der Prüfer, plus offene Punkte.
 
 ## Regeln
