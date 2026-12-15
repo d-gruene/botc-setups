@@ -67,6 +67,15 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   hingerichtet, gewinnt Böse; wird ein böser oder **niemand** hingerichtet, gewinnt Gut. Nur wenn der
   Mastermind lebt. [Mastermind](https://wiki.bloodontheclocktower.com/Mastermind)
 
+- **Zombuul (Ergänzung):** Nur ein **tatsächlicher** Tod zählt – überlebt der Hingerichtete (Devil's Advocate,
+  Pacifist, Fool, Tea Lady), darf der Zombuul in der Nacht töten.
+- **Godfather + Devil's Advocate:** Überlebt ein hingerichteter Outsider durch den Devil's Advocate, tötet der
+  Godfather nicht. Beispiele für Outsider-Tode nur mit Outsidern nennen, die im Spiel sind.
+- **Po:** Nacht 1 und eine Nacht, in der der Exorcist ihn blockiert, zählen nicht als „niemanden gewählt“.
+- **Assassin gegen Goon:** Der Goon stirbt und wird böse; ist der Assassin betrunken, stirbt der Goon nicht,
+  wird aber trotzdem böse.
+- **Lunatic in Nacht 1:** Hält er sich für einen Dämon ohne Nacht-1-Aktion (Zombuul, Po, Shabaloth), wählt er
+  kein Ziel.
 - **Goon:** Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
   der Goon übernimmt dessen Gesinnung (wechselt also nur bei abweichender Gesinnung).
   [Goon](https://wiki.bloodontheclocktower.com/Goon)
