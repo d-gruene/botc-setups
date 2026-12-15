@@ -49,3 +49,13 @@ def test_scripts_sorted_by_difficulty(tmp_path):
 def test_initials_hidden_behind_loaded_token_image():
     from botc.site import CSS
     assert ".disc:has(img) .ini{visibility:hidden}" in CSS
+
+
+def test_free_text_role_names_are_bilingual():
+    from botc.site import localize
+    out = localize("Der Poisoner und der Drunk-Fortune-Tellers; im Pool <b>")
+    assert "<span class='rn' lang='de'>Giftmischer</span><span class='rn' lang='en'>Poisoner</span>" in out
+    assert "lang='en'>Fortune-Tellers</span>" in out
+    assert "Pool" in out and "lang='en'>Po</span>" not in out  # kein Treffer mitten im Wort
+    assert "&lt;b&gt;" in out  # Freitext bleibt escaped
+    assert localize("eine Minion") == "eine Minion"  # Teambegriffe bleiben unverändert
