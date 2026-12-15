@@ -1,0 +1,135 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 7
+variants:
+- id: tb-07-einsteiger
+  title: Viel Licht, ein Schatten
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [librarian, chef, fortuneteller, undertaker, monk]
+    outsiders: []
+    minions: [scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, ravenkeeper, soldier]
+    alternatives: [empath]
+    notes: |-
+      Washerwoman lässt sich frei erfinden, Ravenkeeper und Soldier sind ohne Nachttod kaum zu widerlegen.
+      Empath als Alternative nur, wenn der Imp sich zutraut, jede Nacht eine stimmige Zahl zu nennen.
+  rationale: |-
+    Bei 7 Spielern gibt es keine Outsider: Der Librarian lernt „0“ und weiß damit sicher, dass niemand ein
+    Outsider ist – ein guter Anker für Neulinge. Chef und Fortune Teller liefern Infos, der Undertaker bestätigt Hinrichtungen, der Monk
+    schützt ab Nacht 2. Ohne Gift und Drunk sind alle Infos wahr; die Spannung entsteht aus der Frage, wer lügt.
+    Die Scarlet Woman sorgt dafür, dass ein früh gefundener Imp das Spiel nicht sofort beendet.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - Bei 0 Outsidern zeigt der Librarian die 0 – das ist eine echte und wertvolle Info.
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben.
+    - Tötet sich der Imp selbst, wird die Scarlet Woman (einziger Minion) zum Imp – unabhängig von der Zahl der
+      Lebenden, sofern sie lebt.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Mit lauter wahren Infos findet Gut den Imp oft schnell; die Scarlet Woman ist das Gegengewicht – nicht vorzeitig
+      verraten.
+    - Den Red Herring des Fortune Tellers auf einen guten Spieler legen, der viel redet.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Librarian
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
+  metrics: {balance_z: 0.73, complexity_pct: 8}
+- id: tb-07-giftige-faehrten
+  title: Giftige Fährten
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, investigator, undertaker, ravenkeeper, soldier]
+    outsiders: []
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [librarian, chef, monk]
+    alternatives: [empath]
+    notes: |-
+      Librarian ist hier stark: Bei 0 Outsidern kann der Imp „0“ behaupten und liegt damit richtig. Chef passt,
+      weil eine 0 bei zwei Bösen plausibel ist. Monk erklärt Nächte ohne Tod. Empath nur für mutige Imps, die
+      jede Nacht eine Zahl erfinden wollen.
+  rationale: |-
+    Ein klassischer Poisoner-Beutel ohne Outsider: Washerwoman und Investigator liefern starke Nacht-1-Infos,
+    der Undertaker bestätigt Hinrichtungen, der Ravenkeeper kann beim Tod eine Rolle sehen. Der Poisoner muss
+    jede Nacht entscheiden, welche Info er verfälscht. Der Soldier zwingt den Imp, seine Ziele genau zu wählen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    watch_out:
+    - Der Poisoner wählt zuerst in jeder Nacht; die Vergiftung gilt bis zur nächsten Abenddämmerung.
+    - Ein vergifteter Ravenkeeper darf beim Tod eine falsche Rolle erfahren.
+    - Der Soldier ist nur vor dem Dämon sicher; vergiftet kann ihn der Imp töten.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Falsche Infos durch Gift glaubwürdig halten – lieber eine plausible als eine absurde Lüge.
+    - Der Investigator zeigt (unvergiftet) zwangsläufig den Poisoner, weil er der einzige Minion ist.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Ravenkeeper
+  - https://wiki.bloodontheclocktower.com/Soldier
+  metrics: {balance_z: 0.01, complexity_pct: 40}
+- id: tb-07-letzter-schuss
+  title: Der letzte Schuss
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [investigator, fortuneteller, undertaker, slayer, mayor]
+    outsiders: []
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, monk, ravenkeeper]
+    alternatives: [soldier]
+    notes: |-
+      Washerwoman, Monk und Ravenkeeper sind schwer zu überprüfen. Soldier als Alternative, falls der Imp
+      sich selbst als unangreifbar darstellen will.
+  rationale: |-
+    Zwei Wege, das Spiel sofort zu entscheiden: Der Slayer kann den Imp erschießen, der Mayor gewinnt im
+    Finale ohne Hinrichtung. Der Poisoner muss beides im Blick behalten und zugleich Fortune Teller und
+    Investigator stören. Ohne Scarlet Woman ist jeder Treffer auf den Imp das Ende – für erfahrene Gruppen,
+    die Druck und Bluffs um den Slayer-Schuss lieben.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    watch_out:
+    - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Leben nur drei Spieler und gibt es keine Hinrichtung, gewinnt Gut durch den Mayor.
+    - Tötet sich der Imp selbst, wird der Poisoner zum Imp, sofern er lebt.
+    tips:
+    - Mayor-Umleitungen bewusst einsetzen, um das Spiel spannend zu halten – nicht jedes Mal.
+    - Behauptet ein böser Spieler, der Slayer zu sein, und schießt, passiert einfach nichts – keine Hinweise geben.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  metrics: {balance_z: 0.37, complexity_pct: 81}

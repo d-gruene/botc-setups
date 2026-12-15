@@ -1,0 +1,136 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 8
+variants:
+- id: tb-08-einsteiger
+  title: Die Jungfrau und der Butler
+  difficulty: einsteiger
+  status: geprueft
+  characters:
+    townsfolk: [investigator, chef, undertaker, monk, virgin]
+    outsiders: [butler]
+    minions: [scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, empath, ravenkeeper]
+    alternatives: [soldier]
+    notes: |-
+      Washerwoman ist eine Nacht-1-Info, die der Imp frei gestalten kann; Empath ist mutiger, weil jede Nacht eine Zahl nötig ist; Ravenkeeper ist sicher.
+      Virgin ist im Spiel – sie scheidet als Bluff aus.
+  rationale: |-
+    Ein ruhiger Einsteigerbeutel ohne Rollen, die das Spiel abrupt beenden: Investigator und Chef geben
+    klare Hinweise, der Undertaker bestätigt Hinrichtungen, der Monk schützt. Die Virgin lehrt, wie man einen
+    Townsfolk bestätigt. Der Butler zeigt Neulingen eine einfache Outsider-Einschränkung. Die Scarlet Woman ist
+    das Sicherheitsnetz für Böse.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort
+      hingerichtet.
+    - Der Investigator zeigt die Scarlet Woman (sofern er nicht durch etwas anderes beeinträchtigt ist).
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - 'Virgin-Falle: Nominiert ein Townsfolk die Virgin, wird er sofort hingerichtet – das ist die Hinrichtung des
+      Tages; Neulinge darauf hinweisen, dass danach niemand mehr hingerichtet werden kann.'
+    tips:
+    - Die Virgin-Regel vor Tag 1 kurz erklären – sie ist der schönste Aha-Moment für Neulinge.
+    - 'Viele aktive Rollen: nachts zügig wecken, damit die Runde nicht stockt.'
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  metrics: {balance_z: 0.82, complexity_pct: 6}
+- id: tb-08-heilig-und-vergiftet
+  title: Heilig und vergiftet
+  difficulty: fortgeschritten
+  status: geprueft
+  characters:
+    townsfolk: [washerwoman, chef, empath, ravenkeeper, slayer]
+    outsiders: [saint]
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: [investigator, monk, undertaker]
+    alternatives: [soldier]
+    notes: |-
+      Investigator kann den Poisoner auf einen guten Spieler lenken. Monk und Undertaker sind glaubwürdig,
+      weil sie nicht in Nacht 1 aktiv sind. Soldier als Alternative.
+  rationale: |-
+    Solide Infos (Washerwoman, Chef, Empath) treffen auf zwei Rollen, die das Spiel sofort entscheiden
+    können: Den Slayer und den Saint. Der Poisoner kann den Slayer entschärfen oder eine Info so verfälschen,
+    dass Gut den Saint hinrichtet. Der Ravenkeeper bestraft einen unvorsichtigen Imp.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    watch_out:
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
+    - Ein vergifteter Ravenkeeper erfährt beim Tod eine falsche Rolle.
+    tips:
+    - Gift so einsetzen, dass es plausibel bleibt – z. B. eine Empath-Zahl um eins verschieben.
+    - Der Saint sollte selbst entscheiden, wann er sich outet; nicht mit Hinweisen nachhelfen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Slayer
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  metrics: {balance_z: 0.1, complexity_pct: 32}
+- id: tb-08-spion-und-saeufer
+  title: Spion und Säufer
+  difficulty: experte
+  status: geprueft
+  characters:
+    townsfolk: [librarian, empath, undertaker, monk, mayor]
+    outsiders: [drunk]
+    minions: [spy]
+    demon: imp
+  drunk_as: investigator
+  travellers: {count: 0}
+  bluffs:
+    recommended: [washerwoman, chef, ravenkeeper]
+    alternatives: [soldier]
+    notes: |-
+      Washerwoman und Chef sind Nacht-1-Infos, die der Spy stimmig machen kann. Ravenkeeper ist sicher.
+      Investigator ist die Scheinrolle des Drunk und daher kein Bluff.
+  rationale: |-
+    Ein Drunk hält sich für den Investigator und zeigt womöglich auf Unschuldige, der Spy sieht alles und
+    kann als gut registrieren. Der Librarian kann den Drunk entdecken – aber der Spy darf auch als Outsider
+    registrieren. Monk und Mayor geben Gut ein starkes Endspiel; Empath und Undertaker sind die einzigen
+    laufenden Infos. Ein Beutel voller Doppelbödigkeit.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Drunk - glaubt, Investigator zu sein; wie Investigator wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - Der Drunk wird wie der Investigator geweckt; seine Info darf falsch sein.
+    - Der Spy darf für den Librarian als Outsider registrieren.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - 'Spy und Drunk zusammen: Der Spy sieht, wer der Drunk ist, und kann das dem Imp verraten.'
+    tips:
+    - Die Drunk-Investigator-Info sollte zum Bluff-Verhalten des Spy passen, damit sich ein glaubwürdiges Gerücht
+      bildet.
+    - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Drunk
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Librarian
+  metrics: {balance_z: 0.82, complexity_pct: 71}
