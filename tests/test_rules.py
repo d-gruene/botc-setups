@@ -201,3 +201,10 @@ def test_night1_requires_all_waking_roles():
     assert "E-NIGHT1-MISSING" in [i.code for i in check_first_night(TB, s)]
     s.storyteller_notes["first_night"] = night1_skeleton(TB, s)
     assert check_first_night(TB, s) == []
+
+
+def test_formatter_writes_no_aliases():
+    from botc import io as sio
+    shared = ["scapegoat", "beggar"]
+    out = sio.dump({"a": {"pool": shared}, "b": {"pool": shared}})
+    assert "&id" not in out and "*id" not in out

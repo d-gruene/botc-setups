@@ -7,7 +7,9 @@ import yaml
 
 
 class _Dumper(yaml.SafeDumper):
-    pass
+    # Keine YAML-Anker/Verweise (&id001/*id001) – jede Variante soll für sich lesbar sein
+    def ignore_aliases(self, data):
+        return True
 
 
 def _str(dumper, data: str):
