@@ -9,7 +9,7 @@ import yaml
 from .balance import metrics
 from .data import SETUPS, load_config, load_script
 from .model import Setup
-from .rules import Issue, check_lints, check_rules, profile, variant_distance
+from .rules import Issue, check_first_night, check_lints, check_rules, profile, variant_distance
 
 FILE_RE = re.compile(r"^(\d{2})-spieler\.ya?ml$")
 
@@ -25,6 +25,7 @@ def validate_setup(s: Setup) -> list[Issue]:
     issues = check_rules(script, s)
     if any(i.level == "error" for i in issues):
         return issues
+    issues += check_first_night(script, s)
     lints = check_lints(script, s)
     issues += lints
 

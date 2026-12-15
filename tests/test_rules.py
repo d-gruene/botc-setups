@@ -145,3 +145,42 @@ def test_bmr_is_more_complex_than_tb_on_average():
     b = mk(BMR, 8, ["sailor", "chambermaid", "exorcist", "innkeeper", "gambler"], ["lunatic"], ["godfather"], "pukka", lunatic_as="po")
     # Godfather erzwingt hier +/-1 Outsider – nur die Komplexität wird verglichen
     assert metrics(BMR, b)["complexity_raw"] > metrics(TB, a)["complexity_raw"]
+
+
+# ---------- Nacht 1 (aus Praxistest 1: falsche Reihenfolge Chef/Empath) ----------
+from botc.rules import check_first_night, night1_skeleton  # noqa: E402
+
+
+def test_night1_order_is_enforced():
+    s = mk(TB, 9, ["chef", "fortuneteller", "slayer", "mayor", "soldier"], ["saint", "drunk"], ["poisoner"], "imp", drunk_as="empath")
+    s.storyteller_notes["first_night"] = ["Minion-Info - x", "Dämon-Info - x", "Poisoner - x", "Drunk - glaubt Empath", "Chef - x", "Fortune Teller - x"]
+    assert "E-NIGHT1-ORDER" in [i.code for i in check_first_night(TB, s)]
+    s.storyteller_notes["first_night"] = ["Minion-Info - x", "Dämon-Info - x", "Poisoner - x", "Chef - x", "Drunk - glaubt Empath", "Fortune Teller - x"]
+    assert check_first_night(TB, s) == []
+
+
+def test_night1_rejects_roles_that_do_not_wake():
+    s = mk(TB, 9, ["chef", "empath", "fortuneteller", "undertaker", "monk"], ["recluse", "saint"], ["poisoner"], "imp")
+    s.storyteller_notes["first_night"] = ["Minion-Info - x", "Dämon-Info - x", "Undertaker - x"]
+    assert "E-NIGHT1-ROLE" in [i.code for i in check_first_night(TB, s)]
+
+
+def test_night1_skeleton_puts_lunatic_between_minion_and_demon_info():
+    s = mk(BMR, 8, ["sailor", "chambermaid", "exorcist", "innkeeper", "gambler"], ["lunatic"], ["assassin"], "po", lunatic_as="po")
+    sk = night1_skeleton(BMR, s)
+    names = [x.split(" - ")[0] for x in sk]
+    assert names.index("Minion-Info") < names.index("Lunatic") < names.index("Dämon-Info") < names.index("Sailor")
+
+
+def test_spy_with_saint_needs_acknowledgement():
+    s = mk(TB, 9, ["librarian", "investigator", "chef", "ravenkeeper", "virgin"], ["recluse", "saint"], ["spy"], "imp")
+    codes = {l.code: l.level for l in check_lints(TB, s)}
+    assert codes.get("tb-spy-saint") == "warning"
+    assert codes.get("tb-no-repeating-info") == "warning"
+
+
+def test_drunk_strength_depends_on_fake_role():
+    base = dict(tf=["washerwoman", "fortuneteller", "undertaker", "monk", "virgin"], os_=["drunk", "recluse"], mi=["poisoner"], demon="imp")
+    weak = mk(TB, 9, **base, drunk_as="chef")
+    strong = mk(TB, 9, **base, drunk_as="empath")
+    assert metrics(TB, strong)["balance_z"] < metrics(TB, weak)["balance_z"]

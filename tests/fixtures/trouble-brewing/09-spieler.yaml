@@ -7,28 +7,31 @@ variants:
   difficulty: einsteiger
   status: geprueft
   characters:
-    townsfolk: [chef, empath, fortuneteller, undertaker, monk]
+    townsfolk: [washerwoman, empath, fortuneteller, undertaker, monk]
     outsiders: [recluse, drunk]
     minions: [scarletwoman]
     demon: imp
-  drunk_as: virgin
+  drunk_as: chef
   travellers: {count: 0}
   bluffs:
-    recommended: [washerwoman, librarian, ravenkeeper]
+    recommended: [librarian, investigator, ravenkeeper]
     notes: Testdaten.
   rationale: Referenz-Setup nach Ben Burns (TPI), dient als Test für die Validierung.
   storyteller_notes:
-    first_night: [Testdaten]
+    first_night:
+    - Minion-Info - Testdaten
+    - Dämon-Info - Testdaten
+    - Washerwoman - Testdaten
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 1.14, complexity_pct: 30}
+  metrics: {balance_z: 1.27, complexity_pct: 30}
 - id: tb-09-fixture-b
   title: Gegenprobe
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [washerwoman, investigator, slayer, mayor, ravenkeeper]
+    townsfolk: [washerwoman, investigator, slayer, mayor, undertaker]
     outsiders: [saint, butler]
     minions: [poisoner]
     demon: imp
@@ -38,8 +41,11 @@ variants:
     notes: Testdaten.
   rationale: Zweite Variante für den Abstandstest.
   storyteller_notes:
-    first_night: [Testdaten]
+    first_night:
+    - Minion-Info - Testdaten
+    - Dämon-Info - Testdaten
+    - Poisoner - Testdaten
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 0.05, complexity_pct: 71}
+  metrics: {balance_z: 0.16, complexity_pct: 71}

@@ -15,11 +15,25 @@ def _str(dumper, data: str):
     return dumper.represent_scalar("tag:yaml.org,2002:str", data, style=style)
 
 
+def _list(dumper, data: list):
+    # Kurze ID-Listen inline ([chef, empath]), Textlisten als Block – gut lesbar im Diff
+    flow = all(isinstance(x, str) and " " not in x and len(x) <= 40 for x in data)
+    return dumper.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=flow)
+
+
+def _dict(dumper, data: dict):
+    flow = bool(data) and all(not isinstance(v, (dict, list)) and not (isinstance(v, str) and (" " in v or "\n" in v))
+                              for v in data.values()) and len(data) <= 3
+    return dumper.represent_mapping("tag:yaml.org,2002:map", data.items(), flow_style=flow)
+
+
 _Dumper.add_representer(str, _str)
+_Dumper.add_representer(list, _list)
+_Dumper.add_representer(dict, _dict)
 
 
 def dump(doc: dict) -> str:
-    return yaml.dump(doc, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=110, default_flow_style=None)
+    return yaml.dump(doc, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=110)
 
 
 def write(path: Path, doc: dict) -> None:

@@ -155,6 +155,63 @@ def check_rules(script: Script, s: Setup) -> list[Issue]:
     return issues
 
 
+# Pseudo-Positionen der Pflichtschritte in Nacht 1 (relativ zu den Positionen aus townsquare):
+# Minion-Info vor dem Lunatic (8), Dämon-Info danach und vor dem Sailor (11).
+NIGHT1_STEPS = {"minion-info": 5, "dämon-info": 9, "minion- und dämon-info": 5}
+
+
+def night1_position(script: Script, s: Setup, item: str) -> tuple[int, str] | None:
+    """Ermittelt die Nacht-1-Position eines Notizpunkts anhand seines Anfangs ('<Rolle> - …')."""
+    head = item.split(" - ")[0].split(":")[0].strip().lower()
+    for key, pos in NIGHT1_STEPS.items():
+        if head.startswith(key):
+            return pos, key
+    for r in sorted(script.roles.values(), key=lambda r: -len(r.name)):
+        if head.startswith(r.name.lower()):
+            if r.id == "drunk" and s.drunk_as in script.roles:
+                fake = script.roles[s.drunk_as]
+                return fake.night_first, f"drunk (als {fake.name})"
+            return r.night_first, r.name
+    return None
+
+
+def check_first_night(script: Script, s: Setup) -> list[Issue]:
+    """Reihenfolge der Notizen für Nacht 1 und nur tatsächlich aktive Rollen."""
+    issues, last, last_name = [], -1, ""
+    items = (s.storyteller_notes or {}).get("first_night") or []
+    for item in items:
+        found = night1_position(script, s, str(item))
+        if not found:
+            issues.append(Issue("error", "E-NIGHT1-FORMAT", f"Nacht-1-Punkt muss mit Rollenname oder 'Minion-Info'/'Dämon-Info' beginnen: {item!r}"))
+            continue
+        pos, name = found
+        if pos == 0:
+            issues.append(Issue("error", "E-NIGHT1-ROLE", f"'{name}' wacht in Nacht 1 nicht auf, steht aber in first_night"))
+            continue
+        if pos < last:
+            issues.append(Issue("error", "E-NIGHT1-ORDER", f"'{name}' muss in Nacht 1 vor '{last_name}' kommen"))
+        last, last_name = pos, name
+    if s.players >= 7 and not any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
+        issues.append(Issue("error", "E-NIGHT1-INFO", "Ab 7 Spielern gehören Minion-Info und Dämon-Info (inkl. Bluffs) in first_night"))
+    return issues
+
+
+def night1_skeleton(script: Script, s: Setup) -> list[str]:
+    steps = []
+    if s.players >= 7:
+        steps += [(5, "Minion-Info - Minions erfahren, wer der Dämon ist (und einander)."),
+                  (9, "Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.")]
+    for rid in s.in_play:
+        r = script.roles[rid]
+        if rid == "drunk" and s.drunk_as in script.roles:
+            f = script.roles[s.drunk_as]
+            if f.night_first:
+                steps.append((f.night_first, f"Drunk - glaubt, {f.name} zu sein; wie {f.name} wecken, Info darf falsch sein."))
+        elif r.night_first:
+            steps.append((r.night_first, f"{r.name} - "))
+    return [t for _, t in sorted(steps)]
+
+
 def _cond(script: Script, s: Setup, when: dict) -> bool:
     ip = set(s.in_play)
     if "all" in when and not all(r in ip for r in when["all"]):

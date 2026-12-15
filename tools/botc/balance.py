@@ -30,7 +30,12 @@ def raw_scores(script: Script, s: Setup, with_lints: bool = True) -> dict:
     for rid in s.in_play:
         r = script.roles[rid]
         complexity += r.w("complexity")
-        evil += r.w("misinfo")
+        misinfo = r.w("misinfo")
+        if r.requires == "drunk_as" and s.drunk_as in script.roles:
+            # Ein Drunk stört so stark, wie die Rolle wert wäre, die er zu haben glaubt
+            fake = script.roles[s.drunk_as]
+            misinfo = 1 + (fake.w("info") + fake.w("protection") + fake.w("utility")) / 2
+        evil += misinfo
         if r.team in ("townsfolk", "outsider"):
             good += r.w("info") + r.w("protection") + r.w("utility") - r.w("risk")
         else:

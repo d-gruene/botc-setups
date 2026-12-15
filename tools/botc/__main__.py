@@ -5,6 +5,7 @@
   fmt [pfade…]             Setup-Dateien kanonisch formatieren (inkl. Metriken)
   candidates --script S --players N --difficulty D [-k 5] [--seed 1] [--avoid a,b] [--require a,b]
                            legale Kandidaten-Beutel als Startpunkt für den Designer
+  nightorder [pfade…]      Gerüst für storyteller_notes.first_night in korrekter Reihenfolge
   calibrate [skript…]      Vergleichsverteilung (data/scripts/<id>/calibration.json) neu berechnen
   coverage                 Welche Skript/Spielerzahl-Kombinationen fehlen noch?
   site --out DIR           statische Webseite (GitHub Pages) erzeugen
@@ -90,6 +91,17 @@ def cmd_candidates(args) -> int:
     return 0
 
 
+def cmd_nightorder(args) -> int:
+    from .rules import night1_skeleton
+    for p in all_setup_files(args.paths):
+        _, setups = load_file(p)
+        for s in setups:
+            print(f"# {s.id}")
+            for line in night1_skeleton(load_script(s.script), s):
+                print(f"- {line}")
+    return 0
+
+
 def cmd_calibrate(args) -> int:
     for sid in args.scripts or script_ids():
         cal = calibrate(load_script(sid))
@@ -131,6 +143,7 @@ def main(argv=None) -> int:
     p.add_argument("--difficulty", required=True); p.add_argument("-k", type=int, default=5); p.add_argument("--seed", type=int, default=1)
     p.add_argument("--avoid", default=""); p.add_argument("--require", default="")
     p.add_argument("--allow-warnings", action="store_true"); p.set_defaults(f=cmd_candidates)
+    p = sub.add_parser("nightorder"); p.add_argument("paths", nargs="*"); p.set_defaults(f=cmd_nightorder)
     p = sub.add_parser("calibrate"); p.add_argument("scripts", nargs="*"); p.set_defaults(f=cmd_calibrate)
     p = sub.add_parser("coverage"); p.set_defaults(f=cmd_coverage)
     p = sub.add_parser("site"); p.add_argument("--out", default="_site"); p.set_defaults(f=cmd_site)

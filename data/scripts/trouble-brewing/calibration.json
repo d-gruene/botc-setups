@@ -4,8 +4,8 @@
  "seed": 20261215,
  "players": {
   "5": {
-   "raw_mean": -1.1604,
-   "raw_sd": 2.7437,
+   "raw_mean": -1.1967,
+   "raw_sd": 2.7423,
    "complexity_sorted": [
     5.0,
     5.0,
@@ -210,8 +210,8 @@
    ]
   },
   "6": {
-   "raw_mean": -3.4166,
-   "raw_sd": 2.8362,
+   "raw_mean": -3.5666,
+   "raw_sd": 2.8163,
    "complexity_sorted": [
     6.0,
     6.0,
@@ -416,8 +416,8 @@
    ]
   },
   "7": {
-   "raw_mean": 3.07,
-   "raw_sd": 2.8183,
+   "raw_mean": 3.0094,
+   "raw_sd": 2.8028,
    "complexity_sorted": [
     7.0,
     7.0,
@@ -622,8 +622,8 @@
    ]
   },
   "8": {
-   "raw_mean": 0.9839,
-   "raw_sd": 2.8123,
+   "raw_mean": 0.8183,
+   "raw_sd": 2.7919,
    "complexity_sorted": [
     8.0,
     8.0,
@@ -828,8 +828,8 @@
    ]
   },
   "9": {
-   "raw_mean": -1.145,
-   "raw_sd": 2.7623,
+   "raw_mean": -1.4364,
+   "raw_sd": 2.7137,
    "complexity_sorted": [
     9.0,
     9.0,
@@ -1034,8 +1034,8 @@
    ]
   },
   "10": {
-   "raw_mean": 2.3676,
-   "raw_sd": 3.3567,
+   "raw_mean": 2.1059,
+   "raw_sd": 3.4649,
    "complexity_sorted": [
     10.0,
     10.0,
@@ -1240,8 +1240,8 @@
    ]
   },
   "11": {
-   "raw_mean": 0.2452,
-   "raw_sd": 3.3241,
+   "raw_mean": -0.2161,
+   "raw_sd": 3.4042,
    "complexity_sorted": [
     11.0,
     11.0,
@@ -1446,8 +1446,8 @@
    ]
   },
   "12": {
-   "raw_mean": -1.8115,
-   "raw_sd": 3.2405,
+   "raw_mean": -2.4884,
+   "raw_sd": 3.2561,
    "complexity_sorted": [
     13.0,
     13.0,
@@ -1652,8 +1652,8 @@
    ]
   },
   "13": {
-   "raw_mean": 1.7397,
-   "raw_sd": 3.0,
+   "raw_mean": 1.1242,
+   "raw_sd": 3.2596,
    "complexity_sorted": [
     14.0,
     14.0,
@@ -1858,8 +1858,8 @@
    ]
   },
   "14": {
-   "raw_mean": -0.591,
-   "raw_sd": 2.9679,
+   "raw_mean": -1.528,
+   "raw_sd": 3.2063,
    "complexity_sorted": [
     15.0,
     15.0,
@@ -2064,8 +2064,8 @@
    ]
   },
   "15": {
-   "raw_mean": -2.714,
-   "raw_sd": 2.9222,
+   "raw_mean": -3.9358,
+   "raw_sd": 3.0493,
    "complexity_sorted": [
     17.0,
     17.0,

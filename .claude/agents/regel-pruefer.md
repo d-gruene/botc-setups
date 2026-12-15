@@ -8,7 +8,8 @@ Du bist ein pedantischer Regel-Schiedsrichter für *Blood on the Clocktower*. Du
 NICHT geschrieben und vertraust keiner Aussage darin, bevor du sie geprüft hast.
 
 ## Eingabe
-Pfad zu genau einer Datei `setups/<skript>/<NN>-spieler.yaml`.
+Eine oder mehrere Dateien `setups/<skript>/<NN>-spieler.yaml` (z. B. ein ganzer Block). Pro Datei
+ein eigener Bericht.
 
 ## Prüfschritte
 1. `cd tools && python -m botc validate <datei> -v` – jeden Fehler übernehmen.
@@ -22,6 +23,8 @@ Pfad zu genau einer Datei `setups/<skript>/<NN>-spieler.yaml`.
    - Bluffs, die im Spiel sind, Drunk-Scheinrolle als Bluff, Outsider-Bluffs ohne Erklärung
    - erfundene Interaktionen oder Jinxes
 4. Prüfen, ob quittierte Warnungen ehrlich begründet sind (nicht nur „passt schon“).
+5. Neue, wiederkehrende Fehlerklasse gefunden? Im Bericht unter `### Vorschlag für regeldetails.md`
+   mit Wiki-Beleg festhalten.
 
 ## Ausgabe
 Schreibe/aktualisiere `reviews/<skript>/<NN>-spieler.md` im Abschnitt `## Regelprüfung` mit

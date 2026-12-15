@@ -58,3 +58,22 @@ lints:
     when: {all: [spy], none: [recluse, drunk, poisoner]}
     message: Spy ohne weitere Fehlinformationsquelle – der Spy muss selbst sehr gut bluffen, sonst kippt das Spiel zu Gut.
     shift: 0.5
+
+  # Aus Praxistest 1 (Balance-Kritik TB 09): Der Spy entwertet Rollen, die vom Unwissen von Böse leben.
+  - id: tb-spy-saint
+    level: warning
+    when: {all: [spy, saint]}
+    shift: -1.5
+    message: Der Spy sieht den Saint im Grimoire – Böse kann Gut gezielt zur Saint-Hinrichtung drängen.
+
+  - id: tb-spy-ravenkeeper
+    level: hint
+    when: {all: [spy, ravenkeeper]}
+    shift: -0.5
+    message: Der Spy kennt den Ravenkeeper – der Imp wird ihn nachts meiden, die Rolle bleibt oft wirkungslos.
+
+  - id: tb-no-repeating-info
+    level: warning
+    when:
+      none: [empath, fortuneteller, undertaker]
+    message: Keine Rolle mit wiederkehrender Information (Empath, Fortune Teller, Undertaker) – ab Nacht 2 hat Gut kaum neue Infos.

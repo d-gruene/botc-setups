@@ -24,3 +24,6 @@
   die Beutelwahl. Die Zahl ist daher eine **Review-Hilfe**: Auffällige Werte erfordern eine Begründung,
   sie entscheiden nichts allein.
 - Besseres Feedback liefern echte Runden: Ergebnisse gern als Issue erfassen (Sieger, Tage, Eindruck).
+
+## Änderungen
+- Praxistest 1: Drunk-Störwert = 1 + (Wert der Scheinrolle)/2; neue Spy-Lints; siehe `knowledge/praxistests.md`.

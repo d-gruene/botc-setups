@@ -14,16 +14,17 @@ Eingabe: Skript-ID (z. B. `trouble-brewing`) und Block (`06-10`, `11-15`, `16-20
    - Existiert `knowledge/<skript>.md` nicht oder ist sie dünn → zuerst Agent `recherche` beauftragen.
    - Branch anlegen: `git switch -c setups/<skript>/<block>` (von aktuellem `main`).
 
-2. **Pro Spielerzahl** (aufsteigend, damit der Designer die vorige Datei für Abwechslung kennt):
-   1. Agent `setup-designer` → schreibt `setups/<skript>/<NN>-spieler.yaml` (Status `entwurf`).
-   2. `cd tools && python -m botc validate ../setups/<skript>/<NN>-spieler.yaml` – bei Fehlern zurück an den Designer.
-   3. Agent `regel-pruefer` (frischer Kontext, bekommt nur den Dateipfad).
-   4. Agent `balance-kritiker` (frischer Kontext, bekommt nur den Dateipfad).
-   5. Bei `DURCHGEFALLEN`/`ÜBERARBEITEN`: Designer mit dem Bericht überarbeiten lassen, dann 3–4 erneut.
-      Höchstens **zwei** Überarbeitungsrunden; danach Variante ersetzen oder im PR als offen markieren.
-   6. Wenn beide Prüfer bestanden haben: `status: geprueft` für diese Varianten setzen.
-   7. Commit: `git add setups/<skript>/<NN>-spieler.yaml reviews/<skript>/<NN>-spieler.md`
-      `git commit -m "<KÜRZEL> <NN>: <n> Varianten"`.
+2. **Entwurf pro Spielerzahl** (aufsteigend, damit der Designer die vorige Datei für Abwechslung kennt):
+   Agent `setup-designer` → `setups/<skript>/<NN>-spieler.yaml` (Status `entwurf`), danach
+   `cd tools && python -m botc validate ../setups/<skript>/<NN>-spieler.yaml` – bei Fehlern zurück an den Designer.
+   Commit je Spielerzahl: `<KÜRZEL> <NN>: <n> Varianten (Entwurf)`.
+3. **Prüfung pro Block** (spart Tokens, erlaubt Vergleich über Spielerzahlen):
+   Agenten `regel-pruefer` und `balance-kritiker` parallel, je mit frischem Kontext und nur den Dateipfaden.
+4. **Überarbeitung:** Bei `DURCHGEFALLEN`/`ÜBERARBEITEN` Designer mit dem Bericht korrigieren lassen, dann
+   nur die betroffenen Dateien erneut prüfen. Höchstens **zwei** Runden; danach Variante ersetzen oder
+   im PR als offen markieren.
+5. Wenn beide Prüfer bestanden haben: `status: geprueft` setzen. Commit mit Prüfberichten:
+   `<KÜRZEL> <von>-<bis>: Prüfung und Korrekturen`.
 
 3. **Abschluss**
    - `python -m botc validate` (alles) und `python -m pytest -q`.

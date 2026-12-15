@@ -1,4 +1,5 @@
 # Trouble Brewing – Rollendaten für den Setup-Generator.
+# night: Position in der Nachtreihenfolge (0 = wacht nicht), übernommen aus bra1n/townsquare (roles.json).
 # Zusammenfassungen sind eigene, verkürzte Formulierungen; maßgeblich ist immer der
 # offizielle Text (Link in "wiki"). Gewichte (weights) sind eine bewusst grobe
 # Heuristik dieses Projekts, keine offiziellen Werte – siehe knowledge/balance-heuristik.md.
@@ -27,66 +28,77 @@ roles:
     team: townsfolk
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Townsfolk-Rolle hat.
     wakes: {first: true, other: false}
+    night: {first: 33, other: 0}
     weights: {info: 2, complexity: 1}
   - id: librarian
     name: Librarian
     team: townsfolk
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat (oder dass keine Outsider im Spiel sind).
     wakes: {first: true, other: false}
+    night: {first: 34, other: 0}
     weights: {info: 2, complexity: 1}
   - id: investigator
     name: Investigator
     team: townsfolk
     summary: Erfährt in Nacht 1, dass einer von zwei Spielern eine bestimmte Minion-Rolle hat.
     wakes: {first: true, other: false}
+    night: {first: 35, other: 0}
     weights: {info: 2, complexity: 1}
   - id: chef
     name: Chef
     team: townsfolk
     summary: Erfährt in Nacht 1, wie viele Paare böser Spieler direkt nebeneinander sitzen.
     wakes: {first: true, other: false}
+    night: {first: 36, other: 0}
     weights: {info: 2, complexity: 1}
   - id: empath
     name: Empath
     team: townsfolk
     summary: Erfährt jede Nacht, wie viele der beiden lebenden Nachbarn böse sind.
     wakes: {first: true, other: true}
+    night: {first: 37, other: 53}
     weights: {info: 3, complexity: 1}
   - id: fortuneteller
     name: Fortune Teller
     team: townsfolk
     summary: Wählt jede Nacht zwei Spieler und erfährt, ob einer davon der Dämon ist; ein guter Spieler gilt dabei dauerhaft als Dämon (Red Herring).
     wakes: {first: true, other: true}
+    night: {first: 38, other: 54}
     weights: {info: 3, complexity: 1}
   - id: undertaker
     name: Undertaker
     team: townsfolk
     summary: Erfährt jede Nacht außer der ersten, welche Rolle der heute Hingerichtete hatte.
     wakes: {first: false, other: true}
+    night: {first: 0, other: 55}
     weights: {info: 2, complexity: 1}
   - id: monk
     name: Monk
     team: townsfolk
     summary: Wählt jede Nacht außer der ersten einen anderen Spieler, der vor dem Dämon geschützt ist.
     wakes: {first: false, other: true}
+    night: {first: 0, other: 12}
     weights: {protection: 2, complexity: 1}
   - id: ravenkeeper
     name: Ravenkeeper
     team: townsfolk
     summary: Stirbt er nachts, wählt er einen Spieler und erfährt dessen Rolle.
     wakes: {first: false, other: true}
+    night: {first: 0, other: 52}
     weights: {info: 2, complexity: 1}
   - id: virgin
     name: Virgin
     team: townsfolk
     summary: Wird sie zum ersten Mal nominiert und ist der Nominierende ein Townsfolk, wird dieser sofort hingerichtet.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {info: 2, complexity: 1}
   - id: slayer
     name: Slayer
     team: townsfolk
     summary: Einmal pro Spiel tagsüber öffentlich einen Spieler wählen – ist es der Dämon, stirbt er.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {utility: 2, complexity: 1}
     tags: [can_end_game_early]
   - id: soldier
@@ -94,12 +106,14 @@ roles:
     team: townsfolk
     summary: Ist vor dem Dämon sicher.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {protection: 1, utility: 1, complexity: 1}
   - id: mayor
     name: Mayor
     team: townsfolk
     summary: Leben nur noch drei Spieler und es gibt keine Hinrichtung, gewinnt Gut; stirbt er nachts, kann stattdessen ein anderer sterben.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {utility: 2, complexity: 2}
 
   # ---------------- Outsider ----------------
@@ -108,12 +122,14 @@ roles:
     team: outsider
     summary: Wählt jede Nacht einen Meister und darf nur abstimmen, wenn dieser auch abstimmt.
     wakes: {first: true, other: true}
+    night: {first: 39, other: 67}
     weights: {risk: 1, complexity: 1}
   - id: drunk
     name: Drunk
     team: outsider
     summary: Weiß nicht, dass er der Drunk ist; glaubt, eine Townsfolk-Rolle zu haben, deren Fähigkeit aber nicht funktioniert.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {misinfo: 2, complexity: 1}
     requires: drunk_as
     tags: [not_bluffable]
@@ -122,12 +138,14 @@ roles:
     team: outsider
     summary: Kann als böse, Minion oder Dämon registrieren – auch nach dem Tod.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {misinfo: 1, risk: 1, complexity: 2}
   - id: saint
     name: Saint
     team: outsider
     summary: Wird der Saint hingerichtet, verliert Gut.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     weights: {risk: 3, complexity: 1}
     tags: [can_end_game_early]
 
@@ -137,24 +155,28 @@ roles:
     team: minion
     summary: Vergiftet jede Nacht einen Spieler bis zur nächsten Abenddämmerung.
     wakes: {first: true, other: true}
+    night: {first: 17, other: 7}
     weights: {power: 3, misinfo: 1, complexity: 2}
   - id: spy
     name: Spy
     team: minion
     summary: Sieht jede Nacht das Grimoire; kann als gut, Townsfolk oder Outsider registrieren.
     wakes: {first: true, other: true}
+    night: {first: 49, other: 68}
     weights: {power: 2, misinfo: 1, complexity: 2}
   - id: scarletwoman
     name: Scarlet Woman
     team: minion
     summary: Stirbt der Dämon, während noch mindestens fünf Spieler leben, wird sie zum Dämon.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 19}
     weights: {power: 3, complexity: 1}
   - id: baron
     name: Baron
     team: minion
     summary: Setup – zwei zusätzliche Outsider sind im Spiel.
     wakes: {first: false, other: false}
+    night: {first: 0, other: 0}
     setup: {outsiders: [2]}
     weights: {power: 1, complexity: 1}
 
@@ -164,6 +186,7 @@ roles:
     team: demon
     summary: Tötet jede Nacht außer der ersten; tötet er sich selbst, wird ein Minion zum Imp.
     wakes: {first: false, other: true}
+    night: {first: 0, other: 24}
     weights: {power: 3, complexity: 1}
 
   # ---------------- Traveller (empfohlen) ----------------
