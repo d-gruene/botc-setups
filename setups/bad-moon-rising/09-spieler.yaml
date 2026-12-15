@@ -1,0 +1,145 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 9
+variants:
+- id: bmr-09-einsteiger
+  title: Untote Zeiten
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [grandmother, sailor, gambler, courtier, professor]
+    outsiders: [tinker, goon]
+    minions: [mastermind]
+    demon: zombuul
+  travellers: {count: 0}
+  bluffs:
+    recommended: [chambermaid, tealady, fool]
+    alternatives: [pacifist]
+    notes: Chambermaid ist anspruchsvoll, Tea Lady und Fool erklären Nächte ohne Tod. Pacifist als passive Alternative.
+  rationale: |-
+    Der Zombuul tötet nur nach Tagen ohne Tod und überlebt seinen ersten Tod scheinbar – Gut muss ihn zweimal
+    finden. Sailor und Professor geben Gut Sicherheit, der Courtier kann den Mastermind oder Dämon betrunken
+    machen. Tinker und Goon sorgen für Überraschungen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    watch_out:
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
+      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
+      Gesinnung an.'
+    - Der Tinker kann jederzeit sterben – ein Werkzeug des Storytellers, um das Spiel offen zu halten.
+    tips:
+    - Den scheinbaren Zombuul-Tod wie einen echten verkünden.
+    - Mastermind und Zombuul erklären, warum Gut nach einer Hinrichtung nicht sofort gewinnt – erst bei Nachfragen.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Zombuul
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  - https://wiki.bloodontheclocktower.com/Goon
+  metrics: {balance_z: 0.37, complexity_pct: 20}
+- id: bmr-09-doppelgaenger
+  title: Doppelgänger
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [innkeeper, chambermaid, gambler, courtier, professor]
+    outsiders: [moonchild, lunatic]
+    minions: [assassin]
+    demon: po
+  lunatic_as: zombuul
+  travellers: {count: 0}
+  bluffs:
+    recommended: [sailor, tealady, exorcist]
+    alternatives: [fool]
+    notes: Sailor und Tea Lady erklären Nächte ohne Tod. Exorcist ist mutig, weil der Po den „Exorcist“ ignorieren
+      muss. Fool als Alternative.
+  rationale: |-
+    Ein Lunatic hält sich für den Zombuul, der echte Po lädt im Hintergrund auf. Der Assassin trifft einmal
+    unaufhaltsam. Gut hat Innkeeper, Professor und Courtier, die Chambermaid kann Weckmuster aufdecken. Das
+    Moonchild kann beim Tod einen Guten mitnehmen.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
+      Angriffsziel merken.'
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
+      des Lunatic haben keine Wirkung.'
+    - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - 'Innkeeper: zwei gewählte Spieler können in dieser Nacht nicht sterben, einer davon ist bis zur Abenddämmerung
+      betrunken.'
+    - 'Moonchild: Erfährt es seinen Tod, wählt es öffentlich einen lebenden Spieler; ist dieser gut, stirbt er in
+      der Nacht (Geschützte nicht).'
+    tips:
+    - Lunatic und Po getrennt im Grimoire führen.
+    - Bei einem Po-Dreifachschlag nach dem Aufladen ruhig verkünden – kein Hinweis auf den Grund.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Lunatic
+  - https://wiki.bloodontheclocktower.com/Po
+  - https://wiki.bloodontheclocktower.com/Assassin
+  metrics: {balance_z: -0.01, complexity_pct: 43}
+- id: bmr-09-blutbad
+  title: Blutbad
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [innkeeper, gossip, courtier, minstrel, fool]
+    outsiders: [goon, lunatic]
+    minions: [devilsadvocate]
+    demon: shabaloth
+  lunatic_as: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: [sailor, tealady, professor]
+    alternatives: [gambler]
+    notes: Sailor und Tea Lady erklären Nächte mit weniger Toten, Professor ist eine einmalige Fähigkeit. Gambler
+      als riskante Alternative.
+  rationale: |-
+    Der Shabaloth tötet zwei pro Nacht, ein Lunatic hält sich für den Pukka und verwirrt die Spur. Der Devil's
+    Advocate rettet böse Spieler vor der Hinrichtung. Gut muss schnell sein: Innkeeper schützt, Courtier und
+    Minstrel schalten Böse aus, der Fool überlebt einmal.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - 'Lunatic - wie den Dämon wecken: beliebige Spieler als seine Minions zeigen, ab 7 Spielern drei Bluffs; sein
+      Angriffsziel merken.'
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    watch_out:
+    - Der Shabaloth tötet ab Nacht 2 zwei Spieler; einer der in der Vornacht Gewählten kann wiederbelebt werden.
+    - 'Lunatic: wird wie der Dämon geweckt; der echte Dämon erfährt, wer der Lunatic ist und wen er wählt. Die Ziele
+      des Lunatic haben keine Wirkung.'
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
+      Gesinnung an.'
+    - 'Minstrel: Stirbt ein Minion durch Hinrichtung, sind alle anderen Spieler (außer Travellern) bis zur Abenddämmerung
+      des nächsten Tages betrunken.'
+    tips:
+    - Shabaloth-Wiederkäuen sparsam einsetzen, um das Spiel offen zu halten.
+    - Lunatic, Goon und Shabaloth getrennt markieren – viel Buchführung.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Shabaloth
+  - https://wiki.bloodontheclocktower.com/Lunatic
+  - https://wiki.bloodontheclocktower.com/Devil%27s_Advocate
+  metrics: {balance_z: -0.2, complexity_pct: 87}
