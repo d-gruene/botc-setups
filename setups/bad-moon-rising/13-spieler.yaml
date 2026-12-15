@@ -1,0 +1,140 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: bad-moon-rising
+players: 13
+variants:
+- id: bmr-13-einsteiger
+  title: Volles Wirtshaus
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [grandmother, sailor, chambermaid, innkeeper, gambler, gossip, courtier, minstrel, fool]
+    outsiders: []
+    minions: [devilsadvocate, assassin, mastermind]
+    demon: po
+  travellers: {count: 0}
+  bluffs:
+    recommended: [professor, tealady, pacifist]
+    alternatives: [exorcist]
+    notes: Professor ist eine einmalige Fähigkeit, Tea Lady und Pacifist erklären überlebte Angriffe bzw. Hinrichtungen.
+  rationale: |-
+    Neun Townsfolk mit Infos, Schutz und Courtier/Minstrel gegen Böse. Drei Minions geben Böse Werkzeuge:
+    Devil's Advocate rettet vor Hinrichtung, der Assassin tötet einmal unaufhaltsam, der Mastermind verlängert das
+    Spiel. Der Po lädt auf und schlägt dann dreifach zu.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Grandmother - den Enkel (einen guten Spieler) und dessen Rolle zeigen.
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - 'Innkeeper: zwei gewählte Spieler können in dieser Nacht nicht sterben, einer davon ist bis zur Abenddämmerung
+      betrunken.'
+    tips:
+    - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+    - Bei großen Runden die Nacht vorher im Grimoire durchgehen und zügig wecken.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Po
+  - https://wiki.bloodontheclocktower.com/Mastermind
+  metrics: {balance_z: 0.05, complexity_pct: 54}
+- id: bmr-13-gift-und-gewalt
+  title: Gift und Gewalt
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [sailor, chambermaid, exorcist, innkeeper, professor, minstrel, tealady, fool]
+    outsiders: [tinker]
+    minions: [godfather, devilsadvocate, assassin]
+    demon: pukka
+  travellers: {count: 0}
+  bluffs:
+    recommended: [gambler, courtier, pacifist]
+    alternatives: [grandmother]
+    notes: Gambler und Courtier sind schwer zu widerlegen, Pacifist erklärt überlebte Hinrichtungen.
+  rationale: |-
+    Der Godfather bringt einen Tinker ins Spiel. Pukka-Gift, Godfather-Kills und der Assassin treffen auf eine
+    schützende Stadt: Sailor, Exorcist, Innkeeper, Tea Lady, Fool. Der Professor holt einen Townsfolk zurück.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Sailor - einen lebenden Spieler wählen lassen; einer von beiden (Storyteller entscheidet) ist bis zur Abenddämmerung
+      betrunken.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    - Devil's Advocate - einen lebenden Spieler wählen lassen; wird dieser morgen hingerichtet, stirbt er nicht.
+    - Pukka - einen Spieler wählen lassen; dieser ist vergiftet (stirbt in der nächsten Nacht).
+    - Chambermaid - zwei andere lebende Spieler wählen lassen; zeigen, wie viele davon heute Nacht durch ihre Fähigkeit
+      aufgewacht sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
+    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
+      – höchstens einen pro Nacht.'
+    - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
+      niemand.
+    - Der Assassin tötet einmal pro Spiel ab Nacht 2 – auch geschützte Spieler (Tea Lady, Innkeeper, Sailor, Fool).
+    - Der Devil's Advocate wählt jede Nacht einen lebenden Spieler (nicht denselben wie zuvor); wird dieser am nächsten
+      Tag hingerichtet, stirbt er nicht.
+    tips:
+    - Pukka-Interaktionen (Exorcist, Innkeeper) vorher im Almanach nachlesen.
+    - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Pukka
+  - https://wiki.bloodontheclocktower.com/Godfather
+  metrics: {balance_z: -0.49, complexity_pct: 54}
+- id: bmr-13-der-schlafende
+  title: Der Schlafende
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [exorcist, innkeeper, gambler, gossip, courtier, professor, minstrel, tealady]
+    outsiders: [goon]
+    minions: [godfather, assassin, mastermind]
+    demon: zombuul
+  travellers: {count: 0}
+  bluffs:
+    recommended: [sailor, fool, pacifist]
+    alternatives: [chambermaid]
+    notes: Sailor und Fool erklären überlebte Angriffe, Pacifist überlebte Hinrichtungen.
+  rationale: |-
+    Der Godfather bringt einen Goon ins Spiel; stirbt der tagsüber, tötet der Godfather. Der Zombuul tötet nur
+    nach Tagen ohne Tod und muss zweimal sterben, der Mastermind verlängert das Spiel. Ein Abnutzungskampf.
+  storyteller_notes:
+    first_night:
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Courtier - darf einmal pro Spiel eine Rolle wählen; diese ist drei Nächte und drei Tage betrunken.
+    - Godfather - die Outsider-Rollen zeigen, die im Spiel sind.
+    watch_out:
+    - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 8 Townsfolk, 1 Outsider, 3 Minions, 1 Dämon.'
+    - 'Godfather: Stirbt tagsüber ein Outsider (Hinrichtung oder z. B. Tinker), tötet er in der Nacht einen Spieler
+      – höchstens einen pro Nacht.'
+    - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (eine Hinrichtung zählt als Tod). Sein erster Tod
+      ist nur scheinbar: als tot verkünden, er lebt weiter und registriert als tot.'
+    - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
+      gewinnt Böse; wird ein böser oder niemand hingerichtet, gewinnt Gut (nur wenn der Mastermind lebt).'
+    - 'Goon: Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist betrunken; der Goon nimmt dessen
+      Gesinnung an.'
+    tips:
+    - Den scheinbaren Zombuul-Tod wie einen echten verkünden.
+    - 'Mit mehreren Minions die Minion-Info sorgfältig durchführen: alle gleichzeitig wecken und den Dämon zeigen.'
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Bad_Moon_Rising
+  - https://wiki.bloodontheclocktower.com/Zombuul
+  - https://wiki.bloodontheclocktower.com/Godfather
+  - https://wiki.bloodontheclocktower.com/Goon
+  metrics: {balance_z: -0.31, complexity_pct: 82}
