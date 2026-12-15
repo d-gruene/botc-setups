@@ -7,20 +7,20 @@ variants:
   difficulty: einsteiger
   status: entwurf
   characters:
-    townsfolk: [librarian, chef, empath, fortuneteller, monk]
+    townsfolk: [librarian, chef, fortuneteller, undertaker, monk]
     outsiders: []
     minions: [scarletwoman]
     demon: imp
   travellers: {count: 0}
   bluffs:
     recommended: [washerwoman, ravenkeeper, soldier]
-    alternatives: [undertaker]
+    alternatives: [empath]
     notes: |-
       Washerwoman lässt sich frei erfinden, Ravenkeeper und Soldier sind ohne Nachttod kaum zu widerlegen.
-      Undertaker als Alternative nur, wenn der Imp sich zutraut, nach jeder Hinrichtung eine Rolle zu nennen.
+      Empath als Alternative nur, wenn der Imp sich zutraut, jede Nacht eine stimmige Zahl zu nennen.
   rationale: |-
     Bei 7 Spielern gibt es keine Outsider: Der Librarian lernt „0“ und weiß damit sicher, dass niemand ein
-    Outsider ist – ein guter Anker für Neulinge. Chef, Empath und Fortune Teller liefern viele Infos, der Monk
+    Outsider ist – ein guter Anker für Neulinge. Chef und Fortune Teller liefern Infos, der Undertaker bestätigt Hinrichtungen, der Monk
     schützt ab Nacht 2. Ohne Gift und Drunk sind alle Infos wahr; die Spannung entsteht aus der Frage, wer lügt.
     Die Scarlet Woman sorgt dafür, dass ein früh gefundener Imp das Spiel nicht sofort beendet.
   storyteller_notes:
@@ -30,13 +30,14 @@ variants:
     - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
       im Spiel sind).
     - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
-    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
     - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
       davon der Dämon oder der Red Herring ist.
     watch_out:
     - Bei 0 Outsidern zeigt der Librarian die 0 – das ist eine echte und wertvolle Info.
     - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben.
-    - Tötet sich der Imp selbst und leben mindestens fünf Spieler, wird die Scarlet Woman zum Imp.
+    - Tötet sich der Imp selbst, wird die Scarlet Woman (einziger Minion) zum Imp – unabhängig von der Zahl der
+      Lebenden, sofern sie lebt.
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     tips:
     - Mit lauter wahren Infos findet Gut den Imp oft schnell; die Scarlet Woman ist das Gegengewicht – nicht vorzeitig
       verraten.
@@ -46,7 +47,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Librarian
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
-  metrics: {balance_z: 1.07, complexity_pct: 12}
+  metrics: {balance_z: 0.73, complexity_pct: 8}
 - id: tb-07-giftige-faehrten
   title: Giftige Fährten
   difficulty: fortgeschritten
@@ -77,7 +78,7 @@ variants:
     - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
     watch_out:
     - Der Poisoner wählt zuerst in jeder Nacht; die Vergiftung gilt bis zur nächsten Abenddämmerung.
-    - Ein vergifteter Ravenkeeper bekommt beim Tod eine beliebige (falsche) Rolle.
+    - Ein vergifteter Ravenkeeper darf beim Tod eine falsche Rolle erfahren.
     - Der Soldier ist nur vor dem Dämon sicher; vergiftet kann ihn der Imp töten.
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     tips:
@@ -88,7 +89,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Ravenkeeper
   - https://wiki.bloodontheclocktower.com/Soldier
-  metrics: {balance_z: -0.0, complexity_pct: 51}
+  metrics: {balance_z: 0.01, complexity_pct: 40}
 - id: tb-07-letzter-schuss
   title: Der letzte Schuss
   difficulty: experte
@@ -122,7 +123,7 @@ variants:
     - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Leben nur drei Spieler und gibt es keine Hinrichtung, gewinnt Gut durch den Mayor.
-    - Tötet sich der Imp selbst, wird der Poisoner zum Imp.
+    - Tötet sich der Imp selbst, wird der Poisoner zum Imp, sofern er lebt.
     tips:
     - Mayor-Umleitungen bewusst einsetzen, um das Spiel spannend zu halten – nicht jedes Mal.
     - Behauptet ein böser Spieler, der Slayer zu sein, und schießt, passiert einfach nichts – keine Hinweise geben.
@@ -131,4 +132,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Slayer
   - https://wiki.bloodontheclocktower.com/Mayor
   - https://wiki.bloodontheclocktower.com/Poisoner
-  metrics: {balance_z: 0.35, complexity_pct: 89}
+  metrics: {balance_z: 0.37, complexity_pct: 81}

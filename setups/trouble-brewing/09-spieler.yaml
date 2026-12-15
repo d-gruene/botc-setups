@@ -29,12 +29,13 @@ variants:
     Info, die falsch sein darf – so lernt Gut über mehrere Tage, Informationen zu hinterfragen, ganz ohne Gift.
   storyteller_notes:
     first_night:
-    - Minion-Info - Scarlet Woman erfährt, wer der Imp ist.
-    - Dämon-Info - Imp erfährt die Scarlet Woman und sieht drei Bluffs.
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
     - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
-    - Chef - Anzahl der Paare böser Spieler, die nebeneinander sitzen.
-    - Empath - Anzahl der bösen lebenden Nachbarn.
-    - Fortune Teller - Red Herring vorher festlegen (ein guter Spieler), dann zwei Spieler wählen lassen.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
     watch_out:
     - Der Drunk wacht als „Undertaker“ nur in Nächten nach einer Hinrichtung auf; seine Info darf falsch sein.
     - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben (Traveller
@@ -52,16 +53,17 @@ variants:
   - https://sites.google.com/view/bakerybytheclocktower/advice/tpi-storyteller-advice
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://wiki.bloodontheclocktower.com/Undertaker
-  metrics: {balance_z: 1.27, complexity_pct: 30}
+  metrics: {balance_z: 1.31, complexity_pct: 21}
 - id: tb-09-spion
   title: Der Spion im Grimoire
   difficulty: fortgeschritten
   status: entwurf
   characters:
     townsfolk: [librarian, investigator, chef, empath, virgin]
-    outsiders: [recluse, butler]
+    outsiders: [recluse, drunk]
     minions: [spy]
     demon: imp
+  drunk_as: fortuneteller
   travellers: {count: 0}
   bluffs:
     recommended: [washerwoman, ravenkeeper, soldier]
@@ -73,39 +75,35 @@ variants:
   rationale: |-
     Viel Startinformation gegen ein Böse, das alles weiß: Der Spy sieht jede Nacht das Grimoire und kann als
     gut, Townsfolk oder Outsider registrieren, der Recluse liefert die Gegenrichtung. Librarian, Investigator
-    und Chef können dadurch auf falsche Spieler zeigen. Der Empath ist die einzige wiederkehrende Infoquelle
+    und Chef können dadurch auf falsche Spieler zeigen. Der Empath ist die einzige verlässliche wiederkehrende Infoquelle
     – der Spy weiß das und der Imp wird ihn früh angreifen. Die Virgin kann einen echten Townsfolk bestätigen;
-    nominiert der Spy sie, darf er als Townsfolk registrieren, wird hingerichtet und wirkt dabei gut. Der
-    Butler bringt eine Stimmregel ins Spiel, die der Spy ausnutzen kann.
+    nominiert der Spy sie, darf er als Townsfolk registrieren, wird hingerichtet und wirkt dabei gut. Ein
+    Drunk hält sich für den Fortune Teller und liefert womöglich falsche Ja/Nein-Antworten. (Überarbeitet nach
+    Balance-Kritik Runde 2: Butler durch Drunk ersetzt.)
   storyteller_notes:
     first_night:
-    - Minion-Info - Spy erfährt, wer der Imp ist.
-    - Dämon-Info - Imp erfährt den Spy und sieht drei Bluffs.
-    - Librarian - Recluse oder Butler zeigen; der Spy darf als Outsider registrieren.
-    - Investigator - Spy zeigen; alternativ den Recluse als Minion registrieren lassen.
-    - Chef - Zahl der benachbarten Böse-Paare; der Recluse kann als böse, der Spy als gut zählen.
-    - Empath - Anzahl der bösen lebenden Nachbarn (Registrierung von Spy/Recluse beachten).
-    - Butler - Meister wählen lassen.
-    - Spy - Grimoire zeigen.
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Librarian - zwei Spieler und eine Outsider-Rolle zeigen, die einer von beiden hat (oder 0, wenn keine Outsider
+      im Spiel sind).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Drunk - glaubt, Fortune Teller zu sein; wie Fortune Teller wecken, Info darf falsch sein.
+    - Spy - das Grimoire zeigen.
     watch_out:
     - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren und wird dann sofort hingerichtet.
-    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt – Regel vor Tag 1 kurz erklären.
     - Spy und Recluse registrieren nur als Typ/Gesinnung, sie erhalten keine fremde Fähigkeit.
+    - Der Drunk wird wie der Fortune Teller geweckt; seine Antworten dürfen falsch sein.
     tips:
     - Registrierungen sparsam einsetzen; eine verwirrende Info pro Nacht reicht.
     - Dem Spy nachts genug Zeit zum Lesen des Grimoires geben.
-  acknowledged_lints:
-  - id: P-BALANCE
-    reason: Die Heuristik zählt Librarian, Investigator, Chef, Empath und Virgin voll, berücksichtigt aber nicht,
-      dass der Spy jede dieser Infos kennt und über seine Registrierung verbiegen kann. Gut hat nur eine wiederkehrende
-      Infoquelle (Empath). Die Balance-Kritik (Runde 1) hielt eine Butler-Fassung dieses Beutels für fair; die Variante
-      mit Saint statt Butler wäre klar böse-lastig, weil der Spy den Saint kennt. Bestätigung durch die Balance-Kritik
-      in der Block-Prüfung steht aus.
+  acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Virgin
   - https://wiki.bloodontheclocktower.com/Butler
-  metrics: {balance_z: 1.27, complexity_pct: 71}
+  metrics: {balance_z: 0.75, complexity_pct: 59}
 - id: tb-09-gift-und-gin
   title: Gift und Gin
   difficulty: experte
@@ -132,12 +130,13 @@ variants:
     entscheidet ein Slayer-Treffer auf den Imp das Spiel. Für erfahrene Gruppen, die Fehlinformation lieben.
   storyteller_notes:
     first_night:
-    - Minion-Info - Poisoner erfährt, wer der Imp ist.
-    - Dämon-Info - Imp erfährt den Poisoner und sieht drei Bluffs.
-    - Poisoner - Ziel wählen lassen und als vergiftet markieren.
-    - 'Chef - Zahl der benachbarten Böse-Paare (vergiftet: beliebige Zahl).'
-    - Drunk - glaubt, Empath zu sein; eine Zahl zeigen, die falsch sein darf.
-    - Fortune Teller - Red Herring festlegen, dann zwei Spieler wählen lassen.
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Chef - Anzahl der Paare böser Spieler zeigen, die direkt nebeneinander sitzen.
+    - Drunk - glaubt, Empath zu sein; wie Empath wecken, Info darf falsch sein.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
     watch_out:
     - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
     - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
@@ -153,4 +152,4 @@ variants:
   - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-7-balance
   - https://wiki.bloodontheclocktower.com/Mayor
   - https://wiki.bloodontheclocktower.com/Slayer
-  metrics: {balance_z: -0.39, complexity_pct: 71}
+  metrics: {balance_z: -0.36, complexity_pct: 59}

@@ -1,44 +1,39 @@
 # Prüfbericht Trouble Brewing – 9 Spieler
 
-## Balance-Kritik
+## Balance-Kritik (Runde 2)
 
-Kennzahlen (`python3 -m botc score`): Einsteiger z=+1,14 / P30, Spion z=+0,05 / P71, Gift und Gin z=−0,31 / P71.
-`validate`: 0 Fehler, 0 Warnungen. Die Zahlen sind für die Varianten 1 und 3 ungefähr plausibel, für Variante 2 halte ich sie für falsch (siehe unten).
+Kennzahlen (`python3 -m botc score`, Branch `setups/trouble-brewing/06-10`): Einsteiger z=+1,27 / P30, Spion z=+1,27 / P71, Gift und Gin z=−0,39 / P71. `validate`: 0 Fehler, 1 Warnung `P-BALANCE` (tb-09-spion, quittiert), Hinweis `tb-drunk-poisoner` (tb-09-gift-und-gin).
 
-### tb-09-einsteiger – Lernrunde mit Sicherheitsnetz – **OK MIT ANMERKUNGEN**
-- **Gut optimal:** Bis Tag 2 hat Gut zwei Empath-Zahlen, zwei Fortune-Teller-Prüfungen, einen Washerwoman-Treffer und ab Nacht 2 den Undertaker, der jede Hinrichtung bestätigt. Gift gibt es nicht, also ist das echte Info, die sich gegenseitig stützt. Der Monk hält den Empath realistisch eine Nacht länger am Leben. Gut ist klar Favorit. Das ist für eine Lernrunde gewollt und entspricht fast genau dem TPI-Startbeutel (z ≈ +1,1 als Eichanker).
-- **Böse optimal:** Der Imp tötet in Nacht 2 den Empath (oder den FT, falls der sich geoutet hat) und blufft Ravenkeeper. Die Scarlet Woman claimt Librarian („einer von A/B ist Recluse“) und schiebt Verdacht auf den echten Recluse, der für FT/Empath ohnehin böse aussehen kann. Ins Finale kommt Böse fast nur über das Sicherheitsnetz: Imp früh hinrichten lassen, SW übernimmt, oder Starpass auf die SW. Damit braucht Gut praktisch zwei Dämonen-Treffer bei etwa vier Hinrichtungen (9 → Finale). Das ist knapp, aber fair.
-- **Rolle, die kaum etwas tut:** Der Drunk-Chef liefert genau eine falsche Zahl in Nacht 1 und ist danach ein Vanilla-Spieler. Der versprochene Lerneffekt („Infos können irren“) kommt nur, wenn die Zahl einer anderen Info sichtbar widerspricht, und das passiert bei einer Chef-Zahl selten. Besser wäre `drunk_as: undertaker` (falsche Info jede Nacht, die gegen eine reale Hinrichtung prüfbar ist). Dafür müsste der echte Undertaker raus, z. B. durch den Chef ersetzt werden.
-- **Fehlender Storyteller-Hinweis mit großer Wirkung:** Wird der Recluse hingerichtet, darf der Undertaker eine Minion- oder Dämonrolle sehen (z. B. „Imp“). In einer Einsteigerrunde bricht das sofort die Glaubwürdigkeit der Undertaker-Info und kann ein falsches „Dämon tot“-Gefühl erzeugen. Der Hinweis gehört in `watch_out`. Dagegen ist die Washerwoman im Recluse-Hinweis fehl am Platz: Sie zeigt einen Townsfolk, und der Recluse registriert nicht als Townsfolk.
-- **Bluffs:** Mit Investigator sagt der Imp „einer von X/Y ist die Scarlet Woman“ und kann damit seine eigene SW belasten. Für Neulinge ist Soldier oder Ravenkeeper sicherer. Vorschlag: `recommended: [librarian, ravenkeeper, soldier]`, Investigator als Alternative.
+### tb-09-einsteiger – Lernrunde mit Sicherheitsnetz – **OK**
+- Die Punkte aus Runde 1 sind umgesetzt: Drunk hält sich jetzt für den Undertaker (falsche Info nach jeder Hinrichtung statt einer einzelnen Chef-Zahl), Bluffs `[librarian, ravenkeeper, soldier]`, Starpass-Hinweis korrigiert.
+- **Gut optimal:** Washerwoman, Chef, Empath und FT liefern bis Tag 2 viel wahre Info. Der Monk verlängert das Leben des Empath. Gut ist klar Favorit, und das ist für eine Lernrunde gewollt (entspricht dem TPI-Startbeutel).
+- **Böse optimal:** Imp blufft Ravenkeeper oder Soldier, die SW claimt Librarian und zeigt auf den echten Recluse. Böse kommt über das Sicherheitsnetz (SW übernimmt nach früher Imp-Hinrichtung) und über den Drunk-„Undertaker“ ins Spiel, der nach einer Fehlhinrichtung „Imp“ melden kann.
+- **Restrisiko:** Ein Drunk-Undertaker, der nach einer Fehlhinrichtung „Imp“ meldet, kann eine Einsteigerrunde in ein falsches „Wir haben gewonnen“-Gefühl stürzen. Der Tipp „plausibel halten (eine andere Townsfolk-Rolle statt eines Minions)“ deckt das ab. Der Storyteller sollte ihn wirklich befolgen.
+- **Abwechslung:** Chef + Empath + FT + Monk + SW gibt es auch in 07 und 10 (siehe `block-06-10.md`). Die Variante selbst muss deshalb nicht geändert werden. Ändern sollten sich eher 07 und 10.
 
-### tb-09-spion – Der Spion im Grimoire – **ÜBERARBEITEN**
-- **Gut hat nach Nacht 1 keine laufende Information.** Librarian, Investigator und Chef wirken nur in Nacht 1, Virgin nur einmal und der Ravenkeeper nur bei einem Nachttod. Es gibt keinen Empath, keinen Fortune Teller und keinen Undertaker. Ab Tag 2 diskutiert Gut nur noch über die drei Nacht-1-Infos von Tag 1, und die Spy- und Recluse-Registrierung kann jede davon verbiegen.
-- **Böse optimal, der Spy macht drei gute Rollen praktisch wertlos:** Er kennt den **Saint** und kann Gut gezielt auf ihn lenken. Das ist ein sauberer Sofortsieg, und der Imp kann den Saint sogar mit seinem Empath-Bluff „bestätigen“. Er kennt den **Ravenkeeper**, also tötet der Imp ihn nachts nie: Die Rolle tut nichts. Er kennt die **Virgin**, also nominiert Böse sie nie. Der Hinweis in der rationale, dass die Virgin den Spy enttarnen kann, greift deshalb nicht: Der Spy läuft nicht in diese Falle. Dazu baut Böse mit dem Grimoire perfekte Washerwoman- und Empath-Bluffs, die mit den echten Claims übereinstimmen.
-- **Gut optimal:** Am besten ist ein früher Virgin-Test durch einen Townsfolk (bestätigt zwei Spieler), dann Librarian + Investigator kreuzen. Mit der Recluse-Registrierung und dem „Spy registriert als Outsider“ bleibt aber jede Paarung doppelt deutbar. Gut findet den Dämon realistisch nur über Abstimmungsverhalten. Hinzu kommt bei jeder Hinrichtung ein ~1/7-Risiko, den Saint zu treffen, und das gezielt verstärkt durch einen allwissenden Spy.
-- **Mein Urteil: deutlich böse-lastig, nicht ausgeglichen (z=+0,05).** Die Aussage aus *Behind the Curtain #7*, der Spy sei schwächer als der Poisoner, gilt für den Normalfall. Hier trifft der Spy auf lauter Rollen, die von Unwissen bei Böse leben (Ravenkeeper, Virgin, Saint).
-- **Tauschvorschlag (geprüft mit einer temporären Kopie, die Setup-Datei bleibt unverändert):**
-  1. **Ravenkeeper → Empath** und die Bluffs auf `[washerwoman, ravenkeeper, soldier]` umstellen (Empath ist dann im Spiel). Ergebnis: z=+0,41 (leicht gut-lastig), passt ins Profil „fortgeschritten“, valide. Damit hat Gut eine laufende Infoquelle, die der Imp mit einem Kill bezahlen muss.
-  2. Zusätzlich oder alternativ **Saint → Drunk** (z. B. `drunk_as: undertaker`). Nach *Behind the Curtain #7* und `knowledge/trouble-brewing.md` funktioniert der Spy am besten mit Recluse + Drunk, und der Spy kann den Saint nicht mehr als Waffe nutzen. Mit Tausch 1 ergibt das z=+0,78, knapp über dem Profilrand, braucht also eine Begründung. Die Variante Saint → Butler liefert z=+1,14, das ist laut Heuristik zu gut-lastig für „fortgeschritten“, obwohl ich das Spiel dann als fair einschätzen würde (siehe Feedback).
-- Die Komplexität P71 ist identisch mit der Expertenvariante. Gefühlt ist die Storyteller-Last hier sogar höher (doppelte Registrierung Spy/Recluse auf drei Nacht-1-Infos plus die Virgin-Grenzfrage).
+### tb-09-spion – Der Spion im Grimoire – **ÜBERARBEITEN** (Quittierung von `P-BALANCE` nicht tragfähig)
+- **Zur Quittierung:** Die Begründung trägt nur teilweise.
+  - **Richtig:** Gut hat nur eine wiederkehrende Infoquelle (Empath), und der Spy weist den Imp in Nacht 2 auf sie hin.
+  - **Überzogen:** Der Satz, der Spy könne „jede dieser Infos verbiegen“, stimmt so nicht. Spy und Recluse verbiegen eine Info nur, wenn sie selbst darin vorkommen (Investigator-Paar, Librarian-Paar, Chef-Paare, Empath-Nachbarn). Jede Verbiegung zeigt also auf Spy oder Recluse. Gut kann das kreuzen: Bestätigt der Librarian den Recluse, ist eine Investigator-Meldung auf ihn als Registrierung erklärbar, und der Partner im Paar wird verdächtig. Das Grimoire-Wissen des Spy verbessert die Bluffs, verfälscht aber keine Info.
+  - **Zirkulär:** Die Begründung stützt sich auf das Urteil aus Runde 1, das einen Tauschvorschlag bei damals z=+1,14 betraf, nicht diese Fassung. Eine Prüfung ist keine Begründung dafür, dass die Variante fair ist. Mein Urteil aus Runde 1 („Butler-Fassung eher ausgeglichen“) nehme ich hiermit teilweise zurück: Ich halte die Variante jetzt für **leicht gut-lastig**, nicht für ausgeglichen.
+- **Gut optimal:** Librarian, Investigator, Chef und Empath geben vier Nacht-1-Infos, die bis auf Spy/Recluse-Registrierung wahr sind. Ein Townsfolk nominiert früh die Virgin und bestätigt zwei Spieler. Gut hat bei 9 Spielern vier Hinrichtungen. Böse hat kein Sicherheitsnetz (keine SW), Starpass nur auf den Spy.
+- **Böse optimal:** Der Spy nennt dem Imp den Empath (Kill in Nacht 2) und meidet die Virgin. Der Imp claimt Washerwoman mit einer aus dem Grimoire gebauten, stimmigen Info. Danach muss Böse vier Hinrichtungen lang mit Wort und Stimme überleben, ohne Gift und ohne Drunk. Der Butler gibt Böse dabei nichts.
+- **Rolle, die kaum etwas tut:** Der **Butler**. Er nimmt Gut keine Info und Böse gewinnt nichts. Er wurde nur als harmloser Ersatz für den Saint gewählt.
+- **Tauschvorschlag (geprüft an einer Kopie in /tmp):** **Butler → Drunk mit `drunk_as: fortuneteller`**: z=+0,71, P71, **im Profil, keine Warnung mehr**. Bluffs bleiben gültig (FT ist kein Bluff). Wirkung: Gut glaubt, eine zweite laufende Infoquelle zu haben, die aber falsch ist. Der Spy kennt den Drunk und kann dessen Fehlinfo stützen. Der Librarian kann den Drunk finden, das gibt Gut Gegenspiel. Das entspricht dem Hinweis aus `knowledge/trouble-brewing.md`, dass der Spy am besten mit Recluse und Drunk funktioniert. Dann entfällt die Quittierung ganz.
+  - Weniger gut: `drunk_as: undertaker` oder `washerwoman` (z=+0,90, Warnung bleibt). Virgin → Soldier oder Chef → Soldier ändern z nicht (+1,27), siehe Feedback.
+- Randnotiz zur Regelprüfung: „Praxistest 1“ existiert in `knowledge/praxistests.md`. Die aktuelle Begründung nennt ihn aber nicht mehr, Punkt (a) dort ist also erledigt.
 
-### tb-09-gift-und-gin – Gift und Gin – **OK MIT ANMERKUNGEN** (eher böse-lastig als z=−0,31)
-- **Gut optimal:** Echte Info liefern nur Chef (Nacht 1) und Fortune Teller. Der „Empath“ ist der Drunk. Bis Tag 2 hat Gut eine Chef-Zahl, höchstens zwei FT-Prüfungen und falsche Empath-Zahlen. Den Dämon findet Gut realistisch so: FT-Ergebnisse mit dem Chef kreuzen, dann einen gezielten Slayer-Schuss abgeben, oder als Rückfallplan den Mayor ins Finale mit drei Spielern bringen.
-- **Böse optimal:** Nacht 1 vergiftet der Poisoner den FT oder Chef. Ab Nacht 2 tötet der Imp den FT, und der Poisoner hält sich für den Slayer bereit. Mayor und Soldier verschwenden Imp-Kills nur, solange Böse sie nicht kennt. Ein Poisoner auf den Soldier plus Kill löst das. Die gefährlichste Waffe für Böse sitzt aber auf der guten Seite: Der **Drunk-Empath** ist die Infoquelle, der Gut am meisten vertraut, und seine Zahlen legt der Storyteller fest. Er kann Gut damit direkt auf den Saint lenken. Das widerspricht dem eigenen Tipp, den Druck auf den Saint nicht künstlich zu erhöhen. Der Storyteller braucht hier eine klare Leitlinie, z. B. „Drunk-Empath-Zahlen nie so wählen, dass sie allein den Saint belasten“.
-- **Rolle, die kaum etwas tut:** Der Soldier ist in einem informationsarmen Beutel vor allem ein Kill-Schwamm. Wertvoll wäre er nur, wenn er sich outen dürfte, aber das lädt den Poisoner ein. Gut fehlt hier Information, nicht Schutz.
-- **Tauschvorschlag:** **Soldier → Undertaker**, Soldier wandert in die `alternatives` der Bluffs. Gut bekommt eine zweite laufende Infoquelle, die eine Saint-Hinrichtung zwar nicht verhindert, aber den Drunk-Empath und Fehlschüsse aufdeckt. Die Heuristik ändert sich dadurch **nicht** (z bleibt −0,31, siehe Feedback), mein Urteil verschiebt sich von „eher böse“ zu „ausgeglichen“.
-- Spielgefühl: Die Variante unterscheidet sich klar von den anderen beiden (Gift plus Siegbedingungen statt reiner Infojagd). Das ist gut so.
-
-### Abwechslung
-- Die Varianten fühlen sich spürbar unterschiedlich an (Nacht-Info / Grimoire-Bluff / Gift + Endspiel). Gemeinsam haben sie: FT und Drunk (V1/V3), Recluse (V1/V2), Saint und Chef (V2/V3). Der Imp ist in TB unvermeidlich. Bei zwei der drei Varianten den Saint zu nutzen, ist für 9 Spieler viel Sofortniederlagen-Risiko.
-- Benachbarte Spielerzahlen (08/10) gibt es noch nicht, ein Vergleich über Spielerzahlen hinweg ist also nicht möglich. Bei 10 Spielern (0 Basis-Outsider) sollte der Designer nicht wieder Empath + FT + Recluse/Drunk + SW wählen.
+### tb-09-gift-und-gin – Gift und Gin – **OK MIT ANMERKUNGEN**
+- Runde-1-Vorschlag umgesetzt (Soldier → Undertaker), dazu eine Storyteller-Leitlinie für den Drunk-Empath. Damit hat Gut jetzt zwei echte laufende Quellen (FT, Undertaker), und der Drunk-Empath wird über den Undertaker aufdeckbar. Mein Urteil verschiebt sich von „eher böse“ auf **ausgeglichen** (z=−0,39 plausibel).
+- **Gut optimal:** Chef + FT kreuzen, Undertaker prüft Hinrichtungen, Slayer schießt auf ein bestätigtes FT-„Ja“. Rückfallplan: Mayor-Finale.
+- **Böse optimal:** Poisoner hält ab Nacht 2 den mutmaßlichen Slayer oder FT vergiftet, Imp tötet den FT. Siegpfad über den Saint: eine vergiftete Info oder der Drunk-Empath lenkt Gut auf ihn.
+- **Abwechslung:** Saint + Slayer + Poisoner + Chef überschneidet sich stark mit `tb-08-heilig-und-vergiftet`. Ich schlage vor, das in 08 aufzulösen (dort Slayer → Virgin), nicht hier.
+- Mayor steht hier wie in allen fünf Experten-Varianten des Blocks (siehe `block-06-10.md`). Mayor → Soldier würde z nicht ändern, aber P30 ergeben und damit für „experte“ unzulässig werden. Das ist ein Artefakt der Komplexitätsgewichte.
 
 ### Feedback zur Heuristik
-1. **Keine Interaktion Spy × „Wissen über gute Rollen“.** Der Spy entwertet Rollen, deren Stärke auf Unwissen von Böse beruht: Ravenkeeper (wird nie nachts getötet), Virgin (wird nie von Böse nominiert) und vor allem den Saint (wird gezielt hingerichtet). Vorschlag für einen Lint `tb-spy-saint` (hint, shift ≈ −1,5) und evtl. `tb-spy-ravenkeeper` (shift ≈ −0,5). Der bestehende Lint `tb-spy-no-misdirect` geht nur in die Gegenrichtung.
-2. **`tb-low-info` zählt Virgin und Ravenkeeper als volle Info.** Variante 2 hat formal 5 Inforollen, aber 0 mit wiederholter Info. Vorschlag: einen zweiten Lint `tb-no-repeating-info` (warning, wenn keine von empath/fortuneteller/undertaker im Spiel ist).
-3. **Additive Gewichte ohne abnehmenden Grenznutzen:** Soldier (protection 1 + utility 1) und Undertaker (info 2) sind gleich viel wert. In einem infoarmen Beutel ist eine weitere Inforolle aber deutlich mehr wert als ein weiterer Schutz. Denkbar wäre ein Bonus oder Malus nach der Zahl laufender Inforollen.
-4. **Butler gegen Saint:** Saint −3 gegen Butler −1 macht den Butler-Tausch in Variante 2 rechnerisch zu gut-lastig (+1,14). Nach meiner Einschätzung wäre Spy + Butler + Recluse mit nur einer laufenden Inforolle eher ausgeglichen. Das Risiko des Saint sollte vielleicht nach Infodichte skaliert werden: Mit wenig Info wird zufälliger hingerichtet, und der Saint ist gefährlicher.
-5. Der Drunk wird nur als `misinfo` von Böse gezählt. Wie stark er wirkt, hängt aber von seiner Scheinrolle ab (Drunk-Empath ≫ Drunk-Chef). Vorschlag: den misinfo-Wert des Drunk von der Gewichtung von `drunk_as` abhängig machen (z. B. `misinfo = info(drunk_as)`).
+1. **Registrierung ist keine allgemeine Fehlinformation.** Spy und Recluse verfälschen nur Infos über sich selbst. Die Heuristik kann das nicht abbilden, aber Begründungen sollten es nicht als „verbiegt jede Info“ formulieren.
+2. **Grobe Stufen:** Bei 9 Spielern ändern viele inhaltlich verschiedene Tausche z gar nicht (Virgin/Chef → Soldier: jeweils +1,27). Ob die z-Grenze getroffen wird, hängt damit fast nur an der Wahl Outsider/Minion. Das ist ein Hinweis, dass Info-Rollen untereinander zu gleich gewichtet sind.
+3. **Butler `risk 1`** ist bei 9+ Spielern eher zu hoch: Er schadet Gut kaum, nützt aber auch niemandem. Fairer wäre risk 0,5 und dafür ein „tote Rolle“-Hinweis.
 
 ## Regelprüfung (Runde 2)
 
@@ -109,3 +104,40 @@ Basisverteilung für 9 Spieler laut `data/rules/player-counts.yaml`: 5 Townsfolk
 ### Vorschlag für regeldetails.md
 - **Imp-Starpass hat keine Spielerzahl-Bedingung:** Tötet sich der Imp selbst, wird immer ein lebender Minion zum Imp, auch bei weniger als 5 Lebenden. Die 5-Spieler-Grenze gilt nur für die Fähigkeit der Scarlet Woman (Dämon stirbt auf anderem Weg, z. B. durch Hinrichtung oder Slayer). Der bestehende Punkt „(bei Scarlet Woman und ≥5 Lebenden sie)“ betrifft nur die Frage, welcher Minion es wird, wenn es mehrere gibt. Er wird leicht als allgemeine Bedingung missverstanden und sollte so präzisiert werden. [Imp](https://wiki.bloodontheclocktower.com/Imp)
 - **Storyteller-Hinweise nur zu Rollen im Spiel:** Registrierungshinweise (Recluse/Spy) sollten nur Rollen nennen, die tatsächlich im Spiel sind, nicht Bluff-Rollen.
+
+## Regelprüfung (Runde 3)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit 2f7b9a5. Quellen: offizielles Wiki, Seiten Imp, Scarlet_Woman, Recluse, Spy, Virgin, Butler, Investigator, Librarian, Undertaker, Drunk, Mayor, Slayer, Saint, Monk, Soldier, Poisoner, Fortune_Teller, Empath, Chef.
+
+`validate -v`: 0 Fehler. 1 Warnung `P-BALANCE` (tb-09-spion, z=+1,27), quittiert. 1 Hinweis `tb-drunk-poisoner` (tb-09-gift-und-gin). Verteilung unverändert 5/2/1/1 je Variante, kein Modifikator, 0 Traveller.
+
+### tb-09-einsteiger
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Korrektur Runde 2: Starpass ohne Spielerzahl-Bedingung | umgesetzt („unabhängig von der Zahl der Lebenden“) | Wiki Imp |
+| Korrektur Runde 2: Recluse-Hinweis ohne Ravenkeeper | umgesetzt (Empath, FT, Chef, alle im Spiel) | Wiki Recluse |
+| Bluffs librarian, ravenkeeper, soldier (+ investigator) | nicht im Spiel, nicht `drunk_as` (undertaker): korrekt | Wiki Drunk |
+| rationale Drunk-Undertaker nach jeder Hinrichtung, Info darf falsch sein | korrekt | Wiki Undertaker, Drunk |
+| first_night | unverändert korrekt | nightorder |
+| acknowledged_lints `[]` | korrekt | validate |
+
+**Urteil: BESTANDEN.**
+
+### tb-09-spion
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Inhalt (Rollen, Bluffs, Nacht 1, watch_out) | unverändert gegenüber Runde 2, weiterhin korrekt | Wiki Spy, Virgin, Butler, Recluse |
+| acknowledged_lints `P-BALANCE` | Die Anmerkungen aus Runde 2 sind umgesetzt: kein „Praxistest 1“ und keine „Startinfos“ mehr. Die Berufung auf die Balance-Kritik Runde 1 (Feedback 4: Spy + Butler + Recluse „eher ausgeglichen“) ist zutreffend. Dass die Bestätigung noch aussteht, wird offen gesagt. Die Begründung ist ehrlich. | Abschnitt Balance-Kritik |
+
+**Urteil: BESTANDEN.** (Die inhaltliche Bestätigung der Fairness ist Sache der Balance-Kritik.)
+
+### tb-09-gift-und-gin
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Inhalt | unverändert gegenüber Runde 2, weiterhin korrekt | Wiki Slayer, Saint, Poisoner, Mayor, Undertaker, Virgin |
+| acknowledged_lints `[]` | korrekt (`tb-drunk-poisoner` ist ein Hinweis, in der rationale offen benannt) | validate |
+
+**Urteil: BESTANDEN.**

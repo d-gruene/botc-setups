@@ -42,14 +42,14 @@ variants:
   - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-6-the-teensyville-fair
   - https://wiki.bloodontheclocktower.com/Setup
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
-  metrics: {balance_z: 1.27, complexity_pct: 10}
+  metrics: {balance_z: 1.25, complexity_pct: 7}
 - id: tb-06-heiliger-giftmischer
-  title: Gift neben dem Heiligen
+  title: Gift und Zwielicht
   difficulty: fortgeschritten
   status: entwurf
   characters:
     townsfolk: [investigator, empath, undertaker]
-    outsiders: [saint]
+    outsiders: [recluse]
     minions: [poisoner]
     demon: imp
   travellers: {count: 0}
@@ -60,8 +60,9 @@ variants:
       könnte).'
   rationale: |-
     Investigator, Empath und Undertaker geben Gut Informationen aus drei Richtungen, aber der Poisoner kann jede
-    davon verfälschen – und mit dem Saint im Spiel ist jede Hinrichtung riskant. Bei nur drei Townsfolk muss Gut
-    früh entscheiden, wem es glaubt. Spannend für Gruppen, die TB kennen und kleine, schnelle Partien mögen.
+    davon verfälschen – und der Recluse kann als böse, Minion oder Dämon registrieren. Bei nur drei Townsfolk muss Gut
+    früh entscheiden, wem es glaubt. (Überarbeitet: Saint durch Recluse ersetzt – bei 6 Spielern
+    entscheidet eine Saint-Hinrichtung sonst zu leicht das Spiel.) Spannend für Gruppen, die TB kennen und kleine, schnelle Partien mögen.
   storyteller_notes:
     first_night:
     - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
@@ -69,21 +70,22 @@ variants:
     - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
     watch_out:
     - 'Teensyville: keine Minion-/Dämon-Info; der Poisoner weiß nicht, wer der Imp ist.'
-    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
     - Der Investigator zeigt bei nur einem Minion – sofern er nicht vergiftet ist – zwangsläufig den Poisoner (plus
       einen anderen Spieler).
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    - Der Recluse kann für Investigator, Empath und Undertaker als böse bzw. Minion/Dämon registrieren – auch nach
+      seinem Tod.
     tips:
-    - Den Poisoner nicht zu offensichtlich auf den Investigator lenken lassen – seine Info ist die stärkste in dieser
-      Runde.
+    - Die Investigator-Info ist hier die stärkste – wird der Investigator vergiftet, eine glaubwürdige falsche Info
+      wählen.
     - Bei 6 Spielern reichen oft zwei Hinrichtungen bis zum Finale; daran erinnern, dass auch keine Hinrichtung
       eine Option ist.
   acknowledged_lints: []
   sources:
-  - https://wiki.bloodontheclocktower.com/Saint
   - https://wiki.bloodontheclocktower.com/Poisoner
   - https://wiki.bloodontheclocktower.com/Setup
-  metrics: {balance_z: 0.2, complexity_pct: 49}
+  - https://wiki.bloodontheclocktower.com/Recluse
+  metrics: {balance_z: 0.61, complexity_pct: 78}
 - id: tb-06-spion-und-buergermeister
   title: Spion gegen Bürgermeister
   difficulty: experte
@@ -101,8 +103,9 @@ variants:
       Gute Wahl für den Imp: Washerwoman oder Ravenkeeper.'
   rationale: |-
     Wenig Information, viel Psychologie: Nur der Fortune Teller sammelt laufend Infos, die Virgin kann einen
-    Townsfolk bestätigen, der Mayor eröffnet ein Endspiel ohne Hinrichtung. Der Spy kennt alles und kann als gut
-    registrieren, der Recluse als böse – beides verbiegt den Fortune Teller. Für erfahrene Spieler, die mit
+    Townsfolk bestätigen, der Mayor eröffnet ein Endspiel ohne Hinrichtung. Der Spy kennt das Grimoire samt Red Herring
+    und kann für die Virgin als Townsfolk registrieren; der Recluse kann für den Fortune Teller als Dämon
+    registrieren und so ein falsches Ja erzeugen. Für erfahrene Spieler, die mit
     wenigen Fakten bluffen und lesen wollen.
   storyteller_notes:
     first_night:
@@ -119,10 +122,12 @@ variants:
     - Die Red-Herring-Wahl des Fortune Tellers ist hier entscheidend; nicht auf den Mayor legen, sonst wird er früh
       verdächtigt.
     - Recluse-Registrierungen sparsam einsetzen – mit nur einem Infospieler wiegt jede Täuschung doppelt.
+    - Mayor-Umleitungen nach festen Grundsätzen einsetzen (z. B. nur, wenn das Spiel sonst entschieden wäre) – nicht
+      nach Laune.
   acknowledged_lints: []
   sources:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Mayor
   - https://wiki.bloodontheclocktower.com/Virgin
   - https://wiki.bloodontheclocktower.com/Recluse
-  metrics: {balance_z: 0.91, complexity_pct: 99}
+  metrics: {balance_z: 0.93, complexity_pct: 98}
