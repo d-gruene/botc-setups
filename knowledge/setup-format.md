@@ -1,6 +1,6 @@
 # Setup-Dateiformat
 
-Datei: `setups/<skript-id>/<NN>-spieler.yaml` (NN zweistellig), 2–3 Varianten.
+Datei: `setups/<skript-id>/<NN>-spieler.yaml` (NN zweistellig), 2–6 Varianten (Standard 3).
 
 ```yaml
 script: trouble-brewing
