@@ -1,0 +1,128 @@
+# Erzeugt mit dem Setup-Workflow (siehe CLAUDE.md). Kanonisch formatiert via `python -m botc fmt`.
+script: trouble-brewing
+players: 6
+variants:
+- id: tb-06-einsteiger
+  title: Kleine Runde, klare Signale
+  difficulty: einsteiger
+  status: entwurf
+  characters:
+    townsfolk: [washerwoman, empath, monk]
+    outsiders: [butler]
+    minions: [scarletwoman]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: []
+    notes: Unter 7 Spielern bekommt der Dämon offiziell keine Bluffs, und Minion und Dämon kennen sich nicht. Der
+      Imp sollte selbst eine Rolle wählen, die schwer zu widerlegen ist – etwa Ravenkeeper oder Soldier. Der Butler
+      ist als Bluff ungünstig, weil er im Spiel ist.
+  rationale: |-
+    In der Teensyville-Größe zählt jede Rolle. Washerwoman und Empath geben ab Nacht 1 harte Infos, der Monk
+    schützt ab Nacht 2 – so hat Gut eine faire Chance, ohne dass das Spiel nach einer Fehlhinrichtung vorbei ist.
+    Der Butler ist ein harmloser Outsider, an dem Neulinge die Stimmregeln lernen. Die Scarlet Woman fängt einen
+    früh enttarnten Imp auf: Bei 6 Spielern greift sie, solange vor dem Tod des Imp noch mindestens fünf leben,
+    also typischerweise am ersten Tag.
+  storyteller_notes:
+    first_night:
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
+    watch_out:
+    - 'Teensyville: keine Minion-/Dämon-Info. Scarlet Woman und Imp wissen nicht voneinander.'
+    - Die Scarlet Woman wird zum Imp, wenn unmittelbar vor dem Tod des Imp mindestens fünf Spieler leben – ab dem
+      zweiten Tag meist nicht mehr.
+    - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
+    - Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.
+    tips:
+    - Mit 6 Spielern ist das Spiel kurz – Tag 1 ruhig erklären und die Nominierungsregeln vorher wiederholen.
+    - Der Empath sitzt neben höchstens zwei Spielern; eine 0 oder 2 ist in so kleinen Runden sehr aussagekräftig.
+  acknowledged_lints: []
+  sources:
+  - https://bloodontheclocktower.com/blogs/news/behind-the-curtain-6-the-teensyville-fair
+  - https://wiki.bloodontheclocktower.com/Setup
+  - https://wiki.bloodontheclocktower.com/Scarlet_Woman
+  metrics: {balance_z: 1.27, complexity_pct: 10}
+- id: tb-06-heiliger-giftmischer
+  title: Gift neben dem Heiligen
+  difficulty: fortgeschritten
+  status: entwurf
+  characters:
+    townsfolk: [investigator, empath, undertaker]
+    outsiders: [saint]
+    minions: [poisoner]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: []
+    notes: 'Unter 7 Spielern bekommt der Dämon offiziell keine Bluffs, und Minion und Dämon kennen sich nicht. Gute
+      eigene Wahl für den Imp: Washerwoman oder Chef (Nacht-1-Infos, die der Poisoner glaubhaft verfälscht haben
+      könnte).'
+  rationale: |-
+    Investigator, Empath und Undertaker geben Gut Informationen aus drei Richtungen, aber der Poisoner kann jede
+    davon verfälschen – und mit dem Saint im Spiel ist jede Hinrichtung riskant. Bei nur drei Townsfolk muss Gut
+    früh entscheiden, wem es glaubt. Spannend für Gruppen, die TB kennen und kleine, schnelle Partien mögen.
+  storyteller_notes:
+    first_night:
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    watch_out:
+    - 'Teensyville: keine Minion-/Dämon-Info; der Poisoner weiß nicht, wer der Imp ist.'
+    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Der Investigator zeigt bei nur einem Minion – sofern er nicht vergiftet ist – zwangsläufig den Poisoner (plus
+      einen anderen Spieler).
+    - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
+    tips:
+    - Den Poisoner nicht zu offensichtlich auf den Investigator lenken lassen – seine Info ist die stärkste in dieser
+      Runde.
+    - Bei 6 Spielern reichen oft zwei Hinrichtungen bis zum Finale; daran erinnern, dass auch keine Hinrichtung
+      eine Option ist.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Saint
+  - https://wiki.bloodontheclocktower.com/Poisoner
+  - https://wiki.bloodontheclocktower.com/Setup
+  metrics: {balance_z: 0.2, complexity_pct: 49}
+- id: tb-06-spion-und-buergermeister
+  title: Spion gegen Bürgermeister
+  difficulty: experte
+  status: entwurf
+  characters:
+    townsfolk: [fortuneteller, virgin, mayor]
+    outsiders: [recluse]
+    minions: [spy]
+    demon: imp
+  travellers: {count: 0}
+  bluffs:
+    recommended: []
+    notes: 'Unter 7 Spielern bekommt der Dämon offiziell keine Bluffs, und Minion und Dämon kennen sich nicht. Der
+      Spy sieht ab Nacht 1 das Grimoire und weiß dadurch, wer der Imp ist; er kann ihm tagsüber Hinweise geben.
+      Gute Wahl für den Imp: Washerwoman oder Ravenkeeper.'
+  rationale: |-
+    Wenig Information, viel Psychologie: Nur der Fortune Teller sammelt laufend Infos, die Virgin kann einen
+    Townsfolk bestätigen, der Mayor eröffnet ein Endspiel ohne Hinrichtung. Der Spy kennt alles und kann als gut
+    registrieren, der Recluse als böse – beides verbiegt den Fortune Teller. Für erfahrene Spieler, die mit
+    wenigen Fakten bluffen und lesen wollen.
+  storyteller_notes:
+    first_night:
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
+    - Spy - das Grimoire zeigen.
+    watch_out:
+    - 'Teensyville: keine Minion-/Dämon-Info; der Spy erkennt den Imp erst im Grimoire.'
+    - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren und wird dann hingerichtet.
+    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
+    - Leben nur drei Spieler und gibt es keine Hinrichtung, gewinnt Gut durch den Mayor – bei 6 Spielern schnell
+      erreicht.
+    tips:
+    - Die Red-Herring-Wahl des Fortune Tellers ist hier entscheidend; nicht auf den Mayor legen, sonst wird er früh
+      verdächtigt.
+    - Recluse-Registrierungen sparsam einsetzen – mit nur einem Infospieler wiegt jede Täuschung doppelt.
+  acknowledged_lints: []
+  sources:
+  - https://wiki.bloodontheclocktower.com/Spy
+  - https://wiki.bloodontheclocktower.com/Mayor
+  - https://wiki.bloodontheclocktower.com/Virgin
+  - https://wiki.bloodontheclocktower.com/Recluse
+  metrics: {balance_z: 0.91, complexity_pct: 99}
