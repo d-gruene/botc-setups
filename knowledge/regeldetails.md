@@ -75,7 +75,8 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
 - **Assassin gegen Goon:** Der Goon stirbt und wird böse; ist der Assassin betrunken, stirbt der Goon nicht,
   wird aber trotzdem böse.
 - **Lunatic in Nacht 1:** Hält er sich für einen Dämon ohne Nacht-1-Aktion (Zombuul, Po, Shabaloth), wählt er
-  kein Ziel.
+  kein Ziel. Hält er sich für den Pukka, wählt er schon in Nacht 1 ein Ziel (ohne Wirkung), und der echte Dämon
+  bekommt dieses Ziel in der Dämon-Info gezeigt.
 - **Goon:** Der erste Spieler, der ihn nachts mit seiner Fähigkeit wählt, ist bis zur Abenddämmerung betrunken;
   der Goon übernimmt dessen Gesinnung (wechselt also nur bei abweichender Gesinnung).
   [Goon](https://wiki.bloodontheclocktower.com/Goon)

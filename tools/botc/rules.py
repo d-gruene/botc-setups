@@ -212,13 +212,19 @@ def night1_skeleton(script: Script, s: Setup) -> list[str]:
     if s.players >= 7:
         steps += [(5, "Minion-Info - Minions erfahren, wer der Dämon ist (und einander)."),
                   (9, "Dämon-Info - Dämon erfährt seine Minions und drei Bluffs."
-                      + (" Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token zeigen und auf den Lunatic deuten." if "lunatic" in s.in_play else ""))]
+                      + (" Ist ein Lunatic im Spiel: dem Dämon den Lunatic-Token zeigen und auf den Lunatic deuten."
+                         + (" Danach auf den vom Lunatic gewählten Spieler deuten."
+                            if s.lunatic_as in script.roles and script.roles[s.lunatic_as].night_first else "")
+                         if "lunatic" in s.in_play else ""))]
     for rid in s.in_play:
         r = script.roles[rid]
         if rid == "drunk" and s.drunk_as in script.roles:
             f = script.roles[s.drunk_as]
             if f.night_first:
                 steps.append((f.night_first, f"Drunk - glaubt, {f.name} zu sein; wie {f.name} wecken, Info darf falsch sein."))
+        elif rid == "lunatic" and s.lunatic_as in script.roles and script.roles[s.lunatic_as].night_first:
+            fake = script.roles[s.lunatic_as]
+            steps.append((r.night_first, r.night1_text + f" Als Schein-{fake.name} einen Spieler wählen lassen und markieren (keine Wirkung)."))
         elif r.night_first:
             steps.append((r.night_first, r.night1_text or f"{r.name} - "))
     return [t for _, t in sorted(steps)]
