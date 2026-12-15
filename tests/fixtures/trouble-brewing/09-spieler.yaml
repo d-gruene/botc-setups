@@ -19,9 +19,13 @@ variants:
   rationale: Referenz-Setup nach Ben Burns (TPI), dient als Test für die Validierung.
   storyteller_notes:
     first_night:
-    - Minion-Info - Testdaten
-    - Dämon-Info - Testdaten
-    - Washerwoman - Testdaten
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Drunk - glaubt, Chef zu sein; wie Chef wecken, Info darf falsch sein.
+    - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
+    - Fortune Teller - Red Herring (ein guter Spieler) festlegen, dann zwei Spieler wählen lassen; Ja, wenn einer
+      davon der Dämon oder der Red Herring ist.
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
@@ -42,9 +46,12 @@ variants:
   rationale: Zweite Variante für den Abstandstest.
   storyteller_notes:
     first_night:
-    - Minion-Info - Testdaten
-    - Dämon-Info - Testdaten
-    - Poisoner - Testdaten
+    - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
+    - Dämon-Info - Dämon erfährt seine Minions und drei Bluffs.
+    - Poisoner - Ziel wählen lassen und als vergiftet markieren (bis zur nächsten Abenddämmerung).
+    - Washerwoman - zwei Spieler und eine Townsfolk-Rolle zeigen, die einer von beiden hat.
+    - Investigator - zwei Spieler und eine Minion-Rolle zeigen, die einer von beiden hat.
+    - Butler - einen Meister (anderer Spieler) wählen lassen.
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
