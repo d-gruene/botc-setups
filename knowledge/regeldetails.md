@@ -23,8 +23,11 @@ jedem Entwurf; der `regel-pruefer` ergänzt sie, wenn er einen neuen typischen F
   [Wiki](https://wiki.bloodontheclocktower.com/Slayer)
 - **Undertaker:** wacht nur in Nächten auf, vor denen jemand **hingerichtet** wurde – nicht jede Nacht.
   [Wiki](https://wiki.bloodontheclocktower.com/Undertaker)
-- **Monk:** kann sich nicht selbst schützen, wacht ab Nacht 2. **Imp:** tötet ab Nacht 2; tötet er sich
-  selbst, wird ein Minion zum Imp (bei Scarlet Woman und ≥5 Lebenden sie).
+- **Monk:** kann sich nicht selbst schützen, wacht ab Nacht 2.
+- **Imp-Starpass:** Tötet sich der Imp selbst, wird ein lebender Minion zum Imp – **ohne** Bedingung an die
+  Zahl der Lebenden. Nur wenn mehrere Minions leben, greift die Scarlet Woman bei ≥5 Lebenden zuerst.
+  [Imp](https://wiki.bloodontheclocktower.com/Imp)
+- Registrierungshinweise (Recluse/Spy) nur für Rollen nennen, die tatsächlich im Spiel sind.
 - **Saint:** Ein vergifteter Saint verliert bei Hinrichtung **nicht** für Gut.
 - **Nacht 1 (TB):** Minion-Info → Dämon-Info → Poisoner → Washerwoman → Librarian → Investigator →
   Chef → Empath → Fortune Teller → Butler → Spy. Gerüst immer mit `python -m botc nightorder` erzeugen.

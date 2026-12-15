@@ -193,6 +193,11 @@ def check_first_night(script: Script, s: Setup) -> list[Issue]:
         if pos < last:
             issues.append(Issue("error", "E-NIGHT1-ORDER", f"'{name}' muss in Nacht 1 vor '{last_name}' kommen"))
         last, last_name = pos, name
+    named = {night1_position(script, s, str(i))[1] for i in items if night1_position(script, s, str(i))}
+    for line in night1_skeleton(script, s):
+        key = night1_position(script, s, line)[1]
+        if key not in named and key not in NIGHT1_STEPS:
+            issues.append(Issue("error", "E-NIGHT1-MISSING", f"'{key}' wacht in Nacht 1 auf, fehlt aber in first_night"))
     if s.players < 7 and any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):
         issues.append(Issue("error", "E-NIGHT1-INFO", "Unter 7 Spielern gibt es keine Minion-/Dämon-Info"))
     if s.players >= 7 and not any(night1_position(script, s, str(i)) and night1_position(script, s, str(i))[1] in NIGHT1_STEPS for i in items):

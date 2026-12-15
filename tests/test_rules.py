@@ -193,3 +193,11 @@ def test_no_bluffs_and_no_evil_info_below_seven():
     assert "E-BLUFFS" in errors(TB, s)
     s.storyteller_notes["first_night"] = ["Minion-Info - x", "Washerwoman - x"]
     assert "E-NIGHT1-INFO" in [i.code for i in check_first_night(TB, s)]
+
+
+def test_night1_requires_all_waking_roles():
+    s = mk(TB, 8, ["librarian", "empath", "undertaker", "soldier", "mayor"], ["drunk"], ["spy"], "imp", drunk_as="investigator")
+    s.storyteller_notes["first_night"] = ["Minion-Info - x", "Dämon-Info - x", "Librarian - x", "Empath - x", "Spy - x"]
+    assert "E-NIGHT1-MISSING" in [i.code for i in check_first_night(TB, s)]
+    s.storyteller_notes["first_night"] = night1_skeleton(TB, s)
+    assert check_first_night(TB, s) == []

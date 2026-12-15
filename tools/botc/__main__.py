@@ -24,7 +24,7 @@ from .validate import all_setup_files, load_file, validate_file
 
 
 def cmd_validate(args) -> int:
-    errors = warnings = 0
+    errors = warnings = acked = 0
     for path in all_setup_files(args.paths):
         for key, issues in validate_file(path).items():
             shown = [i for i in issues if args.verbose or i.level != "hint"]
@@ -35,7 +35,8 @@ def cmd_validate(args) -> int:
                 print("   ", i)
             errors += sum(i.level == "error" for i in issues)
             warnings += sum(i.level == "warning" for i in issues)
-    print(f"\n{errors} Fehler, {warnings} quittierungspflichtige Warnungen")
+            acked += sum(i.level == "warning" for i in issues) - sum(i.code == "E-UNACKNOWLEDGED" for i in issues)
+    print(f"\n{errors} Fehler, {warnings} Warnungen (davon {acked} begründet quittiert)")
     return 1 if errors else 0
 
 
