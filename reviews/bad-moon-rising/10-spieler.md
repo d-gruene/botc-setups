@@ -107,3 +107,20 @@ einen bösen – vor dem Hinrichtungstod.“ [Devil's Advocate](https://wiki.blo
 | Verteilung | Basis 7/0/2/1, Godfather +1 → 6/1/2/1 ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
 | Chambermaid neu | Nacht 1 nach Grandmother ✓, watch_out korrekt ✓; Innkeeper-Reste (watch_out, tips, rationale) entfernt ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
 | Bluffs neu | innkeeper, gambler, fool + exorcist – gut, nicht im Spiel ✓ (Pukka → Fool zulässig) | – |
+
+## Regelprüfung (Runde 3)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (unverändert begründet quittiert); Diff `git show HEAD -- setups/`.
+
+### bmr-10-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Rationale Devil's Advocate | behoben: „bewahrt einen gewählten Spieler – meist einen bösen – vor dem Hinrichtungstod“ ✓ | [Devil's Advocate](https://wiki.bloodontheclocktower.com/Devil%27s_Advocate) |
+
+Stilistisch (kein Regelfehler): Nach dem Semikolon steht „Der Devil's Advocate“ großgeschrieben („… schlägt dann dreifach zu; Der Devil's …“). Besser einen Punkt setzen. Den Zeilenumbruch nach „(Überarbeitet:“ entfernt `botc fmt`.
+
+### Beifund bmr-10-paten-und-patienten – BESTANDEN MIT ANMERKUNGEN
+
+Ebenfalls in diesem Commit geändert: „Godfather: … überlebt der Outsider (z. B. durch den Devil's Advocate), nicht.“ Der Devil's Advocate ist hier **nicht im Spiel** (Minions: Godfather, Mastermind). Laut `regeldetails.md` dürfen Schutzbeispiele nur Rollen nennen, die im Spiel sind. Im Spiel kann nur die Tea Lady einen hingerichteten Tinker retten, und das nur, wenn beide lebenden Nachbarn gut sind ([Tea Lady](https://wiki.bloodontheclocktower.com/Tea_Lady), [Godfather](https://wiki.bloodontheclocktower.com/Godfather)).
+**Korrektur:** „(z. B. durch den Devil's Advocate)“ → „(z. B. durch die Tea Lady)“.

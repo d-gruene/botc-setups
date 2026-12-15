@@ -5,7 +5,7 @@ variants:
 - id: bmr-06-einsteiger
   title: Kleine Runde, langsamer Tod
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [chambermaid, grandmother, professor]
     outsiders: [tinker]
@@ -52,7 +52,7 @@ variants:
 - id: bmr-06-giftiger-tee
   title: Giftiger Tee
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, tealady]
     outsiders: [moonchild]

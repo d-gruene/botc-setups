@@ -5,7 +5,7 @@ variants:
 - id: bmr-09-einsteiger
   title: Untote Zeiten
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, gambler, courtier]
     outsiders: [tinker, goon]
@@ -55,7 +55,7 @@ variants:
 - id: bmr-09-doppelgaenger
   title: Doppelgänger
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [innkeeper, chambermaid, gambler, courtier, professor]
     outsiders: [moonchild, lunatic]
@@ -104,7 +104,7 @@ variants:
 - id: bmr-09-blutbad
   title: Blutbad
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [innkeeper, gossip, courtier, minstrel, fool]
     outsiders: [goon, lunatic]

@@ -140,3 +140,18 @@ in Nacht 1 handelt (bmr: pukka).
 - **Lunatic mit Nacht-1-Dämon:** Hält sich der Lunatic für einen Dämon, der in Nacht 1 handelt (Pukka), wählt er in Nacht 1
   wie dieser ein Ziel (ohne Wirkung); der echte Dämon bekommt dieses Ziel in Nacht 1 gezeigt. Bei Zombuul, Shabaloth und Po
   entfällt das. [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Pukka](https://wiki.bloodontheclocktower.com/Pukka)
+
+## Regelprüfung (Runde 3)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert, unverändert); Diff `git show HEAD -- setups/`. Nur die Korrektur in bmr-09-blutbad nachgeprüft, die anderen Varianten sind in diesem Commit nur in Zombuul-Text und Metriken geändert.
+
+### bmr-09-blutbad – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Lunatic, Nacht 1 (`lunatic_as: pukka`) | behoben: „Als Schein-Pukka einen Spieler wählen lassen und markieren (keine Wirkung).“ ✓ Der Lunatic handelt wie der Dämon, für den er sich hält; der Pukka handelt schon in Nacht 1 | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Pukka](https://wiki.bloodontheclocktower.com/Pukka) |
+| Dämon-Info | behoben: Lunatic-Token, Lunatic-Spieler, „danach auf den vom Lunatic gewählten Spieler deuten“ ✓ | Lunatic |
+| Reihenfolge | Minion-Info → Lunatic → Dämon-Info → Courtier → Devil's Advocate, identisch mit `botc nightorder` ✓ | – |
+| Zombuul-Text (Diff) | betrifft nur bmr-09-einsteiger, Formulierung „nur ein tatsächlicher Tod zählt“ korrekt ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+
+Hinweis zur Quellenlage: Die Wiki-Seite des Lunatic beschreibt für Nacht 1 nur Minions und Bluffs und erwähnt den Pukka nicht. Die Nacht-1-Wahl folgt aus „wie der Dämon handeln, für den er sich hält“ zusammen mit der Nacht-1-Fähigkeit des Pukka. Das steht so auch in `knowledge/regeldetails.md`. Die Ableitung ist schlüssig, aber nicht wörtlich belegt.

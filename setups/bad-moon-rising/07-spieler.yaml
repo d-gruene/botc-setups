@@ -5,7 +5,7 @@ variants:
 - id: bmr-07-einsteiger
   title: Der Hof des Narren
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, courtier, minstrel, fool]
     outsiders: []
@@ -52,7 +52,7 @@ variants:
 - id: bmr-07-patenonkel
   title: Der Pate und das Kesselflickerkind
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [sailor, chambermaid, courtier, tealady]
     outsiders: [tinker]
@@ -81,7 +81,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 4 Townsfolk, 1 Outsider, 1 Minion, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - Wählt der Po niemanden, wählt er in der nächsten Nacht drei Spieler.
     - 'Sailor: Er oder sein Ziel ist bis zur Abenddämmerung betrunken; nüchtern kann der Sailor nicht sterben.'
     - 'Tea Lady: Sind beide lebenden Nachbarn gut, können diese nicht sterben.'
@@ -98,7 +98,7 @@ variants:
 - id: bmr-07-puppenspieler
   title: Der Puppenspieler
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [exorcist, innkeeper, gambler, gossip, professor]
     outsiders: []

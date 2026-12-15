@@ -5,7 +5,7 @@ variants:
 - id: bmr-08-almanach
   title: Das Almanach-Setup
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, chambermaid, gambler, gossip]
     outsiders: [tinker, moonchild]
@@ -33,7 +33,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 4 Townsfolk, 2 Outsider, 1 Minion, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - 'Der Zombuul tötet nur in Nächten nach einem Tag ohne Tod (nur ein tatsächlicher Tod zählt – überlebt ein
       Hingerichteter, darf er töten). Sein erster Tod ist nur scheinbar: als tot verkünden, er lebt weiter und registriert
       als tot.'
@@ -57,7 +57,7 @@ variants:
 - id: bmr-08-giftige-geruechte
   title: Giftige Gerüchte
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, gossip, courtier, professor, innkeeper]
     outsiders: [goon]
@@ -102,7 +102,7 @@ variants:
 - id: bmr-08-wahnsinn
   title: Wahnsinn im Wirtshaus
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, tealady, fool]
     outsiders: [lunatic]

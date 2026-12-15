@@ -5,7 +5,7 @@ variants:
 - id: bmr-10-einsteiger
   title: Teestunde
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, gambler, gossip, courtier, tealady]
     outsiders: []
@@ -19,7 +19,7 @@ variants:
       Alternative.
   rationale: |-
     Viele Rollen für eine Lernrunde: Grandmother, Chambermaid, Gambler und Gossip liefern Infos, Sailor und Tea
-    Lady schützen, der Courtier kann einen bösen Spieler ausschalten. Der Po lädt auf und schlägt dann dreifach zu;
+    Lady schützen, der Courtier kann einen bösen Spieler ausschalten. Der Po lädt auf und schlägt dann dreifach zu.
     Der Devil's Advocate bewahrt einen gewählten Spieler – meist einen bösen – vor dem Hinrichtungstod, der Assassin
     trifft einmal unaufhaltsam. (Überarbeitet:
     Mastermind durch Assassin ersetzt – weniger Hinrichtungsfallen für Einsteiger.)
@@ -54,7 +54,7 @@ variants:
 - id: bmr-10-narrenschiff
   title: Das Narrenschiff
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [exorcist, gambler, gossip, professor, minstrel, tealady, fool]
     outsiders: []
@@ -97,7 +97,7 @@ variants:
 - id: bmr-10-paten-und-patienten
   title: Paten und Patienten
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [grandmother, sailor, chambermaid, courtier, professor, tealady]
     outsiders: [tinker]
@@ -129,7 +129,7 @@ variants:
     watch_out:
     - 'Godfather: ein Outsider mehr oder weniger als üblich. Hier: 6 Townsfolk, 1 Outsider, 2 Minions, 1 Dämon.'
     - 'Godfather: Stirbt tagsüber ein Outsider, tötet er in der Nacht einen Spieler – höchstens einen pro Nacht;
-      überlebt der Outsider (z. B. durch den Devil''s Advocate), nicht.'
+      überlebt der Outsider seine Hinrichtung, tötet er nicht.'
     - Der Pukka vergiftet schon in Nacht 1; der zuvor Vergiftete stirbt in der folgenden Nacht. In Nacht 1 stirbt
       niemand.
     - 'Mastermind: Wird der Dämon hingerichtet, folgt ein weiterer Tag. Wird dann ein guter Spieler hingerichtet,
