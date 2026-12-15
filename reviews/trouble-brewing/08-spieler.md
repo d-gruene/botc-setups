@@ -80,3 +80,37 @@ Basisverteilung für 8 Spieler: 5 Townsfolk / 1 Outsider / 1 Minion / 1 Demon. K
 | acknowledged_lints `[]` | korrekt | validate |
 
 **Urteil: BESTANDEN.**
+
+## Regelprüfung (Runde 2)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. In Runde 1 hatten alle Varianten bestanden. Geprüft wurden nur die Änderungen. Quellen: offizielles Wiki, Seiten Virgin, Chef, Monk, Drunk, Spy.
+
+`validate -v`: 0 Fehler, 0 Warnungen, 0 Hinweise. Verteilung je Variante 5/1/1/1, kein Modifikator, 0 Traveller. Nacht 1 entspricht `nightorder`.
+
+### tb-08-einsteiger – Die Jungfrau und der Butler (Empath → Chef)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/1/1/1 (investigator, chef, undertaker, monk, virgin / butler / scarletwoman / imp): korrekt | player-counts.yaml |
+| Bluffs washerwoman, empath, ravenkeeper (+ soldier) | nicht im Spiel, gut: korrekt | – |
+| first_night: Minion-/Dämon-Info → Investigator → Chef → Butler | korrekt | nightorder |
+| watch_out (neu) „Virgin-Falle: … sofort hingerichtet – das ist die Hinrichtung des Tages; … danach niemand mehr hingerichtet werden kann“ | korrekt. Die Bedingung „erste Nominierung“ steht in der Zeile davor. Gift oder Drunk gibt es nicht im Beutel. | Wiki Virgin („End the nomination process and proceed to the night phase. (No one else can be executed today.)“) |
+| rationale: Investigator und Chef geben klare Hinweise | korrekt (kein Spy/Recluse/Gift) | – |
+
+**Urteil: BESTANDEN.**
+
+### tb-08-heilig-und-vergiftet
+
+Inhaltlich unverändert (nur Metriken). **Urteil: BESTANDEN.**
+
+### tb-08-spion-und-saeufer – Spion und Säufer (Soldier → Monk)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/1/1/1 (librarian, empath, undertaker, monk, mayor / drunk / spy / imp): korrekt | player-counts.yaml |
+| `drunk_as: investigator` | nicht im Spiel, kein Bluff: korrekt | Wiki Drunk |
+| Bluffs washerwoman, chef, ravenkeeper (+ soldier) | nicht im Spiel, nicht die Drunk-Scheinrolle: korrekt | – |
+| rationale: „Empath und Undertaker sind die einzigen laufenden Infos“ | korrekt (Monk ist Schutz, Drunk-Investigator nur Nacht 1) | – |
+| first_night ohne Monk | korrekt (Monk ab Nacht 2) | Wiki Monk |
+
+**Urteil: BESTANDEN.**

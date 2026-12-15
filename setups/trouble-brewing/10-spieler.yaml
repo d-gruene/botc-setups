@@ -50,29 +50,27 @@ variants:
   - https://wiki.bloodontheclocktower.com/Librarian
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   - https://wiki.bloodontheclocktower.com/Imp
-  metrics: {balance_z: 0.7, complexity_pct: 10}
+  metrics: {balance_z: 0.7, complexity_pct: 13}
 - id: tb-10-showdown
   title: Showdown in Ravenswood
   difficulty: fortgeschritten
   status: entwurf
   characters:
-    townsfolk: [washerwoman, chef, fortuneteller, undertaker, virgin, slayer, mayor]
+    townsfolk: [washerwoman, chef, fortuneteller, undertaker, monk, virgin, slayer]
     outsiders: []
     minions: [poisoner, spy]
     demon: imp
   travellers: {count: 0}
   bluffs:
-    recommended: [empath, monk, soldier]
+    recommended: [empath, mayor, soldier]
     alternatives: [ravenkeeper]
-    notes: |-
-      Der Spy kann dem Imp stimmige Empath-Zahlen liefern. Monk und Soldier erklären Nächte ohne Tod.
-      Ravenkeeper als sichere Alternative.
+    notes: Der Spy kann dem Imp stimmige Empath-Zahlen liefern. Mayor ist unauffällig, Soldier erklärt Nächte ohne
+      Tod. Ravenkeeper als sichere Alternative.
   rationale: |-
-    Gift und Spionage gegen eine Stadt mit Endspielrollen: Slayer und Mayor machen jede Nacht und jede
-    Nominierung zu einer Abwägung, die Virgin kann einen Townsfolk bestätigen. Fortune Teller und Undertaker
-    liefern laufende Infos, Washerwoman und Chef den Start. Der Spy weiß, wer der Slayer ist – der Poisoner kann
-    ihn gezielt entschärfen. (Überarbeitet nach Balance-Kritik: Soldier und Ravenkeeper durch Undertaker und
-    Virgin ersetzt, als Fortgeschrittenen-Variante eingestuft.)
+    Gift und Spionage gegen eine Stadt mit Werkzeugen: Der Slayer kann den Imp erschießen, die Virgin einen
+    Townsfolk bestätigen, der Monk schützt. Fortune Teller und Undertaker liefern laufende Infos, Washerwoman und
+    Chef den Start. Der Spy weiß, wer der Slayer ist. (Überarbeitet nach Balance-Kritik und Neueichung: Soldier,
+    Ravenkeeper und Mayor durch Undertaker, Virgin und Monk ersetzt; Fortgeschrittenen-Variante.)
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -85,9 +83,9 @@ variants:
     - Spy - das Grimoire zeigen.
     watch_out:
     - Ein vergifteter Slayer verbraucht seine Fähigkeit, auch wenn er den Imp trifft.
-    - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Der Spy darf für den Chef als gut und für die Washerwoman als Townsfolk registrieren.
     - Nominiert der Spy die Virgin, darf er als Townsfolk registrieren und wird dann hingerichtet.
+    - Der Monk schützt ab Nacht 2 und kann sich nicht selbst wählen.
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     tips:
     - Mayor-Umleitungen und Gift so verteilen, dass das Spiel bis zum Finale offen bleibt.
@@ -96,9 +94,8 @@ variants:
   sources:
   - https://wiki.bloodontheclocktower.com/Slayer
   - https://wiki.bloodontheclocktower.com/Spy
-  - https://wiki.bloodontheclocktower.com/Mayor
-  - https://wiki.bloodontheclocktower.com/Poisoner
-  metrics: {balance_z: 0.41, complexity_pct: 80}
+  - https://wiki.bloodontheclocktower.com/Virgin
+  metrics: {balance_z: 0.41, complexity_pct: 50}
 - id: tb-10-baron-und-spion
   title: Baron und Spion
   difficulty: experte
@@ -116,12 +113,11 @@ variants:
     notes: |-
       Der Baron sorgt für zwei Outsider – ein Saint-Bluff ist glaubwürdig und schützt den Imp vor der
       Hinrichtung. Washerwoman und Monk sind unauffällig. Soldier als Alternative. Der Spy weiß, welche Outsider wirklich im Spiel sind.
-  rationale: |-
-    Bei 10 Spielern gibt es normalerweise keine Outsider; der Baron bringt zwei ins Spiel – den Recluse und
-    einen Drunk, der sich für den Chef hält. Gut hat dadurch nur fünf echte Townsfolk. Der Spy kennt alles,
-    der Recluse kann böse registrieren. Empath, Fortune Teller und Undertaker sind die laufenden Quellen; der Librarian kann einen
-    Outsider-Bluff des Imp prüfen. (Überarbeitet: als Experten-Variante eingestuft – Baron-Beutel sind laut
-    Heuristik deutlich böse-lastig.)
+  rationale: 'Bei 10 Spielern gibt es normalerweise keine Outsider; der Baron bringt zwei ins Spiel – den Recluse
+    und einen Drunk, der sich für den Chef hält. Gut hat dadurch nur fünf echte Townsfolk. Der Spy kennt alles,
+    der Recluse kann böse registrieren. Empath, Fortune Teller und Undertaker sind die laufenden Quellen; der Librarian
+    kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen. (Überarbeitet:
+    als Experten-Variante eingestuft – Baron-Beutel sind laut Heuristik deutlich böse-lastig.)'
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -148,4 +144,4 @@ variants:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Recluse
   - https://wiki.bloodontheclocktower.com/Drunk
-  metrics: {balance_z: -0.76, complexity_pct: 80}
+  metrics: {balance_z: -0.76, complexity_pct: 86}

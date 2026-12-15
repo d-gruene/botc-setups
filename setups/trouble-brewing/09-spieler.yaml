@@ -75,7 +75,8 @@ variants:
   rationale: |-
     Viel Startinformation gegen ein Böse, das alles weiß: Der Spy sieht jede Nacht das Grimoire und kann als
     gut, Townsfolk oder Outsider registrieren, der Recluse liefert die Gegenrichtung. Librarian, Investigator
-    und Chef können dadurch auf falsche Spieler zeigen. Der Empath ist die einzige verlässliche wiederkehrende Infoquelle
+    und Chef können dadurch auf falsche Spieler zeigen. Der Empath ist die einzige echte wiederkehrende Infoquelle (auch ihn können Spy und Recluse durch
+    Registrierung verbiegen)
     – der Spy weiß das und der Imp wird ihn früh angreifen. Die Virgin kann einen echten Townsfolk bestätigen;
     nominiert der Spy sie, darf er als Townsfolk registrieren, wird hingerichtet und wirkt dabei gut. Ein
     Drunk hält sich für den Fortune Teller und liefert womöglich falsche Ja/Nein-Antworten. (Überarbeitet nach
@@ -102,7 +103,7 @@ variants:
   sources:
   - https://wiki.bloodontheclocktower.com/Spy
   - https://wiki.bloodontheclocktower.com/Virgin
-  - https://wiki.bloodontheclocktower.com/Butler
+  - https://wiki.bloodontheclocktower.com/Drunk
   metrics: {balance_z: 0.75, complexity_pct: 59}
 - id: tb-09-gift-und-gin
   title: Gift und Gin

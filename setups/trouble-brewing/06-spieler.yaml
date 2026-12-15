@@ -43,7 +43,7 @@ variants:
   - https://wiki.bloodontheclocktower.com/Setup
   - https://wiki.bloodontheclocktower.com/Scarlet_Woman
   metrics: {balance_z: 1.25, complexity_pct: 7}
-- id: tb-06-heiliger-giftmischer
+- id: tb-06-gift-und-zwielicht
   title: Gift und Zwielicht
   difficulty: fortgeschritten
   status: entwurf
@@ -70,8 +70,8 @@ variants:
     - Empath - Anzahl der bösen lebenden Nachbarn zeigen.
     watch_out:
     - 'Teensyville: keine Minion-/Dämon-Info; der Poisoner weiß nicht, wer der Imp ist.'
-    - Der Investigator zeigt bei nur einem Minion – sofern er nicht vergiftet ist – zwangsläufig den Poisoner (plus
-      einen anderen Spieler).
+    - Der Investigator zeigt unvergiftet den Poisoner oder – wenn der Recluse als Minion registriert – den Recluse
+      als Poisoner (jeweils plus einen anderen Spieler).
     - Der Undertaker wacht nur in Nächten nach einer Hinrichtung auf.
     - Der Recluse kann für Investigator, Empath und Undertaker als böse bzw. Minion/Dämon registrieren – auch nach
       seinem Tod.

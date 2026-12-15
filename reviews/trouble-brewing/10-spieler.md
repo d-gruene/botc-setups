@@ -88,3 +88,46 @@ Basisverteilung für 10 Spieler: 7 Townsfolk / 0 Outsider / 2 Minions / 1 Demon.
 | acknowledged_lints `[]` | korrekt (nur Hinweis) | validate |
 
 **Urteil: BESTANDEN MIT ANMERKUNGEN.** Korrektur: „Der Spy darf für den Chef als gut und für die Washerwoman als Townsfolk registrieren (für den Fortune Teller ohne Wirkung, er registriert nie als Dämon).“
+
+## Regelprüfung (Runde 2)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Quellen: offizielles Wiki, Seiten Spy, Recluse, Virgin, Undertaker, Librarian, Fortune_Teller, Drunk, Baron, Scarlet_Woman.
+
+`validate -v`: 0 Fehler, 0 Warnungen, 0 Hinweise. Der Hinweis `tb-spy-ravenkeeper` aus Runde 1 tritt nicht mehr auf, weil der Ravenkeeper aus beiden Spy-Beuteln entfernt wurde. Nacht 1 entspricht `nightorder`.
+
+### tb-10-einsteiger – Volle Information
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Korrektur Runde 1 (Zählung) | umgesetzt: „sechs mit Informationen“ – nachgezählt: Washerwoman, Librarian, Chef, Empath, Fortune Teller, Undertaker = 6, plus Monk = 7 | `characters` |
+| Korrektur Runde 1 (SW-Bedingung) | umgesetzt: „solange vorher mindestens fünf Spieler leben“ | Wiki Scarlet Woman |
+
+**Urteil: BESTANDEN.**
+
+### tb-10-showdown – Showdown in Ravenswood (Soldier/Ravenkeeper → Undertaker/Virgin, jetzt fortgeschritten)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7/0/2/1 (washerwoman, chef, fortuneteller, undertaker, virgin, slayer, mayor / – / poisoner, spy / imp): korrekt | player-counts.yaml |
+| Bluffs empath, monk, soldier (+ ravenkeeper) | nicht im Spiel, gut: korrekt | – |
+| Korrektur Runde 1 (Spy für FT/Chef) | umgesetzt: Chef als gut, Washerwoman als Townsfolk, kein FT mehr | Wiki Spy |
+| Korrektur Runde 1 (Taktik-Zeile Ravenkeeper) | entfernt | regeldetails.md |
+| watch_out (neu) Virgin/Spy, Undertaker nur nach Hinrichtung | korrekt | Wiki Virgin, Spy, Undertaker |
+| rationale: Spy kennt den Slayer, Poisoner entschärft ihn | korrekt (vergifteter Slayer verbraucht die Fähigkeit) | Wiki Slayer, Spy |
+
+**Urteil: BESTANDEN.**
+
+### tb-10-baron-und-spion – Baron und Spion (Ravenkeeper/Virgin → Librarian/Fortune Teller, jetzt experte)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Basis 7/0/2/1, Baron +2 Outsider → 5/2/2/1 (investigator, librarian, empath, fortuneteller, undertaker / recluse, drunk / baron, spy / imp): korrekt | Wiki Baron |
+| `drunk_as: chef` | nicht im Spiel, kein Bluff: korrekt | Wiki Drunk |
+| Bluffs washerwoman, monk, saint (+ soldier) | nicht im Spiel. Der Saint-Bluff ist mit dem Baron begründet: zulässig | – |
+| Korrektur Runde 1 (Taktik-Zeile Ravenkeeper) | entfällt, Ravenkeeper nicht mehr im Spiel | – |
+| first_night: … Librarian → Investigator → Drunk (als Chef) → Empath → FT → Spy | korrekt | nightorder |
+| watch_out (neu): Spy für Librarian als Outsider, Recluse für FT als Dämon | korrekt | Wiki Spy, Recluse, Fortune Teller |
+| rationale „fünf echte Townsfolk“; „Empath, Fortune Teller und Undertaker sind die laufenden Quellen“ | korrekt (nachgezählt) | `characters` |
+| rationale „der Librarian kann einen Outsider-Bluff des Imp **prüfen**“ | Anmerkung: zu stark. Der Librarian lernt nur, dass einer von zwei Spielern eine bestimmte Outsider-Rolle hat. Einen Saint-Claim widerlegt er nur zufällig, und der Spy darf für ihn als Outsider registrieren. | Wiki Librarian, Spy |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN.** „kann einen Outsider-Bluff des Imp prüfen“ → „kann Hinweise auf echte Outsider liefern und einen Outsider-Bluff des Imp unter Druck setzen“.

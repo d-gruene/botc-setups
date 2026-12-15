@@ -86,3 +86,37 @@ Basisverteilung für 7 Spieler: 5 Townsfolk / 0 Outsider / 1 Minion / 1 Demon. K
 | acknowledged_lints `[]` | korrekt | validate |
 
 **Urteil: BESTANDEN MIT ANMERKUNGEN.** „…wird der Poisoner zum Imp, sofern er lebt.“
+
+## Regelprüfung (Runde 2)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Quellen: offizielles Wiki, Seiten Imp, Undertaker, Ravenkeeper, Poisoner, Empath.
+
+`validate -v`: 0 Fehler, 0 Warnungen, 0 Hinweise. Verteilung je Variante 5/0/1/1, kein Modifikator, 0 Traveller. Nacht 1 entspricht `nightorder`.
+
+### tb-07-einsteiger – Viel Licht, ein Schatten (Empath → Undertaker)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/0/1/1 (librarian, chef, fortuneteller, undertaker, monk / – / scarletwoman / imp): korrekt | player-counts.yaml |
+| Korrektur Runde 1 (Starpass) | umgesetzt: „unabhängig von der Zahl der Lebenden, sofern sie lebt“ | Wiki Imp |
+| Bluffs washerwoman, ravenkeeper, soldier (+ empath) | nicht im Spiel, gut: korrekt | – |
+| rationale: Undertaker bestätigt Hinrichtungen; ohne Gift/Drunk alle Infos wahr | korrekt (kein Spy/Recluse im Spiel) | Wiki Undertaker |
+| first_night ohne Undertaker; watch_out Undertaker nur nach Hinrichtung | korrekt | Wiki Undertaker („Each night except the first“) |
+
+**Urteil: BESTANDEN.**
+
+### tb-07-giftige-faehrten – Giftige Fährten
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Korrektur Runde 1 (Ravenkeeper vergiftet) | umgesetzt: „darf … eine falsche Rolle erfahren“ | Wiki Ravenkeeper, Poisoner |
+
+**Urteil: BESTANDEN.**
+
+### tb-07-letzter-schuss – Der letzte Schuss
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Korrektur Runde 1 (Starpass) | umgesetzt: „…wird der Poisoner zum Imp, sofern er lebt“ | Wiki Imp |
+
+**Urteil: BESTANDEN.**

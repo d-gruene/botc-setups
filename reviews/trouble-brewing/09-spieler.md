@@ -141,3 +141,31 @@ Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit 2f7b9a5. Quellen: off
 | acknowledged_lints `[]` | korrekt (`tb-drunk-poisoner` ist ein Hinweis, in der rationale offen benannt) | validate |
 
 **Urteil: BESTANDEN.**
+
+## Regelprüfung (Runde 4)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Quellen: offizielles Wiki, Seiten Drunk, Fortune_Teller, Spy, Recluse, Empath, Librarian, Investigator.
+
+`validate -v`: 0 Fehler, 0 Warnungen. Die `P-BALANCE`-Warnung bei tb-09-spion tritt nicht mehr auf (z=+0,75), deshalb ist `acknowledged_lints: []` richtig. Ein Hinweis `tb-drunk-poisoner` (tb-09-gift-und-gin) muss nicht quittiert werden. Verteilung je Variante 5/2/1/1, kein Modifikator, 0 Traveller. Nacht 1 entspricht `nightorder`.
+
+### tb-09-einsteiger
+
+`first_night` wurde nur auf die Standardtexte umgestellt und entspricht `nightorder`. Sonst ist der Stand derselbe wie in Runde 3. **Urteil: BESTANDEN.**
+
+### tb-09-spion – Der Spion im Grimoire (Butler → Drunk als Fortune Teller)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/2/1/1 (librarian, investigator, chef, empath, virgin / recluse, drunk / spy / imp): korrekt | player-counts.yaml |
+| `drunk_as: fortuneteller` | nicht im Spiel, kein Bluff (washerwoman, ravenkeeper, soldier, monk): korrekt | Wiki Drunk |
+| first_night: … Empath → Drunk (als FT) → Spy | korrekt, entspricht `nightorder` | Wiki Drunk („If that character wakes at night, the Drunk wakes.“) |
+| watch_out (neu): Drunk wie FT wecken, Antworten dürfen falsch sein; rationale „womöglich falsche Ja/Nein-Antworten“ | korrekt, die Drunk-Fähigkeit wirkt nicht | Wiki Drunk („You may give them false information.“) |
+| acknowledged_lints `[]` | korrekt, P-BALANCE wird nicht mehr ausgelöst | validate |
+| rationale „Der Empath ist die einzige **verlässliche** wiederkehrende Infoquelle“ | Anmerkung: Auch der Empath ist hier nicht verlässlich. Der Spy kann für ihn als gut registrieren, der Recluse als böse. Der Satz davor nennt nur Librarian, Investigator und Chef und erweckt so den Eindruck, der Empath sei sicher. | Wiki Spy (Beispiel Empath: „the Empath learns 0 because the Spy registers as good“), Wiki Recluse (Beispiel Empath) |
+| sources | Anmerkung: Der Butler-Link ist veraltet, Drunk fehlt | – |
+
+**Urteil: BESTANDEN MIT ANMERKUNGEN.** „die einzige verlässliche wiederkehrende Infoquelle“ → „die einzige echte wiederkehrende Infoquelle (auch sie kann der Spy oder Recluse durch Registrierung verbiegen)“. In `sources` Butler durch Drunk ersetzen.
+
+### tb-09-gift-und-gin
+
+`first_night` wurde auf die Standardtexte umgestellt: Poisoner → Chef → Drunk (als Empath) → FT entspricht `nightorder`. Sonst ist der Stand derselbe wie in Runde 3. **Urteil: BESTANDEN.**

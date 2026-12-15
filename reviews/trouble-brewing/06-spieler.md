@@ -90,3 +90,40 @@ Basisverteilung für 6 Spieler: 3 Townsfolk / 1 Outsider / 1 Minion / 1 Demon. K
 
 ### Vorschlag für regeldetails.md
 - **Spy und Fortune Teller:** Der Spy registriert nie als Dämon. Seine Registrierung „als gut“ hat auf den Fortune Teller keine Wirkung, der nur nach Dämon/Red Herring fragt. Nur der Recluse (als Dämon) erzeugt ein falsches Ja. [Spy](https://wiki.bloodontheclocktower.com/Spy), [Fortune Teller](https://wiki.bloodontheclocktower.com/Fortune_Teller)
+
+## Regelprüfung (Runde 2)
+
+Geprüft am 2026-12-15 durch `regel-pruefer`, Stand Commit d3ea0be. Geprüft wurden die Korrekturen aus Runde 1 und alle geänderten oder neuen Aussagen. Quellen: offizielles Wiki, Seiten Recluse, Investigator, Undertaker, Spy, Fortune_Teller, Mayor.
+
+`validate -v` (ganzer Ordner): 0 Fehler, 0 Warnungen. Ein Hinweis `tb-scarletwoman-small` bei tb-06-einsteiger, der nicht quittiert werden muss. Verteilung je Variante 3/1/1/1, kein Modifikator, 0 Traveller. Teensyville: keine Bluffs, keine Böse-Info. Nacht 1 entspricht `nightorder`.
+
+### tb-06-einsteiger – Kleine Runde, klare Signale
+
+Inhaltlich unverändert (nur Metriken). **Urteil: BESTANDEN.**
+
+### tb-06-heiliger-giftmischer – Gift und Zwielicht (Saint → Recluse)
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 3/1/1/1 (investigator, empath, undertaker / recluse / poisoner / imp): korrekt | player-counts.yaml |
+| Korrektur Runde 1 (Tipp zum Poisoner-Ziel) | umgesetzt: „wird der Investigator vergiftet, eine glaubwürdige falsche Info wählen“ ist eine Storyteller-Entscheidung | Wiki Poisoner |
+| rationale: Recluse kann als böse, Minion oder Dämon registrieren | korrekt | Wiki Recluse („might register as evil & as a Minion or Demon, even if dead“) |
+| watch_out (neu): Recluse für Investigator, Empath, Undertaker, auch nach dem Tod | korrekt, alle drei im Spiel | Wiki Recluse (Beispiele Investigator, Empath, Undertaker; Tipps zum Tod), Wiki Undertaker (Tipps) |
+| watch_out (unverändert, aber durch den Recluse jetzt falsch) „Der Investigator zeigt bei nur einem Minion – sofern er nicht vergiftet ist – **zwangsläufig den Poisoner**“ | **FEHLER**: Mit dem Recluse im Spiel darf der Storyteller ihn für den Investigator als Minion registrieren lassen, etwa „X oder Recluse ist der Poisoner“. Der Poisoner ist dann nicht unter den beiden. Die Aussage widerspricht auch der neuen Recluse-Zeile direkt darunter. | Wiki Investigator (Beispiel: „Here, the Recluse is registering as a Minion—in this case, the Poisoner.“), Wiki Recluse |
+| Bluff-Notiz (Washerwoman/Chef) | nicht im Spiel, gut: korrekt | – |
+| Titel/ID | Anmerkung: Die ID `tb-06-heiliger-giftmischer` nennt noch den Saint, der nicht mehr im Beutel ist. Das ist kein Regelfehler. Ob die ID stabil bleiben soll, entscheidet der Designer. | – |
+| acknowledged_lints `[]` | korrekt | validate |
+
+**Urteil: DURCHGEFALLEN.** Korrektur in `watch_out`: „Der Investigator zeigt bei nur einem Minion – sofern er nicht vergiftet ist – zwangsläufig den Poisoner (plus einen anderen Spieler).“ ersetzen durch z. B. „Der Investigator zeigt unvergiftet den Poisoner oder – wenn der Recluse als Minion registriert – den Recluse als Poisoner (jeweils plus einen anderen Spieler).“
+
+### tb-06-spion-und-buergermeister – Spion gegen Bürgermeister
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Korrektur Runde 1 (rationale Spy/Recluse/FT) | umgesetzt. Der Spy sieht die Reminder-Token im Grimoire, also auch den Red Herring. Für die Virgin darf er als Townsfolk registrieren. Der Recluse kann für den FT als Dämon registrieren. | Wiki Spy („the Fortune Teller's red herring“), Wiki Fortune Teller, Wiki Recluse |
+| tips (neu): Mayor-Umleitungen nach festen Grundsätzen | Leitungshinweis, betrifft nur eine Storyteller-Entscheidung: korrekt | Wiki Mayor |
+
+**Urteil: BESTANDEN.**
+
+### Vorschlag für regeldetails.md
+- **Rollentausch macht alte Aussagen falsch:** Kommt ein Recluse oder Spy hinzu, müssen Sätze wie „der Investigator zeigt zwangsläufig den Minion“ oder „alle Infos sind wahr“ erneut geprüft werden. Der Recluse kann für den Investigator als Minion registrieren. [Investigator](https://wiki.bloodontheclocktower.com/Investigator), [Recluse](https://wiki.bloodontheclocktower.com/Recluse)
