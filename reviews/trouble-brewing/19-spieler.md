@@ -75,3 +75,40 @@ Vier Traveller, `evil_max: 1`; die Heuristik bewertet das nicht.
 - **Vorschlag A (Rollen):** Townsfolk washerwoman, chef, empath, fortuneteller, undertaker, **slayer**, mayor; `drunk_as: monk` (Bluffs librarian, ravenkeeper, soldier): z=−0,98, P63, validiert. Bislang hat keine Experten-Variante einen Slayer.
 - **Vorschlag B (Minions):** Baron + Spy + Scarlet Woman: z=−0,81, validiert mit Quittung `tb-spy-saint`. Nur nehmen, wenn 17 nicht schon diese Kombination bekommt.
 - Verworfen: Baron + Poisoner + Spy → z=−1,48, P94 – am Profilrand und ohne Scarlet Woman sehr spitz (zwei Misinfo-Minions, Saint sichtbar).
+
+
+## Regelprüfung (Runde 2)
+
+Geprüft: Commit 2496677 (`git show HEAD -- setups/`). Validator: 0 Fehler, 1 Warnung (tb-17-bankett, quittiert), sonst nur Hinweise. Neu belegt im Wiki: Travellers, Scarlet Woman, Bureaucrat, Gunslinger. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### tb-19-einsteiger – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Starpass/Scarlet Woman (R1) | BEHOBEN: „(Traveller zählen nicht)“ ergänzt ✓; Starpass ohne Spielerzahl-Bedingung ✓ | https://wiki.bloodontheclocktower.com/Scarlet_Woman |
+| Traveller | evil_max 1 → 0, „alle gut halten“ konsistent ✓ | https://wiki.bloodontheclocktower.com/Travellers |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+| Traveller-Notiz (neu) | ANMERKUNG: „jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise“ trifft auf den Gunslinger nicht zu – er tötet nach der ersten Auszählung einen Abstimmenden, ändert aber weder Stimmen noch Hinrichtung. Vorschlag: „jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein“. | https://wiki.bloodontheclocktower.com/Gunslinger |
+| rationale (R1-Anmerkung, offen) | „die Virgin bestätigt Townsfolk“ – weiterhin ohne Spy-Vorbehalt; nicht falsch, aber der Spy kann so bestätigt werden. | https://wiki.bloodontheclocktower.com/Virgin |
+
+### tb-19-maskenball – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Drunk (neu: investigator) | Investigator nicht im Spiel ✓, nicht unter Bluffs ✓; Nacht 1 an Investigator-Position (nach Librarian, vor Fortune Teller) ✓; rationale/watch_out angepasst, kein Empath-Rest ✓ | https://wiki.bloodontheclocktower.com/Drunk |
+| Bluffs (neu) | Empath/Chef/Ravenkeeper (+Butler) nicht im Spiel ✓ | – |
+| rationale | Slayer, Virgin, Soldier, Monk, Mayor alle im Spiel ✓ | – |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+
+### tb-19-barons-hofstaat – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung (neu: Monk → Slayer) | 7/4/3/1 + 4 Traveller ✓ | https://wiki.bloodontheclocktower.com/Baron |
+| Drunk (neu: monk) | Monk nicht im Spiel ✓, nicht unter Bluffs ✓; nicht in Nacht 1 ✓; „sein Schutz wirkt nie“ ✓; kein Virgin-Rest ✓ | https://wiki.bloodontheclocktower.com/Drunk |
+| Slayer (neu) | „Vergifteter oder betrunkener Slayer verbraucht seine Fähigkeit trotzdem“ ✓; nicht in Nacht 1 ✓ | https://wiki.bloodontheclocktower.com/Slayer |
+| Bluffs | Librarian/Ravenkeeper/Soldier nicht im Spiel ✓ | – |
+| Saint | „außer er ist vergiftet“ – Poisoner im Spiel ✓ | https://wiki.bloodontheclocktower.com/Saint |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |

@@ -80,3 +80,37 @@ Hinweis: Die Heuristik ignoriert Traveller vollständig (Anzahl, Pool, `evil_max
 - −0,98 passt zu „experte“. In 16er-Runden hat Gut aber mehr Hinrichtungen zur Verfügung als bei 9–12 Spielern – der Baron-Malus wirkt hier eher schwächer, als die Heuristik annimmt.
 - Drunk-als-Soldier: Ein Imp-Angriff auf den „Soldier“ enttarnt den Drunk sofort – mutig, aber gut erklärbar.
 - **Traveller:** `evil_max: 0` bei einem Traveller richtig.
+
+
+## Regelprüfung (Runde 2)
+
+Geprüft: Commit 2496677 (`git show HEAD -- setups/`). Validator: 0 Fehler, 1 Warnung (tb-17-bankett, quittiert), sonst nur Hinweise. Neu belegt im Wiki: Travellers, Scarlet Woman, Bureaucrat, Gunslinger. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### tb-16-einsteiger – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Zählangabe (R1-Fehler) | BEHOBEN: „Sieben Inforollen plus Monk und Soldier“ – nachgezählt: Washerwoman, Librarian, Chef, Empath, Fortune Teller, Undertaker, Ravenkeeper = 7 ✓ | Nachgezählt |
+| Starpass/Scarlet Woman (R1) | BEHOBEN: „(Traveller zählen nicht)“ ergänzt ✓; Starpass ohne Spielerzahl-Bedingung ✓ | https://wiki.bloodontheclocktower.com/Scarlet_Woman |
+| Saint-Bluff | „schreckt vor einer Hinrichtung ab“ ✓ | https://wiki.bloodontheclocktower.com/Saint |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+| Traveller-Notiz (neu) | ANMERKUNG: „jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise“ trifft auf den Gunslinger nicht zu – er tötet nach der ersten Auszählung einen Abstimmenden, ändert aber weder Stimmen noch Hinrichtung. Vorschlag: „jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein“. | https://wiki.bloodontheclocktower.com/Gunslinger |
+
+### tb-16-lange-schatten – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 9/2/3/1 + 1 Traveller ✓ | https://wiki.bloodontheclocktower.com/Setup |
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Drunk (neu: monk) | Monk nicht im Spiel ✓, nicht unter Bluffs ✓; Drunk-Eintrag aus Nacht 1 entfernt (Monk erst ab Nacht 2) ✓; „sein Schutz wirkt nie“ ✓ | https://wiki.bloodontheclocktower.com/Drunk, https://wiki.bloodontheclocktower.com/Monk |
+| Bluffs (neu) | Empath/Soldier/Librarian (+Butler) nicht im Spiel ✓; „Monk ist die Scheinrolle des Drunk“ ✓ | – |
+| Veraltete Sätze | Kein Empath-Rest in rationale/watch_out/tips ✓ | – |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+
+### tb-16-baron-und-gaeste – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Sprache (R1) | „ein Drunk“ ✓ | – |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+| Traveller-Notiz (neu) | ANMERKUNG: Widerspruch – „Böse Traveller nur sparsam“ und „Ein böser Gunslinger oder Thief …“ neben „alle gut halten“ und evil_max 0. Regelkonform, aber Satz zu bösen Travellern streichen oder auf „falls doch böse“ umformulieren. | https://wiki.bloodontheclocktower.com/Travellers |

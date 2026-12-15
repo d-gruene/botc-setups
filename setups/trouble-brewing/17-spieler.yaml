@@ -5,7 +5,7 @@ variants:
 - id: tb-17-einsteiger
   title: Zwei Gäste, viele Fragen
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, investigator, empath, fortuneteller, undertaker, monk, virgin, soldier]
     outsiders: [recluse, drunk]
@@ -17,8 +17,8 @@ variants:
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
-      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
-      halten.
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
   bluffs:
     recommended: [ravenkeeper, mayor, butler]
     notes: Ravenkeeper und Mayor sind unauffällig; Butler ist bei zwei Outsidern ein plausibler Outsider-Bluff.
@@ -61,7 +61,7 @@ variants:
 - id: tb-17-falsche-propheten
   title: Falsche Propheten
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, empath, undertaker, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
@@ -117,7 +117,7 @@ variants:
 - id: tb-17-bankett-des-barons
   title: Das Bankett des Barons
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, empath, fortuneteller, undertaker, ravenkeeper, mayor]
     outsiders: [butler, drunk, recluse, saint]
@@ -128,9 +128,8 @@ variants:
     count: 2
     pool: *id002
     evil_max: 0
-    notes: Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Böse Traveller
-      nur sparsam – jede böse Stimme verschiebt die Balance. Bei so wenigen Travellern alle gut halten. Ein böser
-      Gunslinger oder Thief verschiebt das Endspiel zusätzlich zu Böse.
+    notes: Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Bei so wenigen
+      Travellern alle gut halten.
   bluffs:
     recommended: [investigator, chef, soldier]
     notes: Investigator erlaubt dem Imp, einen Minion zu belasten. Chef und Soldier sind schwer zu widerlegen. Monk
@@ -154,7 +153,7 @@ variants:
     watch_out:
     - 'Baron: zwei zusätzliche Outsider – im 15er-Kern 7 Townsfolk, 4 Outsider, 3 Minions, 1 Dämon.'
     - Der Drunk hält sich für den Monk; sein Schutz wirkt nie.
-    - Wird der Saint hingerichtet, gewinnt Böse sofort – außer er ist vergiftet.
+    - Wird der Saint hingerichtet, gewinnt Böse sofort.
     - Würde der Mayor nachts sterben, darf stattdessen ein anderer Spieler sterben; der Mayor überlebt dann.
     - Der Butler darf nur abstimmen, wenn sein Meister ebenfalls abstimmt.
     - Traveller werden verbannt (Exil), nicht hingerichtet; ein Exil zählt nicht als Hinrichtung des Tages.

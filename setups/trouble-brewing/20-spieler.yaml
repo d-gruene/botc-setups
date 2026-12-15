@@ -5,7 +5,7 @@ variants:
 - id: tb-20-einsteiger
   title: Die ganze Stadt
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, virgin]
     outsiders: [butler, drunk]
@@ -17,8 +17,8 @@ variants:
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
-      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
-      halten.
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
   bluffs:
     recommended: [librarian, mayor, saint]
     notes: Librarian ist frei gestaltbar, Mayor unauffällig, Saint ein Outsider-Bluff, der von einer Hinrichtung
@@ -63,7 +63,7 @@ variants:
 - id: tb-20-stadt-der-helden
   title: Stadt der Helden
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, chef, fortuneteller, undertaker, monk, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
@@ -84,7 +84,7 @@ variants:
   rationale: |-
     Viele Heldenrollen – Slayer, Virgin, Monk, Mayor – dazu Fortune Teller und Undertaker als laufende Infos.
     Der „Empath“ ist ein Drunk, der Recluse kann für den Fortune Teller ein falsches Ja erzeugen, und der Spy kennt
-    jedes Werkzeug von Gut. (Überarbeitet nach Balance-Kritik: Soldier durch Undertaker ersetzt.)
+    jedes Werkzeug von Gut.
   storyteller_notes:
     first_night:
     - Minion-Info - Minions erfahren, wer der Dämon ist (und einander).
@@ -120,7 +120,7 @@ variants:
 - id: tb-20-grosses-fest
   title: Das große Fest
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, empath, fortuneteller, undertaker, ravenkeeper, mayor]
     outsiders: [butler, drunk, recluse, saint]

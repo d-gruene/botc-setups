@@ -74,3 +74,38 @@ Fünf Traveller (Pool = alle fünf empfohlenen, keine Auswahl mehr), `evil_max: 
 - **Böse/Gut optimal:** wie die übrigen Baron-Varianten; Drunk-Chef ist die schwächste Drunk-Täuschung (Chef-Zahl ist ohnehin vage) – hier verliert Böse am wenigsten durch eine Enttarnung, gewinnt aber auch wenig.
 - Experte mit fünf Travellern und möglichem bösen Traveller: Das Endspiel wird von Traveller-Stimmen mitbestimmt; bei Baron-Lastigkeit plus bösem Gunslinger/Thief wird es eng für Gut. Vertretbar für Experten.
 - Fünfter identischer Böse-Kern im Block – mit den Vorschlägen für 17/19 wäre die Wiederholung gebrochen.
+
+
+## Regelprüfung (Runde 2)
+
+Geprüft: Commit 2496677 (`git show HEAD -- setups/`). Validator: 0 Fehler, 1 Warnung (tb-17-bankett, quittiert), sonst nur Hinweise. Neu belegt im Wiki: Travellers, Scarlet Woman, Bureaucrat, Gunslinger. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### tb-20-einsteiger – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Starpass/Scarlet Woman (R1) | BEHOBEN: „(Traveller zählen nicht)“ ergänzt ✓; Starpass ohne Spielerzahl-Bedingung ✓ | https://wiki.bloodontheclocktower.com/Scarlet_Woman |
+| rationale Scarlet Woman (R1) | BEHOBEN: „(Traveller zählen nicht)“ ✓ | https://wiki.bloodontheclocktower.com/Scarlet_Woman |
+| Saint-Bluff | „von einer Hinrichtung abschrecken“ ✓ | – |
+| Traveller | evil_max 1 → 0, „alle gut halten“ konsistent ✓ | https://wiki.bloodontheclocktower.com/Travellers |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+| Traveller-Notiz (neu) | ANMERKUNG: „jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise“ trifft auf den Gunslinger nicht zu – er tötet nach der ersten Auszählung einen Abstimmenden, ändert aber weder Stimmen noch Hinrichtung. Vorschlag: „jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein“. | https://wiki.bloodontheclocktower.com/Gunslinger |
+
+### tb-20-stadt-der-helden – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung (neu: Soldier → Undertaker) | 9/2/3/1 + 5 Traveller ✓ | https://wiki.bloodontheclocktower.com/Setup |
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Undertaker (neu) | nicht in Nacht 1 ✓; „wacht nur in Nächten nach einer Hinrichtung auf“ ✓ (Exil zählt nicht) | https://wiki.bloodontheclocktower.com/Undertaker |
+| Bluffs (neu) | Washerwoman/Investigator/Soldier (+Butler) nicht im Spiel ✓; Undertaker aus Bluffs entfernt ✓ | – |
+| rationale (neu) | Heldenrollen Slayer, Virgin, Monk, Mayor + FT/Undertaker alle im Spiel ✓; kein Soldier-Rest ✓. ANMERKUNG: Klammer „(Überarbeitet nach Balance-Kritik: Soldier durch Undertaker ersetzt.)“ ist Änderungshistorie, keine Begründung – in Commit/Review verschieben. | – |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+
+### tb-20-grosses-fest – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Traveller-Notiz (neu) | Satz zu bösem Gunslinger/Thief passt zu evil_max 1 ✓ | https://wiki.bloodontheclocktower.com/Travellers |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |

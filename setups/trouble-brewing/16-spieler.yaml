@@ -5,7 +5,7 @@ variants:
 - id: tb-16-einsteiger
   title: Großer Rat, klare Sicht
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier]
     outsiders: [butler, recluse]
@@ -16,8 +16,8 @@ variants:
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
-      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
-      halten.
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
   bluffs:
     recommended: [investigator, mayor, saint]
     notes: Investigator erlaubt dem Imp, einen eigenen Minion zu „entlarven“ und Vertrauen zu gewinnen. Mayor ist
@@ -60,7 +60,7 @@ variants:
 - id: tb-16-lange-schatten
   title: Lange Schatten
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, investigator, chef, fortuneteller, undertaker, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
@@ -114,7 +114,7 @@ variants:
 - id: tb-16-baron-und-gaeste
   title: Der Baron empfängt Gäste
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, empath, fortuneteller, undertaker, monk, mayor]
     outsiders: [butler, drunk, recluse, saint]
@@ -125,9 +125,8 @@ variants:
     count: 1
     pool: *id002
     evil_max: 0
-    notes: Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Böse Traveller
-      nur sparsam – jede böse Stimme verschiebt die Balance. Bei so wenigen Travellern alle gut halten. Ein böser
-      Gunslinger oder Thief verschiebt das Endspiel zusätzlich zu Böse.
+    notes: Alle fünf empfohlenen Traveller passen; Gunslinger und Thief verschärfen das Endspiel. Bei so wenigen
+      Travellern alle gut halten.
   bluffs:
     recommended: [washerwoman, librarian, ravenkeeper]
     notes: Washerwoman und Librarian sind Nacht-1-Infos, die der Imp frei gestalten kann (bei vier Outsidern ist

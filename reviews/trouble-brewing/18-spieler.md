@@ -74,3 +74,34 @@ Ab hier ist ein böser Traveller erlaubt (`evil_max: 1`) – das bildet die Heur
 - **Gut optimal:** Investigator findet einen Minion (Recluse kann täuschen), Chef, Empath, FT, Undertaker. Mayor-Finale.
 - **Fast identisch zu 16-Experte** (Townsfolk: Monk → Virgin, gleiche Drunk-Scheinrolle Soldier). Eine Rolle Unterschied bei zwei Spielerzahlen Abstand ist zu wenig.
 - **Traveller:** 3 mit bis zu einem Bösen – in einer ohnehin böse-lastigen Variante verschiebt ein böser Gunslinger/Thief das Endspiel spürbar. Für Experte vertretbar, aber im Text als Verstärkung von Böse benennen.
+
+
+## Regelprüfung (Runde 2)
+
+Geprüft: Commit 2496677 (`git show HEAD -- setups/`). Validator: 0 Fehler, 1 Warnung (tb-17-bankett, quittiert), sonst nur Hinweise. Neu belegt im Wiki: Travellers, Scarlet Woman, Bureaucrat, Gunslinger. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### tb-18-einsteiger – **BESTANDEN MIT ANMERKUNGEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Starpass/Scarlet Woman (R1) | BEHOBEN: „(Traveller zählen nicht)“ ergänzt ✓; Starpass ohne Spielerzahl-Bedingung ✓ | https://wiki.bloodontheclocktower.com/Scarlet_Woman |
+| Traveller | evil_max 1 → 0, Notiz „alle gut halten“ konsistent ✓ (Wiki: Drittel ist Häufigkeit, 0 zulässig) | https://wiki.bloodontheclocktower.com/Travellers |
+| Bluffs (neu) | Librarian/Saint/Virgin nicht im Spiel ✓; Saint-Bluff „schreckt ab“ ✓ (Outsider-Bluff begründet) | – |
+| Virgin-Bluff-Notiz | ANMERKUNG: „Nominiert ein echter Townsfolk sie, passiert nichts.“ ist sachlich richtig (die falsche Virgin hat keine Fähigkeit), sollte aber die Folge nennen: „… passiert nichts – der Bluff fliegt auf, außer der Imp behauptet, vergiftet gewesen zu sein.“ | https://wiki.bloodontheclocktower.com/Virgin |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+| Traveller-Notiz (neu) | ANMERKUNG: „jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise“ trifft auf den Gunslinger nicht zu – er tötet nach der ersten Auszählung einen Abstimmenden, ändert aber weder Stimmen noch Hinrichtung. Vorschlag: „jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein“. | https://wiki.bloodontheclocktower.com/Gunslinger |
+
+### tb-18-jaeger-und-gejagte – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk (der Spy darf so registrieren), wird er sofort hingerichtet.“ ✓ | https://wiki.bloodontheclocktower.com/Virgin |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |
+
+### tb-18-festsaal – **BESTANDEN**
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Virgin-Satz (R1-Fehler) | BEHOBEN: „Die erste Nominierung verbraucht die Virgin-Fähigkeit; ist der Nominierende ein Townsfolk, wird er sofort hingerichtet.“ ✓ (Spy-Klammer zu Recht weggelassen – kein Spy im Spiel) | https://wiki.bloodontheclocktower.com/Virgin |
+| Traveller-Notiz (neu) | „höchstens 1 böse(r)“ + Satz zu bösem Gunslinger/Thief passt zu evil_max 1 ✓ | https://wiki.bloodontheclocktower.com/Travellers |
+| Traveller-watch_out (neu) | Bureaucrat/Thief wachen jede Nacht inkl. Nacht 1 ✓; Exil: mind. Hälfte aller Spieler (Tote eingeschlossen) ✓, Fähigkeiten wirken nicht ✓, keine Hinrichtung ✓ | https://wiki.bloodontheclocktower.com/Travellers, https://wiki.bloodontheclocktower.com/Bureaucrat |

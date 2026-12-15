@@ -5,7 +5,7 @@ variants:
 - id: tb-19-einsteiger
   title: Offene Türen
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, empath, fortuneteller, monk, ravenkeeper, virgin, soldier]
     outsiders: [butler, recluse]
@@ -16,8 +16,8 @@ variants:
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
-      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
-      halten.
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
   bluffs:
     recommended: [washerwoman, undertaker, mayor]
     alternatives: [saint]
@@ -25,7 +25,7 @@ variants:
       Saint als Alternative – bei zwei Outsidern prüfbar.
   rationale: |-
     Starke Startinfos (Librarian, Investigator, Chef) und laufende Infos (Empath, Fortune Teller) für eine sehr
-    große Runde. Butler und Recluse sind überschaubare Outsider, die Virgin bestätigt Townsfolk. Vier Traveller
+    große Runde. Butler und Recluse sind überschaubare Outsider, die Virgin bestätigt Townsfolk (der Spy darf dabei als Townsfolk registrieren). Vier Traveller
     sorgen für Bewegung.
   storyteller_notes:
     first_night:
@@ -63,7 +63,7 @@ variants:
 - id: tb-19-maskenball
   title: Maskenball
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, librarian, fortuneteller, undertaker, monk, virgin, slayer, soldier, mayor]
     outsiders: [recluse, drunk]
@@ -117,7 +117,7 @@ variants:
 - id: tb-19-barons-hofstaat
   title: Des Barons Hofstaat
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, empath, fortuneteller, undertaker, slayer, mayor]
     outsiders: [butler, drunk, recluse, saint]

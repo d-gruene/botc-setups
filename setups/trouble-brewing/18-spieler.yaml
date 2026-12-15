@@ -5,7 +5,7 @@ variants:
 - id: tb-18-einsteiger
   title: Wache Nächte
   difficulty: einsteiger
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [washerwoman, chef, empath, fortuneteller, undertaker, monk, ravenkeeper, soldier, mayor]
     outsiders: [butler, drunk]
@@ -17,12 +17,13 @@ variants:
     pool: &id002 [scapegoat, gunslinger, beggar, bureaucrat, thief]
     evil_max: 0
     notes: Traveller wählen ihre Rolle selbst vom Traveller-Bogen. Alle fünf empfohlenen Traveller sind möglich;
-      jeder verändert Abstimmungen oder Hinrichtungen auf eigene Weise. Bei Einsteigerrunden alle Traveller gut
-      halten.
+      jeder greift auf eigene Weise in Abstimmungen oder Hinrichtungen ein. Bei Einsteigerrunden alle Traveller
+      gut halten.
   bluffs:
     recommended: [librarian, saint, virgin]
     notes: 'Librarian lässt sich glaubwürdig erfinden. Ein Saint-Bluff schreckt vor einer Hinrichtung ab. Virgin
-      ist mutig: Nominiert ein echter Townsfolk sie, passiert nichts. Investigator ist die Scheinrolle des Drunk.'
+      ist mutig: Nominiert ein echter Townsfolk sie, passiert nichts – der Bluff fliegt auf, außer der Imp behauptet,
+      vergiftet gewesen zu sein. Investigator ist die Scheinrolle des Drunk.'
   rationale: |-
     Viele Rollen, die nachts aufwachen, und ein Drunk, der sich für den Investigator hält. Mayor, Monk und
     Soldier geben Gut Schutz im Endspiel. Drei Traveller machen die Runde lebendig.
@@ -60,7 +61,7 @@ variants:
 - id: tb-18-jaeger-und-gejagte
   title: Jäger und Gejagte
   difficulty: fortgeschritten
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [librarian, investigator, chef, undertaker, monk, ravenkeeper, virgin, slayer, mayor]
     outsiders: [recluse, drunk]
@@ -114,7 +115,7 @@ variants:
 - id: tb-18-festsaal
   title: Der Festsaal
   difficulty: experte
-  status: entwurf
+  status: geprueft
   characters:
     townsfolk: [investigator, chef, empath, fortuneteller, undertaker, virgin, mayor]
     outsiders: [butler, drunk, recluse, saint]
