@@ -73,20 +73,30 @@ def calibrate(script: Script, samples: int = SAMPLES) -> dict:
     for n in range(5, core_max + 1):
         raws, comps = [], []
         strata: dict[bool, list[float]] = {True: [], False: []}
+        comp_flags: list[tuple[float, bool]] = []
         for _ in range(samples):
             s = random_setup(script, n, rng)
             sc = raw_scores(script, s)
             raws.append(sc["raw"])
             comps.append(sc["complexity"])
             strata[bool(modifiers & set(s.minions))].append(sc["raw"])
+            comp_flags.append((sc["complexity"], bool(modifiers & set(s.minions))))
         if strata[True] and strata[False]:
             mean = MODIFIER_WEIGHT * statistics.fmean(strata[True]) + (1 - MODIFIER_WEIGHT) * statistics.fmean(strata[False])
         else:
             mean = statistics.fmean(raws)
+        # Komplexitäts-Referenz ebenso gewichten: Modifikator-Beutel auf MODIFIER_WEIGHT begrenzen
+        mod_c = [c for c, m in comp_flags if m]
+        plain_c = [c for c, m in comp_flags if not m]
+        if mod_c and plain_c:
+            keep = int(len(plain_c) * MODIFIER_WEIGHT / (1 - MODIFIER_WEIGHT))
+            ref = plain_c + mod_c[:keep] if keep <= len(mod_c) else plain_c + mod_c
+        else:
+            ref = comps
         out["players"][str(n)] = {
             "raw_mean": round(mean, 4),
             "raw_sd": round(statistics.pstdev(raws), 4),
-            "complexity_sorted": sorted(round(c, 2) for c in comps)[:: max(1, samples // 200)],
+            "complexity_sorted": sorted(round(c, 2) for c in ref)[:: max(1, len(ref) // 200)],
         }
     calibration_path(script.id).write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out
