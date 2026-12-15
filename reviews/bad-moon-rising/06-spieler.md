@@ -83,3 +83,26 @@ beide Minions hier deutlich und wird von der Heuristik nicht erfasst.
   Chambermaid ergäbe z=−0,42, P70 – zu wenig Schutz.)
 - **Spielbar trotz bmr-small-count?** Nur mit Info-Tausch; in der jetzigen Form ist die Quittierung
   („viele Schutzrollen“) kein Argument, denn Schutz ohne Info verlängert nur das Raten.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert); Diff `git show HEAD -- setups/`; Nacht-1-Listen gegen `python3 -m botc nightorder` abgeglichen (alle identisch); Verteilung von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### bmr-06-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 3/1/1/1, 0 Traveller = Basis 6 ✓ | data/rules/player-counts.yaml |
+| Befund R1 (Zombuul-Tipp) | behoben: „vor Spielbeginn allgemein erklären …, aber nie im Spiel kommentieren“ ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| bluffs.notes neu | Pacifist/Minstrel ohne nächtliche Info ✓; Fool-Ausschluss korrekt begründet ✓ | [Pacifist](https://wiki.bloodontheclocktower.com/Pacifist), [Minstrel](https://wiki.bloodontheclocktower.com/Minstrel) |
+| Warnung bmr-small-count | ehrlich quittiert ✓ | botc validate |
+
+### bmr-06-giftiger-tee – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 3/1/1/1 (grandmother, chambermaid, tealady / moonchild / mastermind / pukka) ✓ | – |
+| Chambermaid neu | wacht jede Nacht inkl. Nacht 1, zwei lebende andere Spieler, zählt nur Wecken durch eigene Fähigkeit ✓; Reihenfolge Pukka → Grandmother → Chambermaid ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Mastermind-Tipp neu | „nie erklären, warum“ ✓ | [Mastermind](https://wiki.bloodontheclocktower.com/Mastermind) |
+| Pacifist-Reste | vollständig entfernt (watch_out, tips, rationale) ✓ | Diff |
+| Quittierung | jetzt eigene, ehrliche Begründung statt YAML-Anker ✓ | – |

@@ -104,3 +104,30 @@ bmr-08-wahnsinn z=−0,21 / P61.
   Lunatic als Shabaloth oder Pukka erzeugt sichtbareres Fehlverhalten.
 - **Wiederholung:** Fast derselbe Kern (Po + Lunatic-als-Zombuul) steht in bmr-09-doppelgaenger – siehe
   09-Bericht; dort sollte getauscht werden, nicht hier.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert); Diff `git show HEAD -- setups/`; Nacht-1-Listen gegen `python3 -m botc nightorder` abgeglichen (alle identisch); Verteilung von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### bmr-08-almanach – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Bluffs neu | courtier, professor, tealady + pacifist – gut, nicht im Spiel ✓; Fool-Bluff entfernt mit korrekter Begründung ✓ | regeldetails (Zombuul-Fool) |
+| P-BALANCE | Begründung jetzt ehrlich (Leitbarkeit statt Ausgewogenheit, bleibt böse-lastig) ✓ | botc validate |
+
+### bmr-08-giftige-geruechte – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/1/1/1 ✓ | – |
+| Befunde R1 (Goon-Dauer, Assassin-Beispiele, Rationale Goon/Gossip) | alle behoben ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon), [Gossip](https://wiki.bloodontheclocktower.com/Gossip) |
+| Innkeeper neu | ab Nacht 2 (nicht in first_night) ✓; zwei Spieler können nicht sterben, einer betrunken bis Abenddämmerung ✓; schützt auch vor Pukka-Tod ✓ | [Innkeeper](https://wiki.bloodontheclocktower.com/Innkeeper), [Pukka](https://wiki.bloodontheclocktower.com/Pukka) |
+| Bluffs neu | sailor, tealady, chambermaid + fool – gut, nicht im Spiel ✓ (Pukka, kein Zombuul → Fool zulässig) | – |
+
+### bmr-08-wahnsinn – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Lunatic Nacht 1 neu | so viele Spieler wie Minions (hier 1) ✓, drei Bluffs, dürfen im Spiel sein ✓; kein Angriffsziel (Lunatic-Zombuul handelt in Nacht 1 nicht) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Dämon-Info neu | Lunatic-Token zeigen und auf den Lunatic deuten ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic) |

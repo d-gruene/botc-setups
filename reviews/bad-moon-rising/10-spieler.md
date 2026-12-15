@@ -77,3 +77,33 @@ bmr-10-paten-und-patienten z=−0,31 / P69.
 - **Tauschvorschlag:** Pukka → Shabaloth (z=−0,64, P39 – Komplexität unter Experte-Profil) **oder**
   Innkeeper → Chambermaid (z=−0,64, P69) für echte Info gegen den jede Nacht wachen Pukka. Bevorzugt
   Innkeeper → Chambermaid; beide zusammen (z=−0,96, P39) wären zu böse-lastig und zu simpel.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert); Diff `git show HEAD -- setups/`; Nacht-1-Listen gegen `python3 -m botc nightorder` abgeglichen (alle identisch); Verteilung von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### bmr-10-einsteiger – BESTANDEN MIT ANMERKUNGEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 7/0/2/1 (Devil's Advocate, Assassin) ✓ | – |
+| Assassin neu | ab Nacht 2, nicht in first_night ✓; Text ✓; Mastermind-Reste entfernt ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+| Rationale neu | ungenau | siehe unten |
+
+Anmerkung: „Devil's Advocate rettet Böse vor der Hinrichtung“ – der Devil's Advocate wählt einen **beliebigen** lebenden
+Spieler (auch gute, z. B. um Verwirrung zu stiften). Vorschlag: „Devil's Advocate bewahrt einen gewählten Spieler – meist
+einen bösen – vor dem Hinrichtungstod.“ [Devil's Advocate](https://wiki.bloodontheclocktower.com/Devil%27s_Advocate)
+
+### bmr-10-narrenschiff – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Assassin-Beispiele) | behoben ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-10-paten-und-patienten – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Basis 7/0/2/1, Godfather +1 → 6/1/2/1 ✓ | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+| Chambermaid neu | Nacht 1 nach Grandmother ✓, watch_out korrekt ✓; Innkeeper-Reste (watch_out, tips, rationale) entfernt ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Bluffs neu | innkeeper, gambler, fool + exorcist – gut, nicht im Spiel ✓ (Pukka → Fool zulässig) | – |

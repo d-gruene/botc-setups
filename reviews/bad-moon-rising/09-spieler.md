@@ -95,3 +95,48 @@ Kennzahlen: bmr-09-einsteiger z=+0,37 / P20, bmr-09-doppelgaenger z=−0,01 / P4
   Verdächtige-Ausschluss, Minstrel-Moment nach DA-Hinrichtung.
 - **Tauschvorschlag (optional):** Minstrel → Chambermaid (z=−0,39, P87) – mehr Info, weniger
   Courtier/Minstrel-Doppelung.
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert); Diff `git show HEAD -- setups/`; Nacht-1-Listen gegen `python3 -m botc nightorder` abgeglichen (alle identisch); Verteilung von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### bmr-09-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | 5/2/1/1 (Assassin statt Mastermind) ✓ | – |
+| Befund R1 (Erklär-Tipp) | behoben: „nie erklären, warum das Spiel nicht endet“ ✓; Mastermind-Reste vollständig entfernt ✓ | [Zombuul](https://wiki.bloodontheclocktower.com/Zombuul) |
+| Goon | „bis zur Abenddämmerung“, Gesinnungswechsel nur bei Abweichung ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon) |
+| Chambermaid / Assassin neu | Chambermaid in Nacht 1 ✓; Assassin ab Nacht 2, nicht in first_night ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid), [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+| Bluffs neu | tealady, professor, pacifist + minstrel – gut, nicht im Spiel, kein Fool ✓ | – |
+
+### bmr-09-doppelgaenger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Exorcist-Begründung) | behoben ✓ | [Exorcist](https://wiki.bloodontheclocktower.com/Exorcist) |
+| lunatic_as shabaloth neu | Shabaloth handelt erst ab Nacht 2 → kein Ziel in Nacht 1 nötig ✓; Rationale angepasst ✓ | [Shabaloth](https://wiki.bloodontheclocktower.com/Shabaloth) |
+| Lunatic/Dämon-Info neu | korrekt (1 Minion gezeigt, Lunatic-Token an den Po) ✓ | [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic) |
+
+### bmr-09-blutbad – DURCHGEFALLEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Goon, Dämon-Info, Minion-Anzahl (R1) | behoben ✓ | [Goon](https://wiki.bloodontheclocktower.com/Goon), [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic) |
+| Lunatic Nacht 1 (lunatic_as **pukka**) | **Fehler (Rückschritt)** | siehe unten |
+
+**Fehler:** Der neue generische Text „Lunatic - wie den Dämon wecken: auf so viele beliebige Spieler zeigen, wie Minions im
+Spiel sind, und drei Bluffs zeigen (dürfen im Spiel sein).“ lässt den Lunatic-**Pukka** in Nacht 1 nicht wählen. Der Pukka
+handelt aber schon in Nacht 1 ([Pukka](https://wiki.bloodontheclocktower.com/Pukka)), und der Lunatic wird wie der Dämon
+behandelt; der echte Dämon erfährt seine Ziele ([Lunatic](https://wiki.bloodontheclocktower.com/Lunatic)). Ohne die Wahl
+merkt der Lunatic sofort, dass etwas nicht stimmt. In Runde 1 war „Angriffsziel merken“ hier ausdrücklich richtig.
+**Korrektur:** Lunatic-Zeile ergänzen: „… und drei Bluffs zeigen (dürfen im Spiel sein). Als Schein-Pukka einen Spieler wählen
+lassen und markieren (keine Wirkung).“ Dämon-Info ergänzen: „… und auf den Lunatic deuten; dann auf den vom Lunatic gewählten
+Spieler deuten.“ Dauerhaft besser: `night1_text` bzw. `botc nightorder` um eine Zusatzzeile erweitern, wenn `lunatic_as`
+in Nacht 1 handelt (bmr: pukka).
+
+### Vorschlag für regeldetails.md
+
+- **Lunatic mit Nacht-1-Dämon:** Hält sich der Lunatic für einen Dämon, der in Nacht 1 handelt (Pukka), wählt er in Nacht 1
+  wie dieser ein Ziel (ohne Wirkung); der echte Dämon bekommt dieses Ziel in Nacht 1 gezeigt. Bei Zombuul, Shabaloth und Po
+  entfällt das. [Lunatic](https://wiki.bloodontheclocktower.com/Lunatic), [Pukka](https://wiki.bloodontheclocktower.com/Pukka)

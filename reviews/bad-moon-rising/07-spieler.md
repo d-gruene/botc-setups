@@ -94,3 +94,23 @@ Kennzahlen: bmr-07-einsteiger z=+0,41 / P25, bmr-07-patenonkel z=+0,06 / P55, bm
   das ist für Experten reizvoll. z=+0,58 wirkt zu gut-lastig: Gossip- und Gambler-Tode schaden in
   7er-Runden eher Gut, die Heuristik verbucht sie fast nur positiv (Gambler-Risiko 1, Gossip 0).
 - Keine Änderung nötig; für Experte passt es. Hinweis: Mastermind ist im Block 7× vertreten (s. Block-Bericht).
+
+## Regelprüfung (Runde 2)
+
+Geprüft: `python3 -m botc validate ../setups/bad-moon-rising -v` → 0 Fehler, 3 Warnungen (alle begründet quittiert); Diff `git show HEAD -- setups/`; Nacht-1-Listen gegen `python3 -m botc nightorder` abgeglichen (alle identisch); Verteilung von Hand nachgezählt. Unveränderte, in Runde 1 bestandene Aussagen nicht erneut geprüft.
+
+### bmr-07-einsteiger – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Befund R1 (Assassin-Beispiele) | behoben: „auch Spieler, die sonst geschützt wären“ ✓ | [Assassin](https://wiki.bloodontheclocktower.com/Assassin) |
+
+### bmr-07-patenonkel – BESTANDEN
+
+| Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|
+| Verteilung | Basis 5/0/1/1, Godfather +1 → 4/1/1/1 ✓ (watch_out-Angabe stimmt weiter) | [Godfather](https://wiki.bloodontheclocktower.com/Godfather) |
+| Chambermaid neu | Nacht 1 nach Godfather ✓, Text korrekt ✓ | [Chambermaid](https://wiki.bloodontheclocktower.com/Chambermaid) |
+| Bluffs | innkeeper, gambler, fool + minstrel – gut, nicht im Spiel ✓; „Minstrel als passive Alternative“ ✓ | – |
+
+### bmr-07-puppenspieler – BESTANDEN (unverändert bis auf Metriken)
