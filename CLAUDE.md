@@ -28,7 +28,7 @@ python -m botc validate [pfad]          # Regeln, Lints, Profile, Metriken
 python -m botc candidates --script trouble-brewing --players 9 --difficulty einsteiger -k 5
 python -m botc fmt [pfad]               # Metriken eintragen + kanonisch formatieren
 python -m botc coverage                 # Was fehlt noch?
-python -m botc calibrate                # nach Änderung von Gewichten/Lints
+python -m botc calibrate && python -m botc fmt ../setups ../tests/fixtures   # nach Änderung von Gewichten/Lints
 cd .. && python -m pytest -q            # Tests inkl. Eichung an TPI-Empfehlungen
 ```
 

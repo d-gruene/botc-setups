@@ -29,7 +29,7 @@ variants:
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 1.28, complexity_pct: 30}
+  metrics: {balance_z: 1.31, complexity_pct: 21}
 - id: tb-09-fixture-b
   title: Gegenprobe
   difficulty: fortgeschritten
@@ -55,4 +55,4 @@ variants:
     watch_out: [Testdaten]
     tips: [Testdaten]
   acknowledged_lints: []
-  metrics: {balance_z: 0.17, complexity_pct: 71}
+  metrics: {balance_z: 0.19, complexity_pct: 59}
